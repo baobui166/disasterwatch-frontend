@@ -1,0 +1,13 @@
+{
+  "status": {
+    "0": "No network connection. Check your connection and try again.",
+    "400": "Some of the information is not valid. Please check it.",
+    "401": "Your session has expired. Please sign in again.",
+    "403": "You are not allowed to do this.",
+    "404": "Nothing was found.",
+    "429": "Too many attempts. Please try again in a few minutes.",
+    "500": "The server is having trouble. Please try again later.",
+    "unknown": "Something went wrong. Please try again."
+  },
+  "code": {}
+}

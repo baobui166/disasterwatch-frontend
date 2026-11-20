@@ -1,0 +1,92 @@
+{
+  "type": {
+    "earthquake": "Động đất",
+    "cyclone": "Bão",
+    "flood": "Lũ lụt",
+    "wildfire": "Cháy rừng",
+    "volcano": "Núi lửa",
+    "drought": "Hạn hán"
+  },
+  "level": {
+    "green": "Thấp",
+    "orange": "Trung bình",
+    "red": "Cao",
+    "unknown": "Chưa xác định"
+  },
+  "source": {
+    "usgs": "USGS",
+    "gdacs": "GDACS"
+  },
+  "range": {
+    "24h": "24 giờ",
+    "7d": "7 ngày",
+    "30d": "30 ngày"
+  },
+  "filter": {
+    "button": "Bộ lọc",
+    "buttonCount": "Bộ lọc ({{count}})",
+    "title": "Bộ lọc",
+    "description": "Chọn loại thiên tai, mức độ và bán kính quanh bạn.",
+    "types": "Loại thiên tai",
+    "levels": "Mức độ",
+    "radius": "Bán kính quanh bạn",
+    "apply": "Áp dụng",
+    "reset": "Đặt lại",
+    "close": "Đóng"
+  },
+  "locate": {
+    "button": "Dùng vị trí của tôi",
+    "locating": "Đang lấy vị trí…"
+  },
+  "sos": {
+    "button": "SOS",
+    "title": "Gọi khẩn cấp",
+    "description": "Trong tình huống nguy hiểm đến tính mạng, hãy gọi ngay:",
+    "comingSoon": "Gửi yêu cầu cứu trợ qua ứng dụng: sắp có.",
+    "close": "Đóng"
+  },
+  "sovereignty": {
+    "hoangsa": "Quần đảo Hoàng Sa (Việt Nam)",
+    "truongsa": "Quần đảo Trường Sa (Việt Nam)",
+    "bienDong": "Biển Đông"
+  },
+  "legend": {
+    "title": "Mức cảnh báo",
+    "hidden": "Đang ẩn {{count}} sự kiện mức {{level}}"
+  },
+  "sheet": {
+    "label": "Thiên tai trên bản đồ",
+    "expand": "Mở rộng",
+    "collapse": "Thu gọn",
+    "nearTitle": "Gần bạn ({{radius}} km): {{count}} sự kiện",
+    "allTitle": "Toàn vùng: {{count}} sự kiện",
+    "nothingNear": "Không có thiên tai nào trong {{radius}} km quanh bạn",
+    "showAll": "Xem toàn vùng",
+    "showAllCount": "Xem toàn vùng ({{count}})",
+    "showNear": "Về vùng của tôi",
+    "empty": "Chưa ghi nhận thiên tai trong bộ lọc này",
+    "loading": "Đang tải…",
+    "loadError": "Không tải được dữ liệu",
+    "retry": "Thử lại",
+    "notFound": "Không tìm thấy sự kiện",
+    "back": "Quay lại danh sách",
+    "distance": "Cách bạn {{km}} km",
+    "severity": "Mức độ",
+    "country": "Quốc gia",
+    "started": "Bắt đầu",
+    "updated": "Cập nhật",
+    "viewOn": "Xem trên {{source}}",
+    "nchmf": "Bản tin chính thức NCHMF",
+    "close": "Đóng",
+    "inZone": "Bạn đang trong vùng ảnh hưởng",
+    "staleError": "Không tải được dữ liệu mới, đang hiện dữ liệu cũ",
+    "truncated": "Chỉ hiện 500 sự kiện mới nhất. Hãy chọn khoảng thời gian ngắn hơn để xem đủ."
+  },
+  "status": {
+    "updatedAt": "Cập nhật lúc {{time}}",
+    "sourceDown": "{{source}} tạm lỗi",
+    "noData": "Chưa có dữ liệu",
+    "stale": "Dữ liệu có thể đã cũ",
+    "unknown": "Không kiểm tra được dữ liệu"
+  }
+}

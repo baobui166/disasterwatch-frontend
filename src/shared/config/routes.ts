@@ -1,0 +1,7 @@
+// Every page's path, in one place, so links and redirects never drift apart.
+export const ROUTES = {
+  home: "/",
+  login: "/login",
+  register: "/register",
+  me: "/me",
+} as const;

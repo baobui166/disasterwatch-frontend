@@ -1,0 +1,34 @@
+{
+  "appName": "DisasterWatch",
+  "loading": "Loading...",
+  "nav": {
+    "home": "Home",
+    "login": "Sign in",
+    "register": "Sign up",
+    "account": "Account"
+  },
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "me": {
+    "title": "Your account",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "noPhone": "Not set"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "footer": {
+    "reference": "This information is for reference only. It comes from outside sources and may be late or inaccurate.",
+    "official": "For official information, see Vietnam's National Center for Hydro-Meteorological Forecasting:",
+    "notReplace": "This app does not replace the emergency numbers. If a life is in danger, call now:",
+    "police": "Police",
+    "fire": "Fire",
+    "ambulance": "Ambulance"
+  }
+}

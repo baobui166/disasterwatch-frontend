@@ -1,0 +1,34 @@
+{
+  "appName": "DisasterWatch",
+  "loading": "Đang tải...",
+  "nav": {
+    "home": "Trang chủ",
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "account": "Tài khoản"
+  },
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "me": {
+    "title": "Tài khoản của bạn",
+    "name": "Họ tên",
+    "email": "Email",
+    "phone": "Số điện thoại",
+    "noPhone": "Chưa có"
+  },
+  "notFound": {
+    "title": "Không tìm thấy trang",
+    "back": "Về trang chủ"
+  },
+  "footer": {
+    "reference": "Thông tin chỉ mang tính tham khảo, lấy từ các nguồn bên ngoài và có thể chậm hoặc sai lệch.",
+    "official": "Thông tin chính thức xem tại Trung tâm Dự báo khí tượng thủy văn quốc gia:",
+    "notReplace": "Ứng dụng không thay thế các số khẩn cấp. Trong tình huống nguy hiểm đến tính mạng, hãy gọi ngay:",
+    "police": "Công an",
+    "fire": "Cứu hỏa",
+    "ambulance": "Cấp cứu"
+  }
+}

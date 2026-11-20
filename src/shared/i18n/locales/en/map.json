@@ -1,0 +1,92 @@
+{
+  "type": {
+    "earthquake": "Earthquake",
+    "cyclone": "Cyclone",
+    "flood": "Flood",
+    "wildfire": "Wildfire",
+    "volcano": "Volcano",
+    "drought": "Drought"
+  },
+  "level": {
+    "green": "Low",
+    "orange": "Medium",
+    "red": "High",
+    "unknown": "Unknown"
+  },
+  "source": {
+    "usgs": "USGS",
+    "gdacs": "GDACS"
+  },
+  "range": {
+    "24h": "24 hours",
+    "7d": "7 days",
+    "30d": "30 days"
+  },
+  "filter": {
+    "button": "Filters",
+    "buttonCount": "Filters ({{count}})",
+    "title": "Filters",
+    "description": "Choose disaster types, levels and the radius around you.",
+    "types": "Disaster type",
+    "levels": "Level",
+    "radius": "Radius around you",
+    "apply": "Apply",
+    "reset": "Reset",
+    "close": "Close"
+  },
+  "locate": {
+    "button": "Use my location",
+    "locating": "Finding your location…"
+  },
+  "sos": {
+    "button": "SOS",
+    "title": "Emergency call",
+    "description": "If a life is in danger, call now:",
+    "comingSoon": "Sending a help request from the app: coming soon.",
+    "close": "Close"
+  },
+  "sovereignty": {
+    "hoangsa": "Hoang Sa Archipelago (Viet Nam)",
+    "truongsa": "Truong Sa Archipelago (Viet Nam)",
+    "bienDong": "East Sea"
+  },
+  "legend": {
+    "title": "Alert level",
+    "hidden": "Hiding {{count}} {{level}} level events"
+  },
+  "sheet": {
+    "label": "Disasters on the map",
+    "expand": "Expand",
+    "collapse": "Collapse",
+    "nearTitle": "Near you ({{radius}} km): {{count}} events",
+    "allTitle": "Whole region: {{count}} events",
+    "nothingNear": "No disasters within {{radius}} km of you",
+    "showAll": "See whole region",
+    "showAllCount": "See whole region ({{count}})",
+    "showNear": "Back to my area",
+    "empty": "No disasters recorded for these filters",
+    "loading": "Loading…",
+    "loadError": "Could not load the data",
+    "retry": "Try again",
+    "notFound": "Event not found",
+    "back": "Back to the list",
+    "distance": "{{km}} km from you",
+    "severity": "Severity",
+    "country": "Country",
+    "started": "Started",
+    "updated": "Updated",
+    "viewOn": "View on {{source}}",
+    "nchmf": "Official NCHMF bulletin",
+    "close": "Close",
+    "inZone": "You are inside the affected area",
+    "staleError": "Could not load new data; showing older data",
+    "truncated": "Showing only the 500 newest events. Pick a shorter time range to see them all."
+  },
+  "status": {
+    "updatedAt": "Updated at {{time}}",
+    "sourceDown": "{{source}} unavailable",
+    "noData": "No data yet",
+    "stale": "Data may be out of date",
+    "unknown": "Could not check the data"
+  }
+}
