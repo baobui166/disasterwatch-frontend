@@ -12,8 +12,12 @@ export type {
 export { ALERT_LEVELS, EVENT_TYPES } from "./model/types";
 export { getEvent, getEvents, getLastSync } from "./api/events";
 export { eventKeys, useEvent, useEvents, useLastSync } from "./model/queries";
+export { formatSyncTime, type SyncState, useSyncState } from "./model/useSyncState";
 export { distanceKm, inZone, isNear } from "./lib/geo";
+export { formatSeverity } from "./lib/format";
+export { EVENT_TYPE_COLOR } from "./ui/colors";
 export {
+  countByLevel,
   countHiddenByLevel,
   filterEvents,
   LEVEL_ORDER,
