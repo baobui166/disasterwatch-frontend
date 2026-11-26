@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { ChevronDown, List } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type AlertLevel, type DisasterEvent, type LatLng, useEvent } from "@/entities/event";
@@ -7,6 +7,7 @@ import { cn } from "@/shared/lib";
 import { Button, Disclaimer } from "@/shared/ui";
 import { EventDetail } from "./EventDetail";
 import { EventList } from "./EventList";
+import { MoreBelow } from "./MoreBelow";
 
 interface Props {
   // What to list: the events near the person when focused on them, else the
@@ -61,18 +62,23 @@ export function EventSheet(props: Props & { popover?: boolean; className?: strin
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
+  const scrollRef = useRef<HTMLDivElement>(null);
   const content = (
-    // Keyed by what it shows, so an opened event starts at its title, not at
-    // where the list was scrolled to.
-    <div
-      key={rest.selectedId ?? "list"}
-      className="min-h-0 flex-1 overflow-y-auto px-4 pb-2 md:pt-4"
-    >
-      {rest.selectedId ? (
-        <Selected {...rest} selectedId={rest.selectedId} />
-      ) : (
-        <Listing {...rest} />
-      )}
+    <div className="relative flex min-h-0 flex-1 flex-col">
+      {/* Keyed by what it shows, so an opened event starts at its title, not
+          at where the list was scrolled to. */}
+      <div
+        key={rest.selectedId ?? "list"}
+        ref={scrollRef}
+        className="min-h-0 flex-1 overflow-y-auto px-4 pb-2 md:pt-4"
+      >
+        {rest.selectedId ? (
+          <Selected {...rest} selectedId={rest.selectedId} />
+        ) : (
+          <Listing {...rest} />
+        )}
+      </div>
+      {!rest.selectedId && <MoreBelow scrollRef={scrollRef} watch={rest.events} />}
     </div>
   );
 

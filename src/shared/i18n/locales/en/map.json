@@ -80,7 +80,9 @@
     "inZone": "You are inside the affected area",
     "staleError": "Could not load new data; showing older data",
     "truncated": "Showing only the 500 newest events. Pick a shorter time range to see them all.",
-    "source": "Source"
+    "source": "Source",
+    "moreBelow": "{{count}} more events",
+    "moreBelowLabel": "{{count}} more events below, scroll down"
   },
   "status": {
     "updatedAt": "Updated at {{time}}",

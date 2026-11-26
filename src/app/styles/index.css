@@ -134,4 +134,13 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
+
+  /* No visible scrollbars anywhere (they break the glass panels): everything
+     still scrolls by wheel, touch, trackpad and keyboard. */
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+  }
 }
