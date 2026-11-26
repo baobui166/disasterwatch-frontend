@@ -22,7 +22,7 @@ test("floating over the map: a glass bar on a phone, with sign-in and language",
   renderHeader(true);
   expect(screen.getByRole("banner")).toHaveClass("max-md:glass");
   expect(screen.getByRole("link", { name: "Đăng nhập" })).toBeInTheDocument();
-  expect(screen.getByRole("combobox", { name: "Ngôn ngữ" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Ngôn ngữ: VI" })).toBeInTheDocument();
 });
 
 test("on other pages: the usual sticky bar", () => {
