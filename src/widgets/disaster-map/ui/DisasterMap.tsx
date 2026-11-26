@@ -25,6 +25,7 @@ import {
   EVENT_TYPE_ICON,
   EVENT_TYPES,
   type EventType,
+  formatSeverity,
   type LatLng,
   type ZoneGeometry,
 } from "@/entities/event";
@@ -77,6 +78,7 @@ export function DisasterMap({ events, position, radiusKm, focus, selectedId, onS
 
       {position && <UserPosition position={position} radiusKm={radiusKm} />}
       <EventMarkers events={events} selectedId={selectedId} onSelect={onSelect} />
+      <SeverityBubble event={events.find((e) => e.id === selectedId)} />
       <FitView position={position} radiusKm={radiusKm} focus={focus} />
     </MapContainer>
   );
@@ -199,15 +201,20 @@ const ICON_SVG = new Map<EventType, string>(
 
 const iconCache = new Map<string, L.DivIcon>();
 
+// The opened event: a white pin, as in the reference design.
+const PIN_HTML = `<span class="dw-pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5" fill="#fff" stroke="none"/></svg></span>`;
+
 const markerIcon = (event: DisasterEvent, selected: boolean): L.DivIcon => {
   const cacheKey = `${event.type}-${event.alertLevel}-${selected}`;
   let icon = iconCache.get(cacheKey);
   if (!icon) {
-    const size = selected ? 34 : 26;
+    const size = selected ? 40 : 26;
     icon = L.divIcon({
       // The level rides on the class name, for the cluster to read.
       className: `dw-level-${event.alertLevel}`,
-      html: `<span class="dw-marker${selected ? " is-selected" : ""}" style="--c:${LEVEL_COLOR[event.alertLevel]}">${ICON_SVG.get(event.type) ?? ""}</span>`,
+      html: selected
+        ? PIN_HTML
+        : `<span class="dw-marker" style="--c:${LEVEL_COLOR[event.alertLevel]}">${ICON_SVG.get(event.type) ?? ""}</span>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     });
@@ -259,6 +266,28 @@ function EventMarkers({
   );
 }
 
+// The opened event's key number in a frosted circle beside it (the reference's
+// "150 km/h · Wind" bubble). Nothing is shown for an event without one.
+function SeverityBubble({ event }: { event: DisasterEvent | undefined }) {
+  const { t, i18n } = useTranslation("map");
+  const icon = useMemo(() => {
+    if (!event?.severity) return null;
+    const { value, unit } = formatSeverity(event.severity, i18n.language, { compact: true });
+    const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+    return L.divIcon({
+      className: "",
+      html: `<div class="dw-bubble"><span class="dw-bubble-icon">${ICON_SVG.get(event.type) ?? ""}</span><span class="dw-bubble-value">${escape(value)}<small> ${escape(unit)}</small></span><span class="dw-bubble-label">${escape(t(`stat.${event.type}`))}</span></div>`,
+      iconSize: [104, 104],
+      // Up and to the right of the pin, clear of it.
+      iconAnchor: [-28, 132],
+    });
+  }, [event, i18n.language, t]);
+
+  if (!event || !icon) return null;
+  const [lng, lat] = event.location.coordinates;
+  return <Marker position={[lat, lng]} icon={icon} interactive={false} keyboard={false} />;
+}
+
 // --- The person and the view -------------------------------------------------
 
 function UserPosition({ position, radiusKm }: { position: LatLng; radiusKm: number }) {
@@ -287,15 +316,19 @@ function FitView({ position, radiusKm, focus }: Pick<Props, "position" | "radius
   const lat = position?.lat;
   const lng = position?.lng;
   useEffect(() => {
-    const wide = window.innerWidth >= 768;
-    // Leave room for the top bar and filters, and for the sheet (bottom on a
-    // phone, left on a wide screen).
-    const options: L.FitBoundsOptions = wide
-      ? { paddingTopLeft: [440, 110], paddingBottomRight: [24, 24] }
-      : {
-          paddingTopLeft: [16, 150],
-          paddingBottomRight: [16, Math.round(window.innerHeight * 0.42)],
-        };
+    const width = window.innerWidth;
+    // Leave room for the top bar and filters, and for the panels: the sheet
+    // at the bottom on a phone, on the left on a wider screen; the list on the
+    // right and the cards along the bottom on the widest (HomePage).
+    const options: L.FitBoundsOptions =
+      width >= 1280
+        ? { paddingTopLeft: [24, 80], paddingBottomRight: [420, 284] }
+        : width >= 768
+          ? { paddingTopLeft: [440, 110], paddingBottomRight: [24, 24] }
+          : {
+              paddingTopLeft: [16, 150],
+              paddingBottomRight: [16, Math.round(window.innerHeight * 0.42)],
+            };
     const bounds =
       focus === "near" && lat !== undefined && lng !== undefined
         ? radiusBounds({ lat, lng }, radiusKm)

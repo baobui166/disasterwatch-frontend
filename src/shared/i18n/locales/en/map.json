@@ -23,16 +23,17 @@
     "30d": "30 days"
   },
   "filter": {
+    "all": "All",
     "button": "Filters",
     "buttonCount": "Filters ({{count}})",
     "title": "Filters",
-    "description": "Choose disaster types, levels and the radius around you.",
-    "types": "Disaster type",
+    "description": "Choose the time range, levels and the radius around you.",
     "levels": "Level",
     "radius": "Radius around you",
     "apply": "Apply",
     "reset": "Reset",
-    "close": "Close"
+    "close": "Close",
+    "range": "Time range"
   },
   "locate": {
     "button": "Use my location",
@@ -52,7 +53,9 @@
   },
   "legend": {
     "title": "Alert level",
-    "hidden": "Hiding {{count}} {{level}} level events"
+    "hidden": "Hiding {{count}} {{level}} level events",
+    "low": "Low",
+    "high": "High"
   },
   "sheet": {
     "label": "Disasters on the map",
@@ -71,16 +74,13 @@
     "notFound": "Event not found",
     "back": "Back to the list",
     "distance": "{{km}} km from you",
-    "severity": "Severity",
-    "country": "Country",
     "started": "Started",
-    "updated": "Updated",
-    "viewOn": "View on {{source}}",
     "nchmf": "Official NCHMF bulletin",
     "close": "Close",
     "inZone": "You are inside the affected area",
     "staleError": "Could not load new data; showing older data",
-    "truncated": "Showing only the 500 newest events. Pick a shorter time range to see them all."
+    "truncated": "Showing only the 500 newest events. Pick a shorter time range to see them all.",
+    "source": "Source"
   },
   "status": {
     "updatedAt": "Updated at {{time}}",
@@ -88,5 +88,25 @@
     "noData": "No data yet",
     "stale": "Data may be out of date",
     "unknown": "Could not check the data"
+  },
+  "stat": {
+    "earthquake": "Magnitude",
+    "cyclone": "Wind",
+    "flood": "Severity",
+    "wildfire": "Burnt area",
+    "volcano": "Severity",
+    "drought": "Area",
+    "distance": "From you"
+  },
+  "dash": {
+    "tracked": "Events being tracked",
+    "inRange": "in {{range}}",
+    "byLevel": "By alert level",
+    "levelHidden": "hidden",
+    "sourcesOk": "Data sources are healthy",
+    "synced": "{{sources}} synced at {{time}}",
+    "near": "Within {{radius}} km of you",
+    "nearUnit": "events",
+    "nearPrompt": "See events around you"
   }
 }

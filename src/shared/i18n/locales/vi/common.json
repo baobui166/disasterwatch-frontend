@@ -29,6 +29,7 @@
     "notReplace": "Ứng dụng không thay thế các số khẩn cấp. Trong tình huống nguy hiểm đến tính mạng, hãy gọi ngay:",
     "police": "Công an",
     "fire": "Cứu hỏa",
-    "ambulance": "Cấp cứu"
+    "ambulance": "Cấp cứu",
+    "callNow": "Nguy hiểm đến tính mạng, gọi ngay"
   }
 }

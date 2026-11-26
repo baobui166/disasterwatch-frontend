@@ -1,17 +1,18 @@
 import { LogOut } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { cn } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import { useLogout } from "../model/useLogout";
 
 // Where the person lands afterwards is RequireAuth's call (home, if they were
 // on a page that needs a session), so this button does not navigate.
-export function LogoutButton() {
+export function LogoutButton({ className }: { className?: string }) {
   const { t } = useTranslation("auth");
   const logout = useLogout();
   return (
     <Button
       variant="ghost"
-      className="h-11"
+      className={cn("h-11", className)}
       disabled={logout.isPending}
       onClick={() => logout.mutate()}
     >

@@ -23,16 +23,17 @@
     "30d": "30 ngày"
   },
   "filter": {
+    "all": "Tất cả",
     "button": "Bộ lọc",
     "buttonCount": "Bộ lọc ({{count}})",
     "title": "Bộ lọc",
-    "description": "Chọn loại thiên tai, mức độ và bán kính quanh bạn.",
-    "types": "Loại thiên tai",
+    "description": "Chọn khoảng thời gian, mức độ và bán kính quanh bạn.",
     "levels": "Mức độ",
     "radius": "Bán kính quanh bạn",
     "apply": "Áp dụng",
     "reset": "Đặt lại",
-    "close": "Đóng"
+    "close": "Đóng",
+    "range": "Khoảng thời gian"
   },
   "locate": {
     "button": "Dùng vị trí của tôi",
@@ -52,7 +53,9 @@
   },
   "legend": {
     "title": "Mức cảnh báo",
-    "hidden": "Đang ẩn {{count}} sự kiện mức {{level}}"
+    "hidden": "Đang ẩn {{count}} sự kiện mức {{level}}",
+    "low": "Thấp",
+    "high": "Cao"
   },
   "sheet": {
     "label": "Thiên tai trên bản đồ",
@@ -71,16 +74,13 @@
     "notFound": "Không tìm thấy sự kiện",
     "back": "Quay lại danh sách",
     "distance": "Cách bạn {{km}} km",
-    "severity": "Mức độ",
-    "country": "Quốc gia",
     "started": "Bắt đầu",
-    "updated": "Cập nhật",
-    "viewOn": "Xem trên {{source}}",
     "nchmf": "Bản tin chính thức NCHMF",
     "close": "Đóng",
     "inZone": "Bạn đang trong vùng ảnh hưởng",
     "staleError": "Không tải được dữ liệu mới, đang hiện dữ liệu cũ",
-    "truncated": "Chỉ hiện 500 sự kiện mới nhất. Hãy chọn khoảng thời gian ngắn hơn để xem đủ."
+    "truncated": "Chỉ hiện 500 sự kiện mới nhất. Hãy chọn khoảng thời gian ngắn hơn để xem đủ.",
+    "source": "Nguồn"
   },
   "status": {
     "updatedAt": "Cập nhật lúc {{time}}",
@@ -88,5 +88,25 @@
     "noData": "Chưa có dữ liệu",
     "stale": "Dữ liệu có thể đã cũ",
     "unknown": "Không kiểm tra được dữ liệu"
+  },
+  "stat": {
+    "earthquake": "Độ lớn",
+    "cyclone": "Sức gió",
+    "flood": "Mức độ",
+    "wildfire": "Diện tích cháy",
+    "volcano": "Mức độ",
+    "drought": "Diện tích",
+    "distance": "Cách bạn"
+  },
+  "dash": {
+    "tracked": "Sự kiện đang theo dõi",
+    "inRange": "trong {{range}}",
+    "byLevel": "Theo mức cảnh báo",
+    "levelHidden": "đang ẩn",
+    "sourcesOk": "Nguồn dữ liệu ổn định",
+    "synced": "{{sources}} đồng bộ lúc {{time}}",
+    "near": "Trong {{radius}} km quanh bạn",
+    "nearUnit": "sự kiện",
+    "nearPrompt": "Xem sự kiện quanh bạn"
   }
 }

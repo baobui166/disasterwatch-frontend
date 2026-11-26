@@ -9,8 +9,15 @@ import { cn } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { buttonVariants } from "@/shared/ui";
 
-// `floating`: the glass bar over the full-screen map (home page). Otherwise
-// the sticky bar of the other pages. Same content in both.
+// The round buttons of the floating bar (docs/design/style-preview.html):
+// white inside the phone's glass bar, glass of their own on a wide screen.
+const roundButton =
+  "flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold max-md:border max-md:bg-card md:glass md:h-11";
+
+// `floating`: over the full-screen map (home page). On a phone a glass bar;
+// on a wide screen, as in the reference's desktop, no bar: the name sits on
+// the map and each button is its own glass pill. Otherwise the sticky bar of
+// the other pages. Same content in all of them.
 export function Header({ floating = false }: { floating?: boolean }) {
   const { t } = useTranslation();
   const userId = useUserId();
@@ -20,14 +27,17 @@ export function Header({ floating = false }: { floating?: boolean }) {
     <header
       className={cn(
         floating
-          ? "glass absolute inset-x-3 top-3 z-[1000] rounded-[20px]"
+          ? "absolute inset-x-3 top-3 z-[1000] rounded-[20px] max-md:glass md:pointer-events-none md:inset-x-5 md:top-4"
           : "sticky top-0 z-10 border-b bg-background/95 backdrop-blur",
       )}
     >
       <div
         className={cn(
           "flex h-14 items-center gap-1.5 sm:gap-2",
-          floating ? "pr-1.5 pl-4" : "mx-auto max-w-screen-md px-3 sm:px-4",
+          // Without a bar on a wide screen, the map between the buttons stays draggable.
+          floating
+            ? "pr-2 pl-4 md:pointer-events-none md:gap-2 md:px-0 md:[&>*]:pointer-events-auto"
+            : "mx-auto max-w-screen-md px-3 sm:px-4",
         )}
       >
         {/* min-w-0 + truncate: on a 360px phone the name gives way to the buttons. */}
@@ -37,7 +47,7 @@ export function Header({ floating = false }: { floating?: boolean }) {
         >
           {floating ? (
             <span
-              className="truncate text-lg font-extrabold tracking-tight"
+              className="truncate text-[17px] font-extrabold tracking-tight md:text-[22px]"
               aria-label={t("appName")}
             >
               Disaster<span className="text-primary">Watch</span>
@@ -54,17 +64,26 @@ export function Header({ floating = false }: { floating?: boolean }) {
           <>
             <Link
               to={ROUTES.me}
-              className={cn(buttonVariants({ variant: "ghost" }), "h-11 max-w-32")}
+              className={
+                floating
+                  ? cn(roundButton, "w-10 sm:w-auto sm:px-3")
+                  : cn(buttonVariants({ variant: "ghost" }), "h-11 max-w-32")
+              }
             >
-              <CircleUser aria-hidden />
-              <span className="sr-only sm:not-sr-only sm:truncate">
+              <CircleUser aria-hidden className="size-5" />
+              <span className="sr-only sm:not-sr-only sm:max-w-32 sm:truncate">
                 {data?.user.user_name ?? t("nav.account")}
               </span>
             </Link>
-            <LogoutButton />
+            <LogoutButton
+              className={floating ? cn(roundButton, "w-10 sm:w-auto sm:px-3") : undefined}
+            />
           </>
         ) : (
-          <Link to={ROUTES.login} className={cn(buttonVariants(), "h-11 px-3")}>
+          <Link
+            to={ROUTES.login}
+            className={floating ? cn(roundButton, "px-3.5") : cn(buttonVariants(), "h-11 px-3")}
+          >
             {t("nav.login")}
           </Link>
         )}

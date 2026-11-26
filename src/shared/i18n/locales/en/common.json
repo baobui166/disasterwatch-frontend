@@ -29,6 +29,7 @@
     "notReplace": "This app does not replace the emergency numbers. If a life is in danger, call now:",
     "police": "Police",
     "fire": "Fire",
-    "ambulance": "Ambulance"
+    "ambulance": "Ambulance",
+    "callNow": "If a life is in danger, call"
   }
 }

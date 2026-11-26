@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ALERT_LEVELS, type AlertLevel, EVENT_TYPES, type EventType } from "@/entities/event";
+import { ALERT_LEVELS, type AlertLevel, type TimeRange } from "@/entities/event";
 import { cn } from "@/shared/lib";
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@/shared/ui";
-import { DEFAULT_PARAMS, type MapParams, RADII, type Radius } from "../model/params";
+import { DEFAULT_PARAMS, type MapParams, RADII, type Radius, RANGES } from "../model/params";
 
-type DialogFilters = Pick<MapParams, "types" | "levels" | "radius">;
+type DialogFilters = Pick<MapParams, "range" | "levels" | "radius">;
 
 interface Props {
   open: boolean;
@@ -17,7 +17,8 @@ interface Props {
 const toggle = <T,>(list: T[], item: T) =>
   list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 
-// Type, level and radius filters. Edits stay local until "Apply".
+// Time range, level and radius filters (the types are pills on the bar).
+// Edits stay local until "Apply".
 export function FilterDialog({ open, onOpenChange, params, onChange }: Props) {
   const { t } = useTranslation("map");
   if (!open) return null;
@@ -44,14 +45,13 @@ function FilterForm({
   onApply: (filters: DialogFilters) => void;
 }) {
   const { t } = useTranslation("map");
-  // null (every type) is shown as every box ticked.
-  const [types, setTypes] = useState<EventType[]>(params.types ?? [...EVENT_TYPES]);
+  const [range, setRange] = useState<TimeRange>(params.range);
   const [levels, setLevels] = useState<AlertLevel[]>(params.levels);
   const [radius, setRadius] = useState<Radius>(params.radius);
 
   const apply = () =>
     onApply({
-      types: types.length === 0 || types.length === EVENT_TYPES.length ? null : types,
+      range,
       levels: levels.length ? levels : DEFAULT_PARAMS.levels,
       radius,
     });
@@ -61,15 +61,13 @@ function FilterForm({
       <DialogTitle>{t("filter.title")}</DialogTitle>
       <DialogDescription className="sr-only">{t("filter.description")}</DialogDescription>
 
-      <Fieldset legend={t("filter.types")}>
-        {EVENT_TYPES.map((type) => (
-          <Check
-            key={type}
-            label={t(`type.${type}`)}
-            checked={types.includes(type)}
-            onChange={() => setTypes(toggle(types, type))}
-          />
-        ))}
+      <Fieldset legend={t("filter.range")}>
+        <Segments
+          options={RANGES}
+          value={range}
+          label={(r) => t(`range.${r}`)}
+          onChange={setRange}
+        />
       </Fieldset>
 
       <Fieldset legend={t("filter.levels")}>
@@ -84,22 +82,7 @@ function FilterForm({
       </Fieldset>
 
       <Fieldset legend={t("filter.radius")}>
-        <div className="col-span-2 flex gap-2">
-          {RADII.map((r) => (
-            <button
-              key={r}
-              type="button"
-              aria-pressed={radius === r}
-              onClick={() => setRadius(r)}
-              className={cn(
-                "h-11 flex-1 rounded-full border text-sm font-medium",
-                radius === r ? "border-foreground bg-foreground text-background" : "bg-card",
-              )}
-            >
-              {r} km
-            </button>
-          ))}
-        </div>
+        <Segments options={RADII} value={radius} label={(r) => `${r} km`} onChange={setRadius} />
       </Fieldset>
 
       <div className="flex gap-2">
@@ -109,7 +92,7 @@ function FilterForm({
           className="h-11 flex-1"
           onClick={() =>
             onApply({
-              types: DEFAULT_PARAMS.types,
+              range: DEFAULT_PARAMS.range,
               levels: DEFAULT_PARAMS.levels,
               radius: DEFAULT_PARAMS.radius,
             })
@@ -122,6 +105,38 @@ function FilterForm({
         </Button>
       </div>
     </>
+  );
+}
+
+// One choice out of a few, as a row of pills.
+function Segments<T extends string | number>({
+  options,
+  value,
+  label,
+  onChange,
+}: {
+  options: readonly T[];
+  value: T;
+  label: (option: T) => string;
+  onChange: (option: T) => void;
+}) {
+  return (
+    <div className="col-span-2 flex gap-2">
+      {options.map((option) => (
+        <button
+          key={option}
+          type="button"
+          aria-pressed={value === option}
+          onClick={() => onChange(option)}
+          className={cn(
+            "h-11 flex-1 rounded-full border text-sm font-medium",
+            value === option ? "border-foreground bg-foreground text-background" : "bg-card",
+          )}
+        >
+          {label(option)}
+        </button>
+      ))}
+    </div>
   );
 }
 

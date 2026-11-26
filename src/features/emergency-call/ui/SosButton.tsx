@@ -14,7 +14,7 @@ export function SosButton({ className }: { className?: string }) {
     <Dialog>
       <DialogTrigger
         className={cn(
-          "grid size-16 place-items-center rounded-full bg-sos text-lg font-extrabold tracking-wide text-sos-foreground shadow-[0_0_0_6px_rgb(217_56_30/0.18),0_8px_20px_rgb(217_56_30/0.35)]",
+          "grid size-[68px] place-items-center rounded-full bg-sos text-[19px] font-extrabold tracking-wide text-sos-foreground shadow-[0_0_0_6px_rgb(217_56_30/0.18),0_8px_20px_rgb(217_56_30/0.35)]",
           className,
         )}
       >

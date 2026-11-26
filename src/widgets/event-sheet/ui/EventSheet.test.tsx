@@ -115,7 +115,7 @@ test("loading failed with nothing to show: error and retry", async () => {
   hasEmergencyNumbers();
 });
 
-test("an opened event shows its details, source and NCHMF links, and the distance", () => {
+test("an opened event shows its key numbers, source and NCHMF links, and the distance", () => {
   const e = event("a");
   renderSheet({
     events: [e],
@@ -130,8 +130,30 @@ test("an opened event shows its details, source and NCHMF links, and the distanc
     "href",
     "https://nchmf.gov.vn",
   );
-  expect(screen.getByText(/Cách bạn \d+ km/)).toBeInTheDocument();
+  expect(screen.getByText("Sức gió")).toBeInTheDocument();
+  expect(screen.getByText("150")).toBeInTheDocument();
+  expect(screen.getByText("Cách bạn")).toBeInTheDocument();
   hasEmergencyNumbers();
+});
+
+test("an opened event starts at its title, not where the list was scrolled to", () => {
+  // jsdom does not scroll, so check the mechanism: a fresh scroll container.
+  const props = { events: [event("a"), event("b")], totalCount: 2 };
+  const { rerender } = renderSheet(props);
+  const scroller = () => screen.getByRole("region").querySelector(".overflow-y-auto");
+  const listScroller = scroller();
+  rerender(
+    <QueryClientProvider client={new QueryClient()}>
+      <EventSheet {...base} {...props} selectedId="b" />
+    </QueryClientProvider>,
+  );
+  expect(screen.getByRole("heading", { name: "Bão b" })).toBeInTheDocument();
+  expect(scroller()).not.toBe(listScroller);
+});
+
+test("says how many events the level filter hides", () => {
+  renderSheet({ events: [event("a")], totalCount: 1, hidden: [{ level: "unknown", count: 12 }] });
+  expect(screen.getByText("Đang ẩn 12 sự kiện mức Chưa xác định")).toBeInTheDocument();
 });
 
 test("an event opened by link but not in the list is fetched", async () => {
@@ -205,4 +227,39 @@ test("standing in an event's zone: says so instead of a reassuring distance", ()
   });
   expect(screen.getByText(/Bạn đang trong vùng ảnh hưởng/)).toBeInTheDocument();
   expect(screen.queryByText(/Cách bạn/)).not.toBeInTheDocument();
+});
+
+test("as a popover: only a pill with the title until tapped, then the list", async () => {
+  renderSheet({
+    popover: true,
+    events: [],
+    nearCount: 0,
+    totalCount: 3,
+    focus: "near",
+    hasPosition: true,
+    position: { lat: 21.03, lng: 105.85 },
+  });
+  const pill = screen.getByRole("button", { name: /Gần bạn \(300 km\): 0 sự kiện/ });
+  expect(pill).toHaveAttribute("aria-expanded", "false");
+  expect(screen.queryByRole("region")).not.toBeInTheDocument();
+
+  await userEvent.click(pill);
+  expect(pill).toHaveAttribute("aria-expanded", "true");
+  expect(screen.getByText("Không có thiên tai nào trong 300 km quanh bạn")).toBeInTheDocument();
+
+  // Escape from inside the panel puts it away.
+  await userEvent.tab();
+  await userEvent.keyboard("{Escape}");
+  expect(screen.queryByRole("region")).not.toBeInTheDocument();
+  expect(pill).toHaveAttribute("aria-expanded", "false");
+});
+
+test("as a popover: an event opened on the map shows at once; closing it closes the panel", async () => {
+  const onClose = vi.fn();
+  renderSheet({ popover: true, events: [event("a")], totalCount: 1, selectedId: "a", onClose });
+  expect(screen.getByRole("heading", { name: "Bão a" })).toBeInTheDocument();
+  // The page shows the disclaimer on a wide screen, not the popover.
+  expect(screen.queryByText(/chỉ mang tính tham khảo/)).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole("button", { name: /Toàn vùng/ }));
+  expect(onClose).toHaveBeenCalled();
 });
