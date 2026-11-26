@@ -18,15 +18,15 @@ const renderHeader = (floating?: boolean) =>
     </QueryClientProvider>,
   );
 
-test("floating over the map: a glass bar with sign-in and language", () => {
+test("floating over the map: a glass bar on a phone, with sign-in and language", () => {
   renderHeader(true);
-  expect(screen.getByRole("banner")).toHaveClass("glass");
+  expect(screen.getByRole("banner")).toHaveClass("max-md:glass");
   expect(screen.getByRole("link", { name: "Đăng nhập" })).toBeInTheDocument();
   expect(screen.getByRole("combobox", { name: "Ngôn ngữ" })).toBeInTheDocument();
 });
 
 test("on other pages: the usual sticky bar", () => {
   renderHeader();
-  expect(screen.getByRole("banner")).not.toHaveClass("glass");
+  expect(screen.getByRole("banner")).not.toHaveClass("max-md:glass");
   expect(screen.getByRole("link", { name: "Đăng nhập" })).toBeInTheDocument();
 });

@@ -25,9 +25,7 @@ vi.mock("@/widgets/disaster-map", () => ({
       ))}
     </div>
   ),
-  MapLegend: ({ hidden }: { hidden: { level: string; count: number }[] }) => (
-    <p>legend hidden {hidden.map((h) => `${h.level}:${h.count}`).join(",")}</p>
-  ),
+  MapLegend: () => <p>legend</p>,
 }));
 
 const event = (id: string, alertLevel: DisasterEvent["alertLevel"]): DisasterEvent => ({
@@ -109,7 +107,7 @@ test("without a location: the whole region, events without a level hidden and co
   expect(await screen.findByRole("button", { name: "marker r" })).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "marker g" })).toBeInTheDocument();
   expect(screen.queryByRole("button", { name: "marker u" })).not.toBeInTheDocument();
-  expect(screen.getByText("legend hidden unknown:1")).toBeInTheDocument();
+  expect(screen.getByText("Đang ẩn 1 sự kiện mức Chưa xác định")).toBeInTheDocument();
   expect(await screen.findByRole("button", { name: "Dùng vị trí của tôi" })).toBeInTheDocument();
   expect(screen.getByText("Toàn vùng: 2 sự kiện")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "SOS" })).toBeInTheDocument();

@@ -49,6 +49,16 @@ export function countHiddenByLevel(
     .filter(({ count }) => count > 0);
 }
 
+// Events per level among the types shown, whatever the level filter.
+export function countByLevel(
+  events: DisasterEvent[],
+  types: EventType[] | null,
+): Record<AlertLevel, number> {
+  const counts: Record<AlertLevel, number> = { red: 0, orange: 0, green: 0, unknown: 0 };
+  for (const e of events) if (types === null || types.includes(e.type)) counts[e.alertLevel]++;
+  return counts;
+}
+
 const centre = (e: DisasterEvent): LatLng => ({
   lat: e.location.coordinates[1],
   lng: e.location.coordinates[0],

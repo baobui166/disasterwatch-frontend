@@ -75,10 +75,9 @@ export function writeMapParams(params: MapParams): URLSearchParams {
   return search;
 }
 
-// How many of the dialog's filters (type, level, radius) are not the default.
+// How many of the dialog's filters (level, radius) are not the default. The
+// range is always shown on the button, and the types are pills of their own.
 export const activeFilterCount = (params: MapParams): number =>
-  [
-    params.types !== null,
-    !sameList(params.levels, DEFAULT_PARAMS.levels),
-    params.radius !== DEFAULT_PARAMS.radius,
-  ].filter(Boolean).length;
+  [!sameList(params.levels, DEFAULT_PARAMS.levels), params.radius !== DEFAULT_PARAMS.radius].filter(
+    Boolean,
+  ).length;

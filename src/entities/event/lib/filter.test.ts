@@ -1,6 +1,12 @@
 import { expect, test } from "vitest";
 import type { AlertLevel, DisasterEvent, EventType, SourceStatus } from "../model/types";
-import { countHiddenByLevel, filterEvents, sortByUrgency, syncStatusSummary } from "./filter";
+import {
+  countByLevel,
+  countHiddenByLevel,
+  filterEvents,
+  sortByUrgency,
+  syncStatusSummary,
+} from "./filter";
 
 const event = (id: string, over: Partial<DisasterEvent> = {}): DisasterEvent => ({
   id,
@@ -147,4 +153,14 @@ test("countHiddenByLevel: what the level filter hides, per level, among the show
   expect(
     countHiddenByLevel(events, { types: null, levels: ["green", "orange", "red", "unknown"] }),
   ).toEqual([]);
+});
+
+test("counts events per level among the shown types, hidden levels included", () => {
+  const events = [
+    event("a", { alertLevel: "red", type: "cyclone" }),
+    event("b", { alertLevel: "unknown", type: "earthquake" }),
+    event("c", { alertLevel: "green", type: "flood" }),
+  ];
+  expect(countByLevel(events, null)).toEqual({ red: 1, orange: 0, green: 1, unknown: 1 });
+  expect(countByLevel(events, ["cyclone"])).toEqual({ red: 1, orange: 0, green: 0, unknown: 0 });
 });
