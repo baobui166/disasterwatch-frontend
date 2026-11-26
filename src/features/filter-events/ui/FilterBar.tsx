@@ -47,7 +47,7 @@ export function FilterBar({ params, onChange, className }: Props) {
   return (
     <div
       className={cn(
-        "flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none] xl:glass xl:gap-0.5 xl:rounded-full xl:p-1 xl:px-1",
+        "flex gap-1.5 overflow-x-auto px-3 xl:glass xl:gap-0.5 xl:rounded-full xl:p-1 xl:px-1",
         className,
       )}
     >

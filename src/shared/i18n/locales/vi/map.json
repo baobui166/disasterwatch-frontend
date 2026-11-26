@@ -80,7 +80,9 @@
     "inZone": "Bạn đang trong vùng ảnh hưởng",
     "staleError": "Không tải được dữ liệu mới, đang hiện dữ liệu cũ",
     "truncated": "Chỉ hiện 500 sự kiện mới nhất. Hãy chọn khoảng thời gian ngắn hơn để xem đủ.",
-    "source": "Nguồn"
+    "source": "Nguồn",
+    "moreBelow": "Còn {{count}} sự kiện",
+    "moreBelowLabel": "Còn {{count}} sự kiện bên dưới, cuộn xuống"
   },
   "status": {
     "updatedAt": "Cập nhật lúc {{time}}",
