@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Check as CheckIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ALERT_LEVELS, type AlertLevel, type TimeRange } from "@/entities/event";
 import { cn } from "@/shared/lib";
@@ -142,13 +143,16 @@ function Segments<T extends string | number>({
 
 function Fieldset({ legend, children }: { legend: string; children: React.ReactNode }) {
   return (
-    <fieldset className="grid grid-cols-2 gap-1">
-      <legend className="mb-1 text-sm font-semibold">{legend}</legend>
+    <fieldset className="grid grid-cols-2 gap-2">
+      <legend className="mb-2 text-sm font-semibold">{legend}</legend>
       {children}
     </fieldset>
   );
 }
 
+// A checkbox drawn as a soft tile (docs/design/checkbox-options.html, no. 5):
+// light grey with a tick when on, white when off. The real checkbox stays
+// underneath, for the keyboard and screen readers.
 function Check({
   label,
   checked,
@@ -159,14 +163,14 @@ function Check({
   onChange: () => void;
 }) {
   return (
-    <label className="flex min-h-11 items-center gap-2 text-sm">
-      <input
-        type="checkbox"
-        className="size-5 accent-primary"
-        checked={checked}
-        onChange={onChange}
+    <label className="flex h-11 cursor-pointer items-center gap-2 rounded-[12px] border bg-card px-3 text-sm font-medium text-muted-foreground transition-colors select-none has-checked:border-muted has-checked:bg-muted has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-2">
+      <input type="checkbox" className="sr-only" checked={checked} onChange={onChange} />
+      <CheckIcon
+        aria-hidden
+        className={cn("size-4 shrink-0 transition-opacity", !checked && "opacity-0")}
+        strokeWidth={2.5}
       />
-      {label}
+      <span className="min-w-0 truncate">{label}</span>
     </label>
   );
 }
