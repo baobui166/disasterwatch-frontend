@@ -5,6 +5,7 @@ import { ALERT_LEVELS, type AlertLevel, type TimeRange } from "@/entities/event"
 import { cn } from "@/shared/lib";
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle } from "@/shared/ui";
 import { DEFAULT_PARAMS, type MapParams, RADII, type Radius, RANGES } from "../model/params";
+import { Segments } from "./Segments";
 
 type DialogFilters = Pick<MapParams, "range" | "levels" | "radius">;
 
@@ -106,38 +107,6 @@ function FilterForm({
         </Button>
       </div>
     </>
-  );
-}
-
-// One choice out of a few, as a row of pills.
-function Segments<T extends string | number>({
-  options,
-  value,
-  label,
-  onChange,
-}: {
-  options: readonly T[];
-  value: T;
-  label: (option: T) => string;
-  onChange: (option: T) => void;
-}) {
-  return (
-    <div className="col-span-2 flex gap-2">
-      {options.map((option) => (
-        <button
-          key={option}
-          type="button"
-          aria-pressed={value === option}
-          onClick={() => onChange(option)}
-          className={cn(
-            "h-11 flex-1 rounded-full border text-sm font-medium",
-            value === option ? "border-foreground bg-foreground text-background" : "bg-card",
-          )}
-        >
-          {label(option)}
-        </button>
-      ))}
-    </div>
   );
 }
 

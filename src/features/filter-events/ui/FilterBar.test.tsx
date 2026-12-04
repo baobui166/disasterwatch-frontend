@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeAll, expect, test, vi } from "vitest";
 import { i18n } from "@/shared/i18n";
@@ -87,4 +87,82 @@ test("reset puts the defaults back", async () => {
     levels: DEFAULT_PARAMS.levels,
     radius: DEFAULT_PARAMS.radius,
   });
+});
+
+// jsdom does no layout: a 300px-wide row over 700px of pills, scrolled by `left`.
+function sizeRow(row: HTMLElement, left: number) {
+  Object.defineProperties(row, {
+    scrollLeft: { value: left, configurable: true },
+    scrollWidth: { value: 700, configurable: true },
+    clientWidth: { value: 300, configurable: true },
+  });
+}
+const nextFrame = () => act(() => new Promise((r) => requestAnimationFrame(() => r(null))));
+
+test("the row fades on the side that still has pills to swipe to", async () => {
+  render(<FilterBar params={DEFAULT_PARAMS} onChange={vi.fn()} />);
+  const row = screen.getByRole("button", { name: "Tất cả" }).parentElement!;
+
+  sizeRow(row, 0);
+  await nextFrame();
+  expect(row).toHaveAttribute("data-more-after");
+  expect(row).not.toHaveAttribute("data-more-before");
+
+  sizeRow(row, 150);
+  act(() => row.dispatchEvent(new Event("scroll")));
+  expect(row).toHaveAttribute("data-more-before");
+  expect(row).toHaveAttribute("data-more-after");
+
+  sizeRow(row, 400);
+  act(() => row.dispatchEvent(new Event("scroll")));
+  expect(row).toHaveAttribute("data-more-before");
+  expect(row).not.toHaveAttribute("data-more-after");
+});
+
+// Phone and tablet: one summary button, the choices in a panel under it.
+test("compact: the button sums up the filters and opens a panel", async () => {
+  const user = userEvent.setup();
+  const { rerender } = render(<FilterBar compact params={DEFAULT_PARAMS} onChange={vi.fn()} />);
+  const button = screen.getByRole("button", { name: "Bộ lọc · 7 ngày · Tất cả loại" });
+  expect(button).toHaveAttribute("aria-expanded", "false");
+
+  rerender(
+    <FilterBar compact params={{ ...DEFAULT_PARAMS, types: ["flood"] }} onChange={vi.fn()} />,
+  );
+  expect(screen.getByRole("button", { name: "Bộ lọc · 7 ngày · Lũ lụt" })).toBeInTheDocument();
+  rerender(
+    <FilterBar
+      compact
+      params={{ ...DEFAULT_PARAMS, types: ["flood", "cyclone"], radius: 500 }}
+      onChange={vi.fn()}
+    />,
+  );
+  await user.click(screen.getByRole("button", { name: "Bộ lọc (1) · 7 ngày · 2 loại" }));
+  expect(await screen.findByRole("dialog", { name: "Bộ lọc" })).toBeInTheDocument();
+});
+
+test("compact: types and range in the panel apply at once", async () => {
+  const onChange = vi.fn();
+  const user = userEvent.setup();
+  render(
+    <FilterBar compact params={{ ...DEFAULT_PARAMS, types: ["cyclone"] }} onChange={onChange} />,
+  );
+  await user.click(screen.getByRole("button", { name: /Bộ lọc/ }));
+
+  await user.click(await screen.findByRole("button", { name: "Lũ lụt" }));
+  expect(onChange).toHaveBeenLastCalledWith({ types: ["cyclone", "flood"] });
+  await user.click(screen.getByRole("button", { name: "Tất cả loại" }));
+  expect(onChange).toHaveBeenLastCalledWith({ types: null });
+  await user.click(screen.getByRole("button", { name: "30 ngày" }));
+  expect(onChange).toHaveBeenLastCalledWith({ range: "30d" });
+});
+
+test("compact: the panel leads to the full dialog for level and radius", async () => {
+  const user = userEvent.setup();
+  render(<FilterBar compact params={DEFAULT_PARAMS} onChange={vi.fn()} />);
+  await user.click(screen.getByRole("button", { name: /Bộ lọc/ }));
+  await user.click(await screen.findByRole("button", { name: /Mức độ, bán kính/ }));
+
+  expect(await screen.findByRole("checkbox", { name: "Chưa xác định" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Áp dụng" })).toBeInTheDocument();
 });

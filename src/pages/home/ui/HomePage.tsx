@@ -83,11 +83,17 @@ export function HomePage() {
 
       <Header floating />
 
-      {/* Under the top bar on a phone; the bar's middle group on a wide screen. */}
+      {/* A summary button under the top bar on a phone or tablet; the bar's
+          middle group on a wide screen. */}
       <FilterBar
+        compact={!wide}
         params={params}
         onChange={setParams}
-        className="absolute inset-x-0 top-[76px] z-[1000] xl:inset-x-auto xl:top-4 xl:left-1/2 xl:w-max xl:max-w-[calc(100vw-480px)] xl:-translate-x-1/2"
+        className={
+          wide
+            ? "absolute top-4 left-1/2 z-[1000] w-max max-w-[calc(100vw-480px)] -translate-x-1/2"
+            : "absolute top-[76px] left-3 z-[1000]"
+        }
       />
 
       {wide ? (
@@ -122,7 +128,7 @@ export function HomePage() {
         <>
           {/* Data status and the alert scale, under the filters. Only the
               panels take taps; the map gets the rest. */}
-          <div className="pointer-events-none absolute inset-x-0 top-[120px] z-[1000] grid gap-2 [&>*]:pointer-events-auto">
+          <div className="pointer-events-none absolute inset-x-0 top-[124px] z-[1000] grid gap-2 [&>*]:pointer-events-auto">
             <div className="flex flex-wrap items-center gap-2 justify-self-start px-3">
               <SyncStatusChip />
               <LocateButton status={location.status} onLocate={location.locate} />

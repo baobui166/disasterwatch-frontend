@@ -21,3 +21,4 @@ export {
   DialogTrigger,
 } from "./dialog";
 export { Disclaimer } from "./disclaimer";
+export { Popover, PopoverContent, PopoverTrigger } from "./popover";

@@ -33,7 +33,11 @@
     "apply": "Apply",
     "reset": "Reset",
     "close": "Close",
-    "range": "Time range"
+    "range": "Time range",
+    "types": "Disaster types",
+    "allTypes": "All types",
+    "typeCount": "{{count}} types",
+    "more": "Alert level, radius around you"
   },
   "locate": {
     "button": "Use my location",

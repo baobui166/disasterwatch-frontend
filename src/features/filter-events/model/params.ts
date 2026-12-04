@@ -75,6 +75,13 @@ export function writeMapParams(params: MapParams): URLSearchParams {
   return search;
 }
 
+// Tapping a type adds it to, or takes it off, the shown types. None or all of
+// them left means every type ("All").
+export const toggleType = (types: EventType[] | null, type: EventType): EventType[] | null => {
+  const next = types?.includes(type) ? types.filter((t) => t !== type) : [...(types ?? []), type];
+  return next.length === 0 || next.length === EVENT_TYPES.length ? null : next;
+};
+
 // How many of the dialog's filters (level, radius) are not the default. The
 // range is always shown on the button, and the types are pills of their own.
 export const activeFilterCount = (params: MapParams): number =>
