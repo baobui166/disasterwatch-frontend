@@ -10,8 +10,8 @@ import { LANGUAGES } from "@/shared/i18n";
 // Radix gives it the keyboard (arrows, Enter, Escape) and the screen-reader
 // roles of a menu. The choice is remembered (see shared/i18n). `short` shows
 // only the code (VI) on the button, for the map's floating bar where the app
-// name needs the room, as a round pill (white in the phone's glass bar, glass
-// of its own on a wide screen).
+// name needs the room, as a round pill (a lighter pane in the phone's clear
+// glass bar, clear glass of its own on a wide screen).
 export function LanguageSwitcher({ short = false }: { short?: boolean }) {
   const { t, i18n } = useTranslation();
   const current = i18n.resolvedLanguage ?? LANGUAGES[0];
@@ -24,7 +24,7 @@ export function LanguageSwitcher({ short = false }: { short?: boolean }) {
         className={cn(
           "group flex shrink-0 items-center gap-1 rounded-full font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring",
           short
-            ? "h-10 pr-2.5 pl-3.5 text-[13px] max-md:border max-md:bg-card md:glass md:h-11 md:pr-3 md:pl-4"
+            ? "h-10 pr-2.5 pl-3.5 text-[13px] max-md:glass-clear-pane md:glass-clear md:h-11 md:pr-3 md:pl-4"
             : "h-11 border bg-card px-3 text-sm",
         )}
       >
