@@ -38,6 +38,7 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
         type="email"
         inputMode="email"
         autoComplete="email"
+        className="h-[46px] rounded-[14px]"
         autoCapitalize="none"
         error={errors.email?.message && t(errors.email.message)}
         {...register("email")}
@@ -47,11 +48,12 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
         label={t("fields.password")}
         type="password"
         autoComplete="current-password"
+        className="h-[46px] rounded-[14px]"
         error={errors.password?.message && t(errors.password.message)}
         {...register("password")}
       />
       <label className="flex min-h-11 items-center gap-3 text-sm">
-        <input type="checkbox" className="size-5 accent-primary" {...register("remember")} />
+        <input type="checkbox" className="size-4 accent-foreground" {...register("remember")} />
         {t("login.remember")}
       </label>
       {failure && (
@@ -59,7 +61,11 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
           {failure}
         </p>
       )}
-      <Button type="submit" className="h-11 w-full text-base" disabled={login.isPending}>
+      <Button
+        type="submit"
+        className="h-12 w-full rounded-full bg-foreground text-base text-background hover:bg-foreground/90"
+        disabled={login.isPending}
+      >
         {login.isPending ? t("login.submitting") : t("login.submit")}
       </Button>
     </form>

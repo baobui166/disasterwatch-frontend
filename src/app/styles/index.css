@@ -101,6 +101,19 @@
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
 
+  /* The event dots on the sign-in map: a soft ring that grows and fades. */
+  --animate-map-pulse: map-pulse 2.4s ease-out infinite;
+  @keyframes map-pulse {
+    from {
+      transform: scale(0.6);
+      opacity: 0.9;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
   /* The SOS button's signal rings: grow out from the button and fade. */
   --animate-sos-ripple: sos-ripple 2s cubic-bezier(0, 0, 0.2, 1) infinite;
   @keyframes sos-ripple {

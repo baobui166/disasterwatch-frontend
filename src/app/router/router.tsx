@@ -1,4 +1,5 @@
 import { createBrowserRouter } from "react-router";
+import { AuthLayout } from "../layouts/AuthLayout";
 import { MainLayout } from "../layouts/MainLayout";
 import { GuestOnly } from "./GuestOnly";
 import { RequireAuth } from "./RequireAuth";
@@ -13,9 +14,11 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <div className="min-h-dvh bg-background" />,
     lazy: () => import("@/pages/home").then((m) => ({ Component: m.HomePage })),
   },
+  // Sign-in and sign-up: the Viet Nam panel beside the form, full screen,
+  // with the disclaimer at the foot of the form instead of the footer.
   {
-    element: <MainLayout />,
-    hydrateFallbackElement: <div className="min-h-dvh" />,
+    element: <AuthLayout />,
+    hydrateFallbackElement: <div className="min-h-dvh bg-card" />,
     children: [
       {
         element: <GuestOnly />,
@@ -30,6 +33,12 @@ export const router = createBrowserRouter([
           },
         ],
       },
+    ],
+  },
+  {
+    element: <MainLayout />,
+    hydrateFallbackElement: <div className="min-h-dvh" />,
+    children: [
       {
         element: <RequireAuth />,
         children: [

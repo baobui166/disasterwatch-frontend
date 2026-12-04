@@ -15,7 +15,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registerSchema),
-    defaultValues: { name: "", email: "", password: "", phone: "" },
+    defaultValues: { name: "", email: "", password: "", confirmPassword: "", phone: "" },
   });
 
   const message = (key?: string) => (key ? t(key) : undefined);
@@ -30,6 +30,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         id="register-name"
         label={t("fields.name")}
         autoComplete="name"
+        className="h-[46px] rounded-[14px]"
         error={message(errors.name?.message)}
         {...register("name")}
       />
@@ -39,6 +40,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         type="email"
         inputMode="email"
         autoComplete="email"
+        className="h-[46px] rounded-[14px]"
         autoCapitalize="none"
         error={message(errors.email?.message)}
         {...register("email")}
@@ -48,9 +50,19 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         label={t("fields.password")}
         type="password"
         autoComplete="new-password"
+        className="h-[46px] rounded-[14px]"
         hint={t("password.hint")}
         error={message(errors.password?.message)}
         {...register("password")}
+      />
+      <FormField
+        id="register-confirm-password"
+        label={t("fields.confirmPassword")}
+        type="password"
+        autoComplete="new-password"
+        className="h-[46px] rounded-[14px]"
+        error={message(errors.confirmPassword?.message)}
+        {...register("confirmPassword")}
       />
       <FormField
         id="register-phone"
@@ -58,6 +70,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         type="tel"
         inputMode="tel"
         autoComplete="tel"
+        className="h-[46px] rounded-[14px]"
         error={message(errors.phone?.message)}
         {...register("phone")}
       />
@@ -66,7 +79,11 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
           {errorMessage(signUp.error)}
         </p>
       )}
-      <Button type="submit" className="h-11 w-full text-base" disabled={signUp.isPending}>
+      <Button
+        type="submit"
+        className="h-12 w-full rounded-full bg-foreground text-base text-background hover:bg-foreground/90"
+        disabled={signUp.isPending}
+      >
         {signUp.isPending ? t("register.submitting") : t("register.submit")}
       </Button>
     </form>
