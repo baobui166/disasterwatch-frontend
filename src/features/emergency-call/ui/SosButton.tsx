@@ -14,10 +14,20 @@ export function SosButton({ className }: { className?: string }) {
     <Dialog>
       <DialogTrigger
         className={cn(
-          "grid size-[68px] place-items-center rounded-full bg-sos text-[19px] font-extrabold tracking-wide text-sos-foreground shadow-[0_0_0_6px_rgb(217_56_30/0.18),0_8px_20px_rgb(217_56_30/0.35)]",
+          "relative isolate grid size-[68px] place-items-center rounded-full bg-sos text-[19px] font-extrabold tracking-wide text-sos-foreground shadow-[0_0_0_6px_rgb(217_56_30/0.18),0_8px_20px_rgb(217_56_30/0.35)]",
           className,
         )}
       >
+        {/* Two staggered rings pulse out so the button reads as live. Only
+            for users who have not asked their system for reduced motion. */}
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-10 rounded-full bg-sos motion-safe:animate-sos-ripple"
+        />
+        <span
+          aria-hidden
+          className="absolute inset-0 -z-10 rounded-full bg-sos motion-safe:animate-sos-ripple motion-safe:[animation-delay:1s]"
+        />
         {t("sos.button")}
       </DialogTrigger>
       <DialogContent closeLabel={t("sos.close")}>
