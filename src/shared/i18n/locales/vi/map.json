@@ -33,7 +33,11 @@
     "apply": "Áp dụng",
     "reset": "Đặt lại",
     "close": "Đóng",
-    "range": "Khoảng thời gian"
+    "range": "Khoảng thời gian",
+    "types": "Loại thiên tai",
+    "allTypes": "Tất cả loại",
+    "typeCount": "{{count}} loại",
+    "more": "Mức độ, bán kính quanh bạn"
   },
   "locate": {
     "button": "Dùng vị trí của tôi",
