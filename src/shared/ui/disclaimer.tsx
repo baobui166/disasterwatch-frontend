@@ -27,12 +27,13 @@ export function Disclaimer({
     </a>
   );
 
-  // The one-line form of the map's sheet: the numbers are red words in the
-  // sentence, so the SOS button stays the only loud thing on the screen.
+  // The short form for the map: a few words each for the note, the official
+  // source and the numbers. The numbers are red words in the sentence, so the
+  // SOS button stays the only loud thing on the screen.
   if (compact) {
     return (
       <p className={cn("text-[11px] leading-relaxed text-muted-foreground", className)}>
-        {t("footer.reference")} {nchmf}. {t("footer.callNow")}{" "}
+        {t("footer.short")} {t("footer.officialShort")} {nchmf}. {t("footer.callNow")}{" "}
         {EMERGENCY_NUMBERS.map(({ number, label }, i) => (
           <span key={number}>
             {i > 0 && " · "}

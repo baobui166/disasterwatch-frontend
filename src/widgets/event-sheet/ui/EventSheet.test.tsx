@@ -259,7 +259,7 @@ test("as a popover: an event opened on the map shows at once; closing it closes 
   renderSheet({ popover: true, events: [event("a")], totalCount: 1, selectedId: "a", onClose });
   expect(screen.getByRole("heading", { name: "Bão a" })).toBeInTheDocument();
   // The page shows the disclaimer on a wide screen, not the popover.
-  expect(screen.queryByText(/chỉ mang tính tham khảo/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/Chỉ để tham khảo/)).not.toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: /Toàn vùng/ }));
   expect(onClose).toHaveBeenCalled();
 });

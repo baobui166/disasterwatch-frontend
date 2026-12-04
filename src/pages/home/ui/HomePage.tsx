@@ -113,7 +113,8 @@ export function HomePage() {
               take taps; the map gets the rest. */}
           <div className="pointer-events-none absolute top-[88px] right-5 bottom-5 z-[1000] flex w-[360px] flex-col gap-3">
             <EventSheet popover className="min-h-0 flex-1" {...sheet} />
-            <SosButton className="pointer-events-auto mr-1 self-end" />
+            {/* my-4: room for its pulsing rings, so they never touch the panels. */}
+            <SosButton className="pointer-events-auto my-4 mr-1 self-end" />
             <Disclaimer compact className="glass pointer-events-auto rounded-3xl px-4 py-3" />
           </div>
         </>
@@ -129,7 +130,7 @@ export function HomePage() {
             <MapLegend className="ml-3 justify-self-start" />
           </div>
 
-          <SosButton className="absolute right-4 bottom-[calc(42dvh+12px)] z-[1001] md:right-6 md:bottom-6" />
+          <SosButton className="absolute right-4 bottom-[calc(42dvh+28px)] z-[1001] md:right-6 md:bottom-6" />
 
           <EventSheet {...sheet} />
         </>
