@@ -9,10 +9,11 @@ import { cn } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { buttonVariants } from "@/shared/ui";
 
-// The round buttons of the floating bar (docs/design/style-preview.html):
-// white inside the phone's glass bar, glass of their own on a wide screen.
+// The round buttons of the floating bar (docs/design/style-preview.html): a
+// lighter pane inside the phone's clear glass bar, clear glass of their own on
+// a wide screen (docs/design/header-glass.html).
 const roundButton =
-  "flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold max-md:border max-md:bg-card md:glass md:h-11";
+  "flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-[13px] font-semibold max-md:glass-clear-pane md:glass-clear md:h-11";
 
 // `floating`: over the full-screen map (home page). On a phone a glass bar;
 // on a wide screen, as in the reference's desktop, no bar: the name sits on
@@ -27,7 +28,7 @@ export function Header({ floating = false }: { floating?: boolean }) {
     <header
       className={cn(
         floating
-          ? "absolute inset-x-3 top-3 z-[1000] rounded-[20px] max-md:glass md:pointer-events-none md:inset-x-5 md:top-4"
+          ? "absolute inset-x-3 top-3 z-[1000] rounded-[20px] max-md:glass-clear md:pointer-events-none md:inset-x-5 md:top-4"
           : "sticky top-0 z-10 border-b bg-background/95 backdrop-blur",
       )}
     >

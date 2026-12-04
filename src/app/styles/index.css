@@ -140,6 +140,48 @@
   }
 }
 
+/* The floating header's clear glass (docs/design/header-glass.html, tuned by
+   the user: white 0%, blur 0, saturation 165%, rim 0.25). The map shows through
+   unblurred, a little more vivid, behind a faint lit edge and sheen. A user who
+   asked for less transparency gets the near-solid panel. */
+@utility glass-clear {
+  background-color: transparent;
+  background-image: linear-gradient(
+    160deg,
+    rgb(255 255 255 / 0.15) 0%,
+    transparent 40% 72%,
+    rgb(255 255 255 / 0.075) 100%
+  );
+  border: 1px solid rgb(255 255 255 / 0.475);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    inset 0 -1px 0 rgb(255 255 255 / 0.1),
+    var(--glass-shadow);
+  -webkit-backdrop-filter: saturate(165%);
+  backdrop-filter: saturate(165%);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--glass-solid);
+    background-image: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* A button inside the phone's clear bar: a lighter pane of the same glass. */
+@utility glass-clear-pane {
+  background-color: rgb(255 255 255 / 0.35);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.225),
+    0 1px 2px rgb(20 30 22 / 0.05);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background-color: var(--card);
+    border-color: var(--border);
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
