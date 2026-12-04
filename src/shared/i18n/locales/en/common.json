@@ -30,6 +30,8 @@
     "police": "Police",
     "fire": "Fire",
     "ambulance": "Ambulance",
-    "callNow": "If a life is in danger, call"
+    "short": "For reference only; may be late or wrong.",
+    "officialShort": "Official:",
+    "callNow": "Emergency:"
   }
 }

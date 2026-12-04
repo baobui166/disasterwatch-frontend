@@ -30,6 +30,8 @@
     "police": "Công an",
     "fire": "Cứu hỏa",
     "ambulance": "Cấp cứu",
-    "callNow": "Nguy hiểm đến tính mạng, gọi ngay"
+    "short": "Chỉ để tham khảo, có thể chậm hoặc sai.",
+    "officialShort": "Tin chính thức:",
+    "callNow": "Khẩn cấp:"
   }
 }

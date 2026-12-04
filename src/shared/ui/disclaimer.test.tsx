@@ -15,7 +15,7 @@ const telLinks = () =>
 
 test("the compact form keeps the reference note, NCHMF and the three numbers", () => {
   render(<Disclaimer compact />);
-  expect(screen.getByText(/chỉ mang tính tham khảo/)).toBeInTheDocument();
+  expect(screen.getByText(/Chỉ để tham khảo/)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "nchmf.gov.vn" })).toHaveAttribute(
     "href",
     "https://nchmf.gov.vn",
