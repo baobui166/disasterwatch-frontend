@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { LoginForm } from "@/features/login";
 import { ROUTES } from "@/shared/config";
 import { safeReturnTo } from "@/shared/lib";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui";
+import { AuthHeading } from "@/widgets/auth-shell";
 
 export function LoginPage() {
   const { t } = useTranslation("auth");
@@ -16,24 +16,22 @@ export function LoginPage() {
     : ROUTES.register;
 
   return (
-    <Card className="mx-auto w-full max-w-sm">
-      <CardHeader>
-        <CardTitle>
-          <h1 className="text-xl">{t("login.title")}</h1>
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="grid gap-4">
-        <LoginForm onSuccess={() => navigate(safeReturnTo(returnTo), { replace: true })} />
-        <p className="text-center text-sm">
-          {t("login.noAccount")}{" "}
-          <Link
-            to={toRegister}
-            className="font-medium text-primary underline-offset-2 hover:underline"
-          >
-            {t("login.toRegister")}
-          </Link>
-        </p>
-      </CardContent>
-    </Card>
+    <>
+      <AuthHeading
+        greeting={t("login.welcome")}
+        title={t("login.title")}
+        subtitle={t("login.subtitle")}
+      />
+      <LoginForm onSuccess={() => navigate(safeReturnTo(returnTo), { replace: true })} />
+      <p className="text-center text-sm text-muted-foreground">
+        {t("login.noAccount")}{" "}
+        <Link
+          to={toRegister}
+          className="font-semibold text-foreground underline underline-offset-3 hover:no-underline"
+        >
+          {t("login.toRegister")}
+        </Link>
+      </p>
+    </>
   );
 }

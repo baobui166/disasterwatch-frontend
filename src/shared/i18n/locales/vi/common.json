@@ -33,5 +33,8 @@
     "short": "Chỉ để tham khảo, có thể chậm hoặc sai.",
     "officialShort": "Tin chính thức:",
     "callNow": "Khẩn cấp:"
+  },
+  "field": {
+    "showPassword": "Hiện mật khẩu"
   }
 }
