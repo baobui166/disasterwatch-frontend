@@ -44,7 +44,9 @@ export function EventDetail({ event, position, onClose }: Props) {
   };
 
   const here = position !== null && inZone(event, position);
-  const severity = event.severity && formatSeverity(event.severity, i18n.language);
+  // Compact ("1.5M km²"), so it fits a tile; the exact figure is in the text below.
+  const severity =
+    event.severity && formatSeverity(event.severity, i18n.language, { compact: true });
   const source = t(`source.${event.source}`);
 
   return (
@@ -127,15 +129,21 @@ export function EventDetail({ event, position, onClose }: Props) {
 }
 
 // A number with a small uppercase label, like the reference's stat tiles.
+// Each tile is a size container: the number scales with the tile's width
+// (cqi), so it stays on one line from a small phone to a wide panel, and the
+// label is cut with an ellipsis rather than wrap (its full text in `title`).
 function Stat({ label, value, unit }: { label: string; value: string; unit?: string }) {
   return (
-    <div className="min-w-0 flex-1 rounded-2xl border bg-card px-2.5 py-2">
-      <dt className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+    <div className="@container min-w-0 flex-1 rounded-2xl border bg-card px-2.5 py-2">
+      <dt
+        title={label}
+        className="truncate text-[10px] font-semibold tracking-wider text-muted-foreground uppercase"
+      >
         {label}
       </dt>
-      <dd className="text-lg leading-tight font-bold tracking-tight">
+      <dd className="text-[clamp(0.8125rem,19cqi,1.125rem)] leading-tight font-bold tracking-tight whitespace-nowrap">
         {value}
-        {unit && <small className="text-[11px] font-semibold"> {unit}</small>}
+        {unit && <small className="text-[0.65em] font-semibold"> {unit}</small>}
       </dd>
     </div>
   );
