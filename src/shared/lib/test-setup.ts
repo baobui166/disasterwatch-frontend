@@ -2,7 +2,7 @@
 // (toBeInTheDocument, toHaveTextContent...) and unmounts after each test.
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
 
 afterEach(() => {
   cleanup();
@@ -14,3 +14,14 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+
+// No test opens a real realtime socket: pages get one that never connects.
+vi.mock("socket.io-client", () => {
+  const socket = {
+    on: () => socket,
+    off: () => socket,
+    connect: () => socket,
+    disconnect: () => socket,
+  };
+  return { io: () => socket };
+});

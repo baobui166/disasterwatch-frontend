@@ -7,6 +7,7 @@ import {
   sortByUrgency,
   SyncStatusChip,
   useEvents,
+  useLiveEvents,
 } from "@/entities/event";
 import { SosButton } from "@/features/emergency-call";
 import { FilterBar, useMapParams } from "@/features/filter-events";
@@ -30,6 +31,8 @@ export function HomePage() {
   const [params, setParams] = useMapParams();
   const location = useUserLocation();
   const events = useEvents(params.range);
+  // New and revised events show as the server stores them.
+  useLiveEvents();
 
   const position = location.position;
   const all = useMemo(() => events.data?.events ?? [], [events.data]);

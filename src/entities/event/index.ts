@@ -12,6 +12,7 @@ export type {
 export { ALERT_LEVELS, EVENT_TYPES } from "./model/types";
 export { getEvent, getEvents, getLastSync } from "./api/events";
 export { eventKeys, useEvent, useEvents, useLastSync } from "./model/queries";
+export { useLiveEvents } from "./model/useLiveEvents";
 export { formatSyncTime, type SyncState, useSyncState } from "./model/useSyncState";
 export { distanceKm, inZone, isNear } from "./lib/geo";
 export { formatSeverity } from "./lib/format";
