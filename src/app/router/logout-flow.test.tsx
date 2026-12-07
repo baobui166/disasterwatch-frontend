@@ -3,10 +3,10 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, Outlet, RouterProvider, useLocation } from "react-router";
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
-import { LogoutButton } from "@/features/logout";
 import { api } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
-import { clearUserId, getUserId, setUserId, useUserId } from "@/shared/session";
+import { clearUserId, getUserId, setUserId } from "@/shared/session";
+import { Header } from "@/widgets/header";
 import { RequireAuth } from "./RequireAuth";
 
 beforeAll(async () => {
@@ -23,12 +23,12 @@ function Where() {
   return <p data-testid="where">{location.pathname + location.search}</p>;
 }
 
-// Like the app: a layout whose header shows the sign-out button only while
-// signed in, and pages that load lazily.
+// Like the app: a layout with the real header (sign-out sits in its account
+// menu while signed in), and pages that load lazily.
 function Layout() {
   return (
     <>
-      {useUserId() && <LogoutButton />}
+      <Header />
       <Outlet />
     </>
   );
@@ -62,10 +62,18 @@ const start = (path: string) => {
   return router;
 };
 
-const signOut = () => userEvent.setup().click(screen.getByRole("button", { name: "Đăng xuất" }));
+// Opens the account menu in the header and chooses "Đăng xuất".
+const signOut = async () => {
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole("button", { name: /^Tài khoản/ }));
+  await user.click(await screen.findByRole("menuitem", { name: "Đăng xuất" }));
+};
 
 test("signing out on a protected page lands on the home page, not on sign-in", async () => {
   vi.spyOn(api, "post").mockResolvedValue({});
+  vi.spyOn(api, "get").mockResolvedValue({
+    user: { _id: "u1", name: "An", email: "an@example.com", phone: "", role: "citizen" },
+  });
   setUserId("u1");
   start("/me");
 
@@ -77,6 +85,9 @@ test("signing out on a protected page lands on the home page, not on sign-in", a
 
 test("signing out on a public page stays on that page", async () => {
   vi.spyOn(api, "post").mockResolvedValue({});
+  vi.spyOn(api, "get").mockResolvedValue({
+    user: { _id: "u1", name: "An", email: "an@example.com", phone: "", role: "citizen" },
+  });
   setUserId("u1");
   start("/about");
 
@@ -88,6 +99,9 @@ test("signing out on a public page stays on that page", async () => {
 
 test("after signing out, opening a protected page still asks to sign in", async () => {
   vi.spyOn(api, "post").mockResolvedValue({});
+  vi.spyOn(api, "get").mockResolvedValue({
+    user: { _id: "u1", name: "An", email: "an@example.com", phone: "", role: "citizen" },
+  });
   setUserId("u1");
   const router = start("/about");
   await signOut();

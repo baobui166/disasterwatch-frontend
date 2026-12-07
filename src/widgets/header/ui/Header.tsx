@@ -1,13 +1,12 @@
-import { CircleUser, Siren } from "lucide-react";
+import { Siren } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { useMe } from "@/entities/user";
-import { LogoutButton } from "@/features/logout";
 import { LanguageSwitcher } from "@/features/switch-language";
 import { ROUTES } from "@/shared/config";
 import { cn } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { buttonVariants } from "@/shared/ui";
+import { AccountMenu } from "./AccountMenu";
 
 // The round buttons of the floating bar (docs/design/style-preview.html): a
 // lighter pane inside the phone's clear glass bar, clear glass of their own on
@@ -22,7 +21,6 @@ const roundButton =
 export function Header({ floating = false }: { floating?: boolean }) {
   const { t } = useTranslation();
   const userId = useUserId();
-  const { data } = useMe();
 
   return (
     <header
@@ -62,24 +60,9 @@ export function Header({ floating = false }: { floating?: boolean }) {
         </Link>
         <LanguageSwitcher short={floating} />
         {userId ? (
-          <>
-            <Link
-              to={ROUTES.me}
-              className={
-                floating
-                  ? cn(roundButton, "w-10 sm:w-auto sm:px-3")
-                  : cn(buttonVariants({ variant: "ghost" }), "h-11 max-w-32")
-              }
-            >
-              <CircleUser aria-hidden className="size-5" />
-              <span className="sr-only sm:not-sr-only sm:max-w-32 sm:truncate">
-                {data?.user.name ?? t("nav.account")}
-              </span>
-            </Link>
-            <LogoutButton
-              className={floating ? cn(roundButton, "w-10 sm:w-auto sm:px-3") : undefined}
-            />
-          </>
+          <AccountMenu
+            buttonClassName={floating ? cn(roundButton, "w-10 md:w-11") : "size-11 hover:bg-muted"}
+          />
         ) : (
           <Link
             to={ROUTES.login}
