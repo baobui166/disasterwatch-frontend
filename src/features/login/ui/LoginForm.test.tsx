@@ -69,10 +69,10 @@ test("any other failure shows the translated error", async () => {
 test("signing in stores the session, caches the user and reports success", async () => {
   const user = {
     _id: "u1",
-    user_name: "An",
-    user_email: "an@example.com",
-    user_avatar: "",
-    user_phone: "",
+    name: "An",
+    email: "an@example.com",
+    phone: "",
+    role: "citizen",
   };
   const post = vi.spyOn(api, "post").mockResolvedValue({ user });
   const { onSuccess, client } = renderForm();

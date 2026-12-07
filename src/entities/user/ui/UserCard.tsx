@@ -5,14 +5,14 @@ import type { User } from "../model/types";
 export function UserCard({ user }: { user: User }) {
   const { t } = useTranslation();
   const rows = [
-    [t("me.name"), user.user_name],
-    [t("me.email"), user.user_email],
-    [t("me.phone"), user.user_phone || t("me.noPhone")],
+    [t("me.name"), user.name],
+    [t("me.email"), user.email],
+    [t("me.phone"), user.phone || t("me.noPhone")],
   ];
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{user.user_name}</CardTitle>
+        <CardTitle>{user.name}</CardTitle>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-3">
