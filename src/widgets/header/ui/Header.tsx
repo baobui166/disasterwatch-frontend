@@ -73,7 +73,7 @@ export function Header({ floating = false }: { floating?: boolean }) {
             >
               <CircleUser aria-hidden className="size-5" />
               <span className="sr-only sm:not-sr-only sm:max-w-32 sm:truncate">
-                {data?.user.user_name ?? t("nav.account")}
+                {data?.user.name ?? t("nav.account")}
               </span>
             </Link>
             <LogoutButton

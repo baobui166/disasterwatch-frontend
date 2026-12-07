@@ -123,7 +123,8 @@ Trang chủ là bản đồ thiên tai, đọc dữ liệu từ API `/events` c�
 - **Trạng thái nằm trên URL** (`features/filter-events`): `range` (`24h|7d|30d`), `type`, `level` (mặc định `green,orange,red`), `radius` (`100|300|500`), `view=all`, `event=<id>`. Gửi link là người nhận thấy đúng bản đồ đó. Nút "quay lại" đóng được sự kiện đang mở.
 - **Dữ liệu:**
   - Chỉ gọi API theo khoảng thời gian, còn lọc loại và mức làm ngay trong trình duyệt.
-  - Tự tải lại mỗi 2 phút (cho tới khi có realtime).
+  - Realtime (`useLiveEvents`): khi server báo `event:new` hoặc `event:updated`, danh sách và chi tiết sự kiện được tải lại, gộp các thông báo đến dồn dập thành một lần tải. Phòng khi mất kết nối, danh sách vẫn tự tải lại mỗi 10 phút; trạng thái đồng bộ mỗi 2 phút.
+  - Socket (`shared/api/realtime.ts`): mỗi tab một kết nối, tới cùng host với API. Kết nối gửi `userId` của phiên hiện tại; đăng nhập hay đăng xuất thì kết nối lại. Server từ chối hoặc ngắt vì token hết hạn thì làm mới phiên một lần rồi kết nối lại; làm mới không được thì phiên kết thúc như khi gọi HTTP.
 - **Vị trí người dùng** (`features/locate-user`):
   - Xin quyền khi mở trang. Đã bị từ chối thì chỉ hiện nút "Dùng vị trí của tôi".
   - Vị trí chỉ giữ trong bộ nhớ: không lưu, không gửi lên server.

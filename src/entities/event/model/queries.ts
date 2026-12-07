@@ -3,10 +3,14 @@ import { getEvent, getEvents, getLastSync } from "../api/events";
 import { RANGE_MS } from "../lib/filter";
 import type { TimeRange } from "./types";
 
-// Until realtime arrives (part 3), the map refreshes itself this often.
-const REFRESH_MS = 2 * 60 * 1000;
+// The socket brings changed events (useLiveEvents); asking again this often
+// covers a connection that is down. The sync status has no push, so it keeps
+// the sync's own pace.
+const EVENTS_FALLBACK_MS = 10 * 60 * 1000;
+const SYNC_STATUS_MS = 2 * 60 * 1000;
 
 export const eventKeys = {
+  all: ["events"] as const,
   // Keyed by the range, not the exact times, so the key does not change every second.
   list: (range: TimeRange) => ["events", "list", range] as const,
   detail: (id: string) => ["events", "detail", id] as const,
@@ -20,7 +24,7 @@ export function useEvents(range: TimeRange) {
       const to = new Date();
       return getEvents({ from: new Date(to.getTime() - RANGE_MS[range]), to });
     },
-    refetchInterval: REFRESH_MS,
+    refetchInterval: EVENTS_FALLBACK_MS,
   });
 }
 
@@ -38,6 +42,6 @@ export function useLastSync() {
   return useQuery({
     queryKey: eventKeys.lastSync,
     queryFn: getLastSync,
-    refetchInterval: REFRESH_MS,
+    refetchInterval: SYNC_STATUS_MS,
   });
 }
