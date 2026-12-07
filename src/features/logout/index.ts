@@ -1,1 +1,1 @@
-export { LogoutButton } from "./ui/LogoutButton";
+export { LogoutMenuItem } from "./ui/LogoutMenuItem";
