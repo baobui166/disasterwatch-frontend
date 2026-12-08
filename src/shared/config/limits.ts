@@ -5,4 +5,5 @@ export const LIMITS = {
   PERSON_NAME: 50,
   EMAIL: 254,
   PHONE: 20,
+  DESCRIPTION: 1000,
 } as const;

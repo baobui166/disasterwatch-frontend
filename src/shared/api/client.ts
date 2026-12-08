@@ -85,4 +85,6 @@ export const api = {
     http.get<ApiResponse<T>>(url, config).then((res) => res.data.metadata),
   post: <T>(url: string, body?: unknown, config?: AxiosRequestConfig) =>
     http.post<ApiResponse<T>>(url, body, config).then((res) => res.data.metadata),
+  patch: <T>(url: string, body?: unknown, config?: AxiosRequestConfig) =>
+    http.patch<ApiResponse<T>>(url, body, config).then((res) => res.data.metadata),
 };
