@@ -1,21 +1,37 @@
 export type {
+  AdminHelpRequest,
   HelpCategory,
   HelpRequest,
   NewHelpRequest,
+  RejectReason,
   RequestStatus,
   Urgency,
 } from "./model/types";
 export {
+  countOpenByTeam,
   HELP_CATEGORIES,
   isOpen,
   OPEN_STATUSES,
+  REJECT_REASONS,
   STAGES,
   stagesReached,
   URGENCIES,
 } from "./model/types";
 export { cancelHelpRequest, createHelpRequest, getMyRequests } from "./api/helpRequests";
+export type { AdminRequestDetail, StatusChangeBody, TeamOption } from "./api/adminRequests";
+export { assignRequestTeam, changeRequestStatus } from "./api/adminRequests";
 export { helpRequestKeys, putMyRequest, useMyRequests } from "./model/queries";
+export {
+  adminRequestKeys,
+  prefetchAdminRequest,
+  putAdminRequest,
+  useAdminRequest,
+  useClosedRequests,
+  useOpenCountByTeam,
+  useOpenRequests,
+} from "./model/adminQueries";
 export { useLiveMyRequests } from "./model/useLiveMyRequests";
+export { useLiveAdminRequests } from "./model/useLiveAdminRequests";
 export { CATEGORY_ICON } from "./ui/icons";
 export { StageTrack } from "./ui/StageTrack";
 export { StatusBadge } from "./ui/StatusBadge";
