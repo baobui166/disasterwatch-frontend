@@ -50,11 +50,11 @@ test("a changed request replaces its old self in the list and is reported", () =
   const onChange = vi.fn();
   renderHook(() => useLiveMyRequests(onChange), { wrapper });
 
-  const helping = request({ status: "in_progress" });
-  act(() => handlers.get("request:updated")?.(helping));
+  const checked = request({ status: "verified" });
+  act(() => handlers.get("request:updated")?.(checked));
 
-  expect(list()?.map((r) => r.status)).toEqual(["in_progress", "pending"]);
-  expect(onChange).toHaveBeenCalledWith(helping);
+  expect(list()?.map((r) => r.status)).toEqual(["verified", "pending"]);
+  expect(onChange).toHaveBeenCalledWith(checked);
 });
 
 test("the same status again is taken in without a second report", () => {

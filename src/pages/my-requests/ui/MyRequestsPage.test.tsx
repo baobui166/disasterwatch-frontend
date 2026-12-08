@@ -40,15 +40,14 @@ const request = (over: Partial<HelpRequest>): HelpRequest => ({
 
 const REQUESTS = [
   request({
-    id: "helping",
+    id: "checked",
     category: "medical",
     urgency: "high",
     description: "Bà ngoại bị ngã",
-    status: "in_progress",
+    status: "verified",
     statusHistory: [
       { status: "pending", note: null, at: "2026-12-08T00:12:00Z" },
-      { status: "verified", note: "Đã gọi xác nhận", at: "2026-12-08T00:30:00Z" },
-      { status: "in_progress", note: "Đội y tế đang tới", at: "2026-12-08T01:05:00Z" },
+      { status: "verified", note: "Đội y tế đang tới", at: "2026-12-08T00:30:00Z" },
     ],
   }),
   request({ id: "done", category: "food", status: "completed" }),
@@ -86,8 +85,8 @@ test("lists open requests first with their stage bar, then the closed ones", asy
 
   const open = await screen.findByRole("region", { name: "Đang mở" });
   const closed = screen.getByRole("region", { name: "Đã đóng" });
-  expect(within(open).getByRole("link", { name: /Y tế/ })).toHaveTextContent("Đang hỗ trợ");
-  expect(within(open).getByRole("list", { name: "Đã qua 3 trên 4 chặng" })).toBeInTheDocument();
+  expect(within(open).getByRole("link", { name: /Y tế/ })).toHaveTextContent("Đã xác minh");
+  expect(within(open).getByRole("list", { name: "Đã qua 2 trên 3 chặng" })).toBeInTheDocument();
   expect(within(closed).getAllByRole("link")).toHaveLength(2);
   // A refused request says why, in place of whom it was for.
   expect(within(closed).getByRole("link", { name: /Sơ tán/ })).toHaveTextContent(

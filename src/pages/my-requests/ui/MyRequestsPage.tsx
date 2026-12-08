@@ -27,7 +27,7 @@ const FLASH_MS = 4000;
 const newButton = cn(buttonVariants(), "h-12 rounded-xl text-[15px] font-medium");
 
 // "My requests" (docs/design/my-requests.html, option A): cards with a bar
-// of the four stages, open ones first; a card opens the request in full,
+// of the three stages, open ones first; a card opens the request in full,
 // with a timeline of its changes. On a phone the list and one request take
 // turns on the screen (`/requests`, `/requests/:requestId`); on a wide
 // screen the list stays on the left and the request shows on the right.

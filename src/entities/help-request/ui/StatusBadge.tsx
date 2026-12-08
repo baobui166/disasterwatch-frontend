@@ -2,12 +2,10 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib";
 import type { RequestStatus } from "../model/types";
 
-// Waiting is amber, moving is green (solid while help is on the way),
-// finished is grey, and a refusal is red.
+// Waiting is amber, checked is green, finished is grey, and a refusal is red.
 const TONE: Record<RequestStatus, string> = {
   pending: "bg-warning text-warning-foreground",
   verified: "bg-primary/12 text-primary",
-  in_progress: "bg-primary text-primary-foreground",
   completed: "bg-muted text-muted-foreground",
   rejected: "bg-destructive/10 text-destructive",
   cancelled: "bg-muted text-muted-foreground",

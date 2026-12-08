@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { cn } from "@/shared/lib";
 import { STAGES, stagesReached, type RequestStatus } from "../model/types";
 
-// The four stages of a request as a bar of four, filled as far as it has
+// The three stages of a request as a bar of three, filled as far as it has
 // gone. `labelled` names each stage under its part of the bar.
 export function StageTrack({
   status,
@@ -18,7 +18,7 @@ export function StageTrack({
   const reached = stagesReached(status);
   return (
     <ol
-      className={cn("grid grid-cols-4 gap-1", className)}
+      className={cn("grid grid-cols-3 gap-1", className)}
       aria-label={t("stage.label", { reached, total: STAGES.length })}
     >
       {STAGES.map((stage, i) => {
