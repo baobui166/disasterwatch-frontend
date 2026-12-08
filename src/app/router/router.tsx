@@ -1,7 +1,9 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
+import { ROUTES } from "@/shared/config";
 import { AuthLayout } from "../layouts/AuthLayout";
 import { MainLayout } from "../layouts/MainLayout";
 import { GuestOnly } from "./GuestOnly";
+import { RequireAdmin } from "./RequireAdmin";
 import { RequireAuth } from "./RequireAuth";
 
 // Each page is its own file to download (`lazy`), so the first visit, often
@@ -28,6 +30,23 @@ export const router = createBrowserRouter([
       {
         path: "requests/:requestId?",
         lazy: () => import("@/pages/my-requests").then((m) => ({ Component: m.MyRequestsPage })),
+      },
+      // The coordinators' dashboard, full screen with its own bar.
+      {
+        path: "admin",
+        element: <RequireAdmin />,
+        children: [
+          { index: true, element: <Navigate to={ROUTES.adminRequests} replace /> },
+          {
+            path: "requests/:requestId?",
+            lazy: () =>
+              import("@/pages/admin-dispatch").then((m) => ({ Component: m.AdminDispatchPage })),
+          },
+          {
+            path: "teams/:teamId?",
+            lazy: () => import("@/pages/admin-teams").then((m) => ({ Component: m.AdminTeamsPage })),
+          },
+        ],
       },
     ],
   },
