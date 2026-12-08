@@ -1,0 +1,123 @@
+{
+  "title": "Gửi yêu cầu hỗ trợ",
+  "back": "Về bản đồ",
+  "mapLabel": "Bản đồ chọn chỗ cần hỗ trợ",
+  "loading": "Đang tải…",
+  "toMap": "Về bản đồ",
+  "pin": {
+    "title": "Ghim đúng chỗ cần hỗ trợ chưa?",
+    "body": "Kéo bản đồ để đưa ghim tới đúng nhà. Gửi hộ người khác thì ghim ở nơi họ đang ở.",
+    "locating": "Đang lấy vị trí của bạn…",
+    "noLocation": "Không lấy được vị trí của bạn, hãy kéo bản đồ tới chỗ cần hỗ trợ",
+    "mine": "Vị trí của tôi",
+    "confirm": "Đúng vị trí này",
+    "zoomIn": "Phóng to để ghim"
+  },
+  "place": {
+    "change": "Đổi vị trí",
+    "dragHint": "Kéo bản đồ để chỉnh",
+    "notPrecise": "Bản đồ đang ở quá xa, hãy phóng to và đưa ghim tới đúng nhà"
+  },
+  "form": {
+    "category": "Cần gì?",
+    "urgency": "Mức khẩn cấp",
+    "description": "Mô tả",
+    "descriptionPlaceholder": "Chuyện gì đang xảy ra, có mấy người, ai cần giúp gấp",
+    "name": "Tên người cần giúp",
+    "phone": "SĐT liên hệ",
+    "phoneHint": "Điền sẵn từ tài khoản của bạn. Gửi hộ thì đổi thành số của người đó.",
+    "phoneSaved": "Số này cũng được lưu vào tài khoản của bạn",
+    "submit": "Gửi yêu cầu",
+    "sending": "Đang gửi…",
+    "pinFirst": "Hãy phóng to bản đồ và ghim đúng chỗ trước khi gửi"
+  },
+  "category": {
+    "food": "Lương thực",
+    "evacuation": "Sơ tán",
+    "medical": "Y tế"
+  },
+  "urgency": {
+    "low": "Thấp",
+    "medium": "Trung bình",
+    "high": "Cao"
+  },
+  "validation": {
+    "categoryRequired": "Chọn loại nhu cầu",
+    "urgencyRequired": "Chọn mức khẩn cấp",
+    "descriptionRequired": "Nhập mô tả",
+    "descriptionTooLong": "Mô tả tối đa 1000 ký tự",
+    "nameRequired": "Nhập tên người cần giúp",
+    "nameTooLong": "Tên tối đa 50 ký tự",
+    "phoneRequired": "Nhập số điện thoại",
+    "phoneInvalid": "Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84"
+  },
+  "sent": {
+    "title": "Đã gửi yêu cầu",
+    "body": "Đội điều phối sẽ xác minh rồi gọi tới {{phone}}. Hãy để ý điện thoại.",
+    "urgent": "Nguy hiểm đến tính mạng thì đừng chờ, gọi"
+  },
+  "limit": {
+    "title": "Bạn đang có {{limit}} yêu cầu chưa xong",
+    "body": "Mỗi tài khoản mở tối đa {{limit}} yêu cầu cùng lúc, để đội điều phối không bị trùng lặp. Hãy đợi các yêu cầu cũ được xử lý.",
+    "urgent": "Nguy hiểm đến tính mạng thì gọi ngay"
+  },
+  "toMine": "Xem yêu cầu của tôi",
+  "stage": {
+    "pending": "Đã gửi",
+    "verified": "Xác minh",
+    "in_progress": "Hỗ trợ",
+    "completed": "Xong",
+    "label": "Đã qua {{reached}} trên {{total}} chặng"
+  },
+  "status": {
+    "pending": "Chờ xác minh",
+    "verified": "Đã xác minh",
+    "in_progress": "Đang hỗ trợ",
+    "completed": "Hoàn thành",
+    "rejected": "Bị từ chối",
+    "cancelled": "Đã huỷ"
+  },
+  "history": {
+    "pending": "Đã gửi",
+    "verified": "Đã xác minh",
+    "in_progress": "Đang hỗ trợ",
+    "completed": "Hoàn thành",
+    "rejected": "Bị từ chối",
+    "cancelled": "Đã huỷ"
+  },
+  "mine": {
+    "title": "Yêu cầu của tôi",
+    "backToList": "Về danh sách",
+    "live": "Tự cập nhật",
+    "open": "Đang mở",
+    "closed": "Đã đóng",
+    "new": "Gửi yêu cầu mới",
+    "forOpen": "Cho {{name}}, gửi {{when}}",
+    "forClosed": "Cho {{name}}, {{when}}",
+    "today": "hôm nay",
+    "yesterday": "hôm qua",
+    "notYet": "chưa tới",
+    "notFound": "Không tìm thấy yêu cầu này trong các yêu cầu của bạn",
+    "person": "Người cần giúp",
+    "phone": "SĐT liên hệ",
+    "urgency": "Mức khẩn cấp",
+    "place": "Vị trí trên bản đồ: {{coords}}",
+    "progress": "Tiến độ",
+    "changed": "{{category}}: {{status}}",
+    "empty": {
+      "title": "Bạn chưa gửi yêu cầu nào",
+      "body": "Cần lương thực, sơ tán hay y tế, cho bạn hoặc người thân? Gửi vị trí và nhu cầu, đội điều phối sẽ liên hệ.",
+      "action": "Gửi yêu cầu hỗ trợ"
+    }
+  },
+  "cancel": {
+    "action": "Huỷ yêu cầu",
+    "note": "Huỷ được khi yêu cầu chưa hoàn thành",
+    "title": "Huỷ yêu cầu \"{{category}}\"?",
+    "body": "Đội điều phối sẽ không xử lý yêu cầu này nữa. Huỷ xong không mở lại được; nếu vẫn cần giúp, hãy gửi yêu cầu mới.",
+    "confirm": "Huỷ yêu cầu",
+    "cancelling": "Đang huỷ…",
+    "keep": "Giữ lại",
+    "close": "Đóng"
+  }
+}

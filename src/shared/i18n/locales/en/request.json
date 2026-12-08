@@ -1,0 +1,123 @@
+{
+  "title": "Send a help request",
+  "back": "Back to the map",
+  "mapLabel": "Map to choose where help is needed",
+  "loading": "Loading…",
+  "toMap": "Back to the map",
+  "pin": {
+    "title": "Is the pin on the right place?",
+    "body": "Drag the map to bring the pin onto the house. Sending for someone else? Pin where they are.",
+    "locating": "Finding your location…",
+    "noLocation": "Your location is not available. Drag the map to where help is needed",
+    "mine": "My location",
+    "confirm": "This is the place",
+    "zoomIn": "Zoom in to pin"
+  },
+  "place": {
+    "change": "Change",
+    "dragHint": "Drag the map to adjust",
+    "notPrecise": "The map is too far out. Zoom in and bring the pin onto the house"
+  },
+  "form": {
+    "category": "What is needed?",
+    "urgency": "How urgent",
+    "description": "Description",
+    "descriptionPlaceholder": "What is happening, how many people, who needs help first",
+    "name": "Name of the person who needs help",
+    "phone": "Contact phone",
+    "phoneHint": "Filled in from your account. Sending for someone else? Use their number.",
+    "phoneSaved": "This number is also saved to your account",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "pinFirst": "Zoom in and pin the right place before sending"
+  },
+  "category": {
+    "food": "Food",
+    "evacuation": "Evacuation",
+    "medical": "Medical"
+  },
+  "urgency": {
+    "low": "Low",
+    "medium": "Medium",
+    "high": "High"
+  },
+  "validation": {
+    "categoryRequired": "Choose what is needed",
+    "urgencyRequired": "Choose how urgent it is",
+    "descriptionRequired": "Describe what is happening",
+    "descriptionTooLong": "At most 1000 characters",
+    "nameRequired": "Enter the name of the person who needs help",
+    "nameTooLong": "At most 50 characters",
+    "phoneRequired": "Enter a phone number",
+    "phoneInvalid": "10 digits starting with 0, or +84"
+  },
+  "sent": {
+    "title": "Request sent",
+    "body": "The coordinators will check it, then call {{phone}}. Keep the phone close.",
+    "urgent": "If a life is in danger, don't wait: call"
+  },
+  "limit": {
+    "title": "You have {{limit}} requests still open",
+    "body": "Each account can have at most {{limit}} open at once, so the coordinators get no duplicates. Wait for the earlier ones to be handled.",
+    "urgent": "If a life is in danger, call now"
+  },
+  "toMine": "See my requests",
+  "stage": {
+    "pending": "Sent",
+    "verified": "Verified",
+    "in_progress": "Helping",
+    "completed": "Done",
+    "label": "{{reached}} of {{total}} stages reached"
+  },
+  "status": {
+    "pending": "Waiting to be checked",
+    "verified": "Checked",
+    "in_progress": "Help on the way",
+    "completed": "Done",
+    "rejected": "Turned down",
+    "cancelled": "Cancelled"
+  },
+  "history": {
+    "pending": "Sent",
+    "verified": "Checked",
+    "in_progress": "Help on the way",
+    "completed": "Done",
+    "rejected": "Turned down",
+    "cancelled": "Cancelled"
+  },
+  "mine": {
+    "title": "My requests",
+    "backToList": "Back to the list",
+    "live": "Updates live",
+    "open": "Open",
+    "closed": "Closed",
+    "new": "Send a new request",
+    "forOpen": "For {{name}}, sent {{when}}",
+    "forClosed": "For {{name}}, {{when}}",
+    "today": "today",
+    "yesterday": "yesterday",
+    "notYet": "not yet",
+    "notFound": "This request is not among yours",
+    "person": "Person who needs help",
+    "phone": "Contact phone",
+    "urgency": "How urgent",
+    "place": "Place on the map: {{coords}}",
+    "progress": "Progress",
+    "changed": "{{category}}: {{status}}",
+    "empty": {
+      "title": "You have not sent a request yet",
+      "body": "Need food, evacuation or medical help, for you or someone close? Send the place and what is needed, and the coordinators will get in touch.",
+      "action": "Send a help request"
+    }
+  },
+  "cancel": {
+    "action": "Cancel request",
+    "note": "A request can be cancelled until it is done",
+    "title": "Cancel the \"{{category}}\" request?",
+    "body": "The coordinators will stop working on it. A cancelled request cannot be opened again; if help is still needed, send a new one.",
+    "confirm": "Cancel request",
+    "cancelling": "Cancelling…",
+    "keep": "Keep it",
+    "close": "Close"
+  }
+}

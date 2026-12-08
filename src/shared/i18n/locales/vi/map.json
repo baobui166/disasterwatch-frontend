@@ -47,8 +47,9 @@
     "button": "SOS",
     "title": "Gọi khẩn cấp",
     "description": "Trong tình huống nguy hiểm đến tính mạng, hãy gọi ngay:",
-    "comingSoon": "Gửi yêu cầu cứu trợ qua ứng dụng: sắp có.",
-    "close": "Đóng"
+    "close": "Đóng",
+    "requestHint": "Cần lương thực, sơ tán hay y tế? Gửi vị trí và nhu cầu để đội điều phối liên hệ.",
+    "request": "Gửi yêu cầu hỗ trợ"
   },
   "sovereignty": {
     "hoangsa": "Quần đảo Hoàng Sa (Việt Nam)",

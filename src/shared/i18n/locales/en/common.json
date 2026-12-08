@@ -6,7 +6,8 @@
     "login": "Sign in",
     "register": "Sign up",
     "account": "Account",
-    "profile": "Profile"
+    "profile": "Profile",
+    "myRequests": "My requests"
   },
   "language": {
     "label": "Language",
@@ -37,5 +38,6 @@
   },
   "field": {
     "showPassword": "Show password"
-  }
+  },
+  "or": "or"
 }
