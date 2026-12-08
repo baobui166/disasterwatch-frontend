@@ -30,8 +30,7 @@ export function RequestCard({
     today: t("mine.today"),
     yesterday: t("mine.yesterday"),
   });
-  const reason =
-    request.status === "rejected" ? request.statusHistory.at(-1)?.note : null;
+  const reason = request.rejectReason ? t(`reason.${request.rejectReason}`) : null;
 
   return (
     <Link

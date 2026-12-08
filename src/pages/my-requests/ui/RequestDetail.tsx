@@ -1,3 +1,4 @@
+import { Phone, UsersRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type HelpRequest, isOpen, StatusBadge } from "@/entities/help-request";
 import { CancelRequest } from "@/features/cancel-help-request";
@@ -5,9 +6,9 @@ import { cn, formatVnPhone } from "@/shared/lib";
 import { MiniMap } from "./MiniMap";
 import { Timeline } from "./Timeline";
 
-// One request in full: who needs help and how to reach them, what they said,
-// where they are, every change of status so far, and the way to cancel it
-// while it is still open.
+// One request in full: the team that will call (once verified), who needs
+// help and how to reach them, what they said, where they are, every change of
+// status so far, and the way to cancel it while it is still open.
 export function RequestDetail({
   request,
   onCancelled,
@@ -27,6 +28,25 @@ export function RequestDetail({
         </h2>
         <StatusBadge status={request.status} />
       </header>
+
+      {request.team && (
+        <div className="grid grid-cols-[20px_1fr_auto] items-center gap-3 rounded-xl border border-primary bg-[#f1f7f3] px-3.5 py-3 shadow-[inset_0_0_0_1px_var(--primary)]">
+          <UsersRound aria-hidden className="size-5 text-primary" strokeWidth={1.75} />
+          <p className="min-w-0 text-sm">
+            <span className="block font-medium">{t("mine.teamWillCall", { team: request.team.name })}</span>
+            <span className="text-[13px] text-muted-foreground tabular-nums">
+              {t("mine.teamFrom", { phone: formatVnPhone(request.team.leaderPhone) })}
+            </span>
+          </p>
+          <a
+            href={`tel:${request.team.leaderPhone}`}
+            aria-label={t("mine.callTeam", { team: request.team.name })}
+            className="grid size-10 place-items-center rounded-full text-primary hover:bg-primary/10"
+          >
+            <Phone aria-hidden className="size-[18px]" />
+          </a>
+        </div>
+      )}
 
       <dl className="grid text-sm">
         <Fact label={t("mine.person")}>{request.contactName}</Fact>

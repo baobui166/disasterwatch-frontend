@@ -32,7 +32,9 @@ const request = (over: Partial<HelpRequest>): HelpRequest => ({
   contactPhone: "0912345678",
   location: { lat: 16.4637, lng: 107.5909 },
   status: "pending",
-  statusHistory: [{ status: "pending", note: null, at: "2026-12-08T00:12:00Z" }],
+  rejectReason: null,
+  team: null,
+  statusHistory: [{ status: "pending", reason: null, at: "2026-12-08T00:12:00Z" }],
   createdAt: "2026-12-08T00:12:00Z",
   updatedAt: "2026-12-08T00:12:00Z",
   ...over,
@@ -45,9 +47,10 @@ const REQUESTS = [
     urgency: "high",
     description: "Bà ngoại bị ngã",
     status: "verified",
+    team: { name: "Đội y tế Phú Xuân", leaderPhone: "0905214377" },
     statusHistory: [
-      { status: "pending", note: null, at: "2026-12-08T00:12:00Z" },
-      { status: "verified", note: "Đội y tế đang tới", at: "2026-12-08T00:30:00Z" },
+      { status: "pending", reason: null, at: "2026-12-08T00:12:00Z" },
+      { status: "verified", reason: null, at: "2026-12-08T00:30:00Z" },
     ],
   }),
   request({ id: "done", category: "food", status: "completed" }),
@@ -55,9 +58,10 @@ const REQUESTS = [
     id: "refused",
     category: "evacuation",
     status: "rejected",
+    rejectReason: "duplicate",
     statusHistory: [
-      { status: "pending", note: null, at: "2026-12-07T00:12:00Z" },
-      { status: "rejected", note: "Trùng với yêu cầu khác", at: "2026-12-07T01:00:00Z" },
+      { status: "pending", reason: null, at: "2026-12-07T00:12:00Z" },
+      { status: "rejected", reason: "duplicate", at: "2026-12-07T01:00:00Z" },
     ],
   }),
 ];
@@ -90,11 +94,11 @@ test("lists open requests first with their stage bar, then the closed ones", asy
   expect(within(closed).getAllByRole("link")).toHaveLength(2);
   // A refused request says why, in place of whom it was for.
   expect(within(closed).getByRole("link", { name: /Sơ tán/ })).toHaveTextContent(
-    "Trùng với yêu cầu khác",
+    "Trùng với một yêu cầu khác đang được xử lý",
   );
 });
 
-test("a card opens the request in full, with the timeline and its notes", async () => {
+test("a card opens the request in full, with the team that will call and the timeline", async () => {
   renderAt("/requests");
   const user = userEvent.setup();
 
@@ -103,7 +107,11 @@ test("a card opens the request in full, with the timeline and its notes", async 
   const detail = await screen.findByRole("article", { name: "Y tế" });
   expect(within(detail).getByText("0912 345 678")).toHaveAttribute("href", "tel:0912345678");
   expect(within(detail).getByText("Cao")).toBeInTheDocument();
-  expect(within(detail).getByText("Đội y tế đang tới")).toBeInTheDocument();
+  expect(within(detail).getByText("Đội y tế Phú Xuân sẽ liên hệ")).toBeInTheDocument();
+  expect(within(detail).getByRole("link", { name: "Gọi Đội y tế Phú Xuân" })).toHaveAttribute(
+    "href",
+    "tel:0905214377",
+  );
   expect(within(detail).getByText("Hoàn thành")).toBeInTheDocument();
   expect(within(detail).getByRole("button", { name: "Huỷ yêu cầu" })).toBeInTheDocument();
   // On a phone the list makes way for the request.
