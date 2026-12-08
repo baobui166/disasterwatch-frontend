@@ -14,6 +14,23 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <div className="min-h-dvh bg-background" />,
     lazy: () => import("@/pages/home").then((m) => ({ Component: m.HomePage })),
   },
+  // Help requests, full screen with their own bars, so no MainLayout:
+  // sending one on a map like the home page, and following the ones sent.
+  // A guest is sent to sign in and brought back here.
+  {
+    element: <RequireAuth />,
+    hydrateFallbackElement: <div className="min-h-dvh bg-background" />,
+    children: [
+      {
+        path: "requests/new",
+        lazy: () => import("@/pages/new-request").then((m) => ({ Component: m.NewRequestPage })),
+      },
+      {
+        path: "requests/:requestId?",
+        lazy: () => import("@/pages/my-requests").then((m) => ({ Component: m.MyRequestsPage })),
+      },
+    ],
+  },
   // Sign-in and sign-up: the Viet Nam panel beside the form, full screen,
   // with the disclaimer at the foot of the form instead of the footer.
   {

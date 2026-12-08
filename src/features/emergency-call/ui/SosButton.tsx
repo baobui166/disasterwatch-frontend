@@ -1,12 +1,20 @@
-import { Phone } from "lucide-react";
+import { LifeBuoy, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { EMERGENCY_NUMBERS } from "@/shared/config";
+import { Link } from "react-router";
+import { EMERGENCY_NUMBERS, ROUTES } from "@/shared/config";
 import { cn } from "@/shared/lib";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/shared/ui";
+import {
+  buttonVariants,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+  DialogTrigger,
+} from "@/shared/ui";
 
-// The SOS button. Until requests can be sent from the app (Module C) it does
-// the one useful thing it can: put the emergency numbers one tap away. It
-// must never lead to a dead end for someone in danger.
+// The SOS button: the emergency numbers one tap away first, since the app
+// replaces no hotline, then the way to send a help request (project-spec C1).
+// A guest who takes it is asked to sign in and comes back to the form.
 export function SosButton({ className }: { className?: string }) {
   const { t } = useTranslation("map");
   const { t: tc } = useTranslation();
@@ -47,7 +55,16 @@ export function SosButton({ className }: { className?: string }) {
             </li>
           ))}
         </ul>
-        <p className="text-sm text-muted-foreground">{t("sos.comingSoon")}</p>
+        <div className="grid gap-3 border-t pt-4">
+          <p className="text-sm text-muted-foreground">{t("sos.requestHint")}</p>
+          <Link
+            to={ROUTES.newRequest}
+            className={cn(buttonVariants(), "h-12 rounded-2xl text-base font-medium")}
+          >
+            <LifeBuoy aria-hidden className="size-5" />
+            {t("sos.request")}
+          </Link>
+        </div>
       </DialogContent>
     </Dialog>
   );

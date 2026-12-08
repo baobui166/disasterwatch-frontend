@@ -1,4 +1,4 @@
-import { CircleUser, UserRound } from "lucide-react";
+import { CircleUser, LifeBuoy, UserRound } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
@@ -18,7 +18,8 @@ const item =
   "flex h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 text-sm outline-none select-none data-[highlighted]:bg-muted";
 
 // The signed-in person in the header: only a round picture with their
-// initial. It opens a menu with who is signed in, the profile and sign-out.
+// initial. It opens a menu with who is signed in, the profile, their help
+// requests and sign-out.
 // Radix gives it the keyboard (arrows, Enter, Escape) and the menu roles.
 // `buttonClassName` fits the picture to the bar it sits in.
 export function AccountMenu({ buttonClassName }: { buttonClassName?: string }) {
@@ -64,6 +65,12 @@ export function AccountMenu({ buttonClassName }: { buttonClassName?: string }) {
             <Link to={ROUTES.me}>
               <UserRound aria-hidden className="size-4 text-muted-foreground" />
               {t("nav.profile")}
+            </Link>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item asChild className={item}>
+            <Link to={ROUTES.myRequests}>
+              <LifeBuoy aria-hidden className="size-4 text-muted-foreground" />
+              {t("nav.myRequests")}
             </Link>
           </DropdownMenu.Item>
           <DropdownMenu.Separator className="mx-1 my-1 h-px bg-border" />
