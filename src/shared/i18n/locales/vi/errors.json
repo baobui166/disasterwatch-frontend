@@ -9,5 +9,9 @@
     "500": "Máy chủ đang gặp sự cố. Vui lòng thử lại sau.",
     "unknown": "Đã có lỗi xảy ra. Vui lòng thử lại."
   },
-  "code": {}
+  "code": {
+    "OPEN_REQUESTS_LIMIT": "Tài khoản đã có đủ số yêu cầu đang mở.",
+    "REQUEST_NOT_FOUND": "Không tìm thấy yêu cầu này.",
+    "REQUEST_NOT_OPEN": "Yêu cầu này đã đóng nên không huỷ được nữa."
+  }
 }

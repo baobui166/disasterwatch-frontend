@@ -6,7 +6,8 @@
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "account": "Tài khoản",
-    "profile": "Hồ sơ"
+    "profile": "Hồ sơ",
+    "myRequests": "Yêu cầu của tôi"
   },
   "language": {
     "label": "Ngôn ngữ",
@@ -37,5 +38,6 @@
   },
   "field": {
     "showPassword": "Hiện mật khẩu"
-  }
+  },
+  "or": "hoặc"
 }

@@ -9,5 +9,9 @@
     "500": "The server is having trouble. Please try again later.",
     "unknown": "Something went wrong. Please try again."
   },
-  "code": {}
+  "code": {
+    "OPEN_REQUESTS_LIMIT": "This account already has the most open requests it may have.",
+    "REQUEST_NOT_FOUND": "This request was not found.",
+    "REQUEST_NOT_OPEN": "This request is already closed and can no longer be cancelled."
+  }
 }

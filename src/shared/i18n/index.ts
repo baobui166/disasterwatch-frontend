@@ -5,10 +5,12 @@ import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enErrors from "./locales/en/errors.json";
 import enMap from "./locales/en/map.json";
+import enRequest from "./locales/en/request.json";
 import viAuth from "./locales/vi/auth.json";
 import viCommon from "./locales/vi/common.json";
 import viErrors from "./locales/vi/errors.json";
 import viMap from "./locales/vi/map.json";
+import viRequest from "./locales/vi/request.json";
 
 export const LANGUAGES = ["vi", "en"] as const;
 export type Language = (typeof LANGUAGES)[number];
@@ -22,13 +24,13 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      vi: { common: viCommon, auth: viAuth, errors: viErrors, map: viMap },
-      en: { common: enCommon, auth: enAuth, errors: enErrors, map: enMap },
+      vi: { common: viCommon, auth: viAuth, errors: viErrors, map: viMap, request: viRequest },
+      en: { common: enCommon, auth: enAuth, errors: enErrors, map: enMap, request: enRequest },
     },
     supportedLngs: LANGUAGES,
     nonExplicitSupportedLngs: true,
     fallbackLng: "vi",
-    ns: ["common", "auth", "errors", "map"],
+    ns: ["common", "auth", "errors", "map", "request"],
     defaultNS: "common",
     detection: {
       order: ["localStorage", "navigator"],

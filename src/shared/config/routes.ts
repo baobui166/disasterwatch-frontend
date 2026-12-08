@@ -4,4 +4,6 @@ export const ROUTES = {
   login: "/login",
   register: "/register",
   me: "/me",
+  myRequests: "/requests",
+  newRequest: "/requests/new",
 } as const;

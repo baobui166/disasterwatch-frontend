@@ -47,8 +47,9 @@
     "button": "SOS",
     "title": "Emergency call",
     "description": "If a life is in danger, call now:",
-    "comingSoon": "Sending a help request from the app: coming soon.",
-    "close": "Close"
+    "close": "Close",
+    "requestHint": "Need food, evacuation or medical help? Send where you are and what you need, and the coordinators will get in touch.",
+    "request": "Send a help request"
   },
   "sovereignty": {
     "hoangsa": "Hoang Sa Archipelago (Viet Nam)",

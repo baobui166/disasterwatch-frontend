@@ -1,7 +1,5 @@
 /// <reference types="leaflet.markercluster" />
-import "leaflet/dist/leaflet.css";
 import "react-leaflet-cluster/dist/assets/MarkerCluster.css";
-import "./DisasterMap.css";
 
 import { useEffect, useMemo } from "react";
 import L from "leaflet";
@@ -15,7 +13,6 @@ import {
   Marker,
   Pane,
   Polygon,
-  TileLayer,
   useMap,
 } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
@@ -29,17 +26,16 @@ import {
   type LatLng,
   type ZoneGeometry,
 } from "@/entities/event";
-import { BASEMAP_LABELS_URL, BASEMAP_URL } from "@/shared/config";
 import {
   clusterLevel,
   LEVEL_COLOR,
   PRIMARY_COLOR,
   radiusBounds,
   REGION_BOUNDS,
-  SOVEREIGNTY_LABELS,
   USER_COLOR,
   ZONE_FILL,
 } from "../lib/view";
+import { BaseLayers } from "./BaseLayers";
 
 interface Props {
   events: DisasterEvent[];
@@ -50,9 +46,7 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-const ATTRIBUTION = "Esri, HERE, Garmin, &copy; OpenStreetMap";
 const ZONE_PANE = "dw-zones";
-const LABEL_PANE = "dw-labels";
 const GRADIENT_ID = (level: string) => `dw-zone-${level}`;
 
 // The disaster map: Esri Light Gray tiles, our sovereignty labels, the
@@ -66,14 +60,10 @@ export function DisasterMap({ events, position, radiusKm, focus, selectedId, onS
       zoomControl={false}
       worldCopyJump
     >
-      <TileLayer url={BASEMAP_URL} attribution={ATTRIBUTION} maxZoom={16} />
-      {BASEMAP_LABELS_URL && <TileLayer url={BASEMAP_LABELS_URL} maxZoom={16} />}
+      <BaseLayers />
 
       <Pane name={ZONE_PANE} style={{ zIndex: 350 }}>
         <Zones events={events} />
-      </Pane>
-      <Pane name={LABEL_PANE} style={{ zIndex: 450, pointerEvents: "none" }}>
-        <SovereigntyLabels />
       </Pane>
 
       {position && <UserPosition position={position} radiusKm={radiusKm} />}
@@ -147,37 +137,6 @@ function Zones({ events }: { events: DisasterEvent[] }) {
         fillColor: `url(#${GRADIENT_ID(zone.level)})`,
         fillOpacity: 1,
       }}
-    />
-  ));
-}
-
-// --- Labels ------------------------------------------------------------------
-
-function SovereigntyLabels() {
-  const { t, i18n } = useTranslation("map");
-  const icons = useMemo(
-    () =>
-      SOVEREIGNTY_LABELS.map(({ key, position }) => ({
-        key,
-        position,
-        icon: L.divIcon({
-          className: "",
-          html: `<span class="dw-sovereignty${key === "bienDong" ? " is-sea" : ""}">${t(`sovereignty.${key}`)}</span>`,
-          iconSize: [0, 0],
-        }),
-      })),
-    // Rebuilt when the language changes.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [i18n.language],
-  );
-  return icons.map(({ key, position, icon }) => (
-    <Marker
-      key={key}
-      position={position}
-      icon={icon}
-      interactive={false}
-      keyboard={false}
-      pane={LABEL_PANE}
     />
   ));
 }

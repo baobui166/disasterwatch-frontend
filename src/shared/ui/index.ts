@@ -11,6 +11,7 @@ export {
 export { FormField } from "./form-field";
 export { Input } from "./input";
 export { Label } from "./label";
+export { Textarea } from "./textarea";
 export { Toaster } from "./sonner";
 export {
   Dialog,

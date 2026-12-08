@@ -1,2 +1,5 @@
+export { BaseLayers } from "./ui/BaseLayers";
 export { DisasterMap } from "./ui/DisasterMap";
+export { REGION_BOUNDS } from "./lib/view";
 export { MapLegend } from "./ui/MapLegend";
+export { PlacePin } from "./ui/PlacePin";
