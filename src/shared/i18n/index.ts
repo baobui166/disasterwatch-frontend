@@ -1,11 +1,13 @@
 import i18n from "i18next";
 import LanguageDetector from "i18next-browser-languagedetector";
 import { initReactI18next } from "react-i18next";
+import enAdmin from "./locales/en/admin.json";
 import enAuth from "./locales/en/auth.json";
 import enCommon from "./locales/en/common.json";
 import enErrors from "./locales/en/errors.json";
 import enMap from "./locales/en/map.json";
 import enRequest from "./locales/en/request.json";
+import viAdmin from "./locales/vi/admin.json";
 import viAuth from "./locales/vi/auth.json";
 import viCommon from "./locales/vi/common.json";
 import viErrors from "./locales/vi/errors.json";
@@ -24,13 +26,13 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      vi: { common: viCommon, auth: viAuth, errors: viErrors, map: viMap, request: viRequest },
-      en: { common: enCommon, auth: enAuth, errors: enErrors, map: enMap, request: enRequest },
+      vi: { common: viCommon, auth: viAuth, errors: viErrors, map: viMap, request: viRequest, admin: viAdmin },
+      en: { common: enCommon, auth: enAuth, errors: enErrors, map: enMap, request: enRequest, admin: enAdmin },
     },
     supportedLngs: LANGUAGES,
     nonExplicitSupportedLngs: true,
     fallbackLng: "vi",
-    ns: ["common", "auth", "errors", "map", "request"],
+    ns: ["common", "auth", "errors", "map", "request", "admin"],
     defaultNS: "common",
     detection: {
       order: ["localStorage", "navigator"],

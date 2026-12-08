@@ -6,4 +6,8 @@ export const ROUTES = {
   me: "/me",
   myRequests: "/requests",
   newRequest: "/requests/new",
+  // The coordinators' dashboard (admins only).
+  admin: "/admin",
+  adminRequests: "/admin/requests",
+  adminTeams: "/admin/teams",
 } as const;

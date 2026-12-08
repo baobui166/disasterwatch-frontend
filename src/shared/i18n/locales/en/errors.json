@@ -12,6 +12,10 @@
   "code": {
     "OPEN_REQUESTS_LIMIT": "This account already has the most open requests it may have.",
     "REQUEST_NOT_FOUND": "This request was not found.",
-    "REQUEST_NOT_OPEN": "This request is already closed and can no longer be cancelled."
+    "REQUEST_NOT_OPEN": "This request is closed and can no longer change.",
+    "TRANSITION_NOT_ALLOWED": "This change of status is not allowed.",
+    "REQUEST_STATUS_CHANGED": "Someone else just handled this request. The screen now shows where it stands.",
+    "TEAM_NOT_FOUND": "This team was not found.",
+    "TEAM_UNAVAILABLE": "This team just filled up or is resting. Choose another team."
   }
 }

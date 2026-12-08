@@ -1,0 +1,216 @@
+{
+  "title": "Bảng điều phối",
+  "nav": {
+    "label": "Trang quản trị",
+    "requests": "Yêu cầu",
+    "teams": "Đội cứu trợ"
+  },
+  "live": {
+    "on": "Tự cập nhật",
+    "off": "Mất kết nối, đang thử lại"
+  },
+  "sound": {
+    "label": "Tiếng báo khẩn cấp",
+    "hint": "Phát tiếng báo khi có yêu cầu khẩn cấp cao"
+  },
+  "queue": {
+    "label": "Hàng chờ",
+    "pending": "chờ xác minh",
+    "high": "khẩn cấp cao",
+    "longest": "chờ lâu nhất",
+    "tabs": {
+      "pending": "Chờ xác minh",
+      "verified": "Đã xác minh",
+      "closed": "Đã đóng"
+    },
+    "filter": {
+      "category": "Loại",
+      "urgency": "Mức",
+      "status": "Trạng thái",
+      "all": "Tất cả",
+      "inView": "Trong vùng đang xem"
+    },
+    "group": {
+      "high": "Khẩn cấp cao",
+      "medium": "Trung bình",
+      "low": "Thấp",
+      "noTeam": "Chưa có đội",
+      "withTeam": "Đã giao đội"
+    },
+    "minutes": "{{count}}'",
+    "waitFor": "chờ {{count}} phút",
+    "new": "mới",
+    "empty": {
+      "pending": "Không có yêu cầu nào chờ xác minh",
+      "verified": "Không có yêu cầu nào đang được hỗ trợ",
+      "closed": "Chưa có yêu cầu nào đã đóng",
+      "filtered": "Không có yêu cầu nào khớp bộ lọc"
+    },
+    "more": "Tải thêm",
+    "truncated": "Đang hiện 2000 yêu cầu mở cũ nhất",
+    "keys": {
+      "move": "chọn",
+      "verify": "xác minh",
+      "reject": "từ chối",
+      "done": "đã xong"
+    },
+    "hours": "{{count}} giờ"
+  },
+  "map": {
+    "label": "Bản đồ yêu cầu và đội cứu trợ",
+    "show": "Bản đồ",
+    "hide": "Hàng chờ",
+    "zoomIn": "Phóng to",
+    "zoomOut": "Thu nhỏ",
+    "legend": {
+      "pending": "Chờ xác minh",
+      "verified": "Đã xác minh",
+      "high": "Khẩn cấp cao",
+      "team": "Đội cứu trợ"
+    },
+    "selected": "{{category}} · chờ {{count}}'",
+    "km": "{{km}} km"
+  },
+  "detail": {
+    "label": "Yêu cầu đang xử lý",
+    "empty": "Chọn một yêu cầu trong hàng chờ",
+    "close": "Đóng",
+    "back": "Về hàng chờ",
+    "sentWaiting": "Gửi {{time}} · chờ",
+    "sent": "Gửi {{time}}",
+    "underMinute": "dưới 1 phút",
+    "minutes": "{{count}} phút",
+    "hours": "{{hours}} giờ {{minutes}} phút",
+    "verifiedAt": "Xác minh {{time}} · đã {{since}}",
+    "person": "Người cần giúp",
+    "phone": "Điện thoại",
+    "place": "Vị trí",
+    "sender": "Người gửi",
+    "forOther": "gửi hộ",
+    "senderCounts": "{{count}} yêu cầu · {{rejected}} bị từ chối",
+    "banned": "Tài khoản đã bị khoá",
+    "noSender": "Tài khoản người gửi không còn",
+    "nearby": "Gần đây, trong 300 m",
+    "nearbyItem": "{{category}}, {{distance}} m",
+    "nearbyMeta": "{{name}} · gửi {{time}} · có thể trùng",
+    "open": "Mở",
+    "history": "Lịch sử",
+    "historyTeam": "giao {{team}}",
+    "someone": "Admin khác",
+    "notFound": "Không tìm thấy yêu cầu này",
+    "duplicateOf": "Trùng với một yêu cầu khác",
+    "changedBy": {
+      "verified": "{{name}} vừa xác minh lúc {{time}}.",
+      "completed": "{{name}} vừa đánh dấu xong lúc {{time}}.",
+      "rejected": "{{name}} vừa từ chối lúc {{time}}.",
+      "cancelled": "Người gửi đã huỷ yêu cầu này lúc {{time}}."
+    },
+    "draftKept": "Ghi chú bạn đang gõ vẫn còn.",
+    "urgencyLevel": {
+      "high": "Khẩn cấp cao",
+      "medium": "Khẩn cấp trung bình",
+      "low": "Khẩn cấp thấp"
+    },
+    "team": "Đội xử lý"
+  },
+  "team": {
+    "title": "Đội xử lý",
+    "auto": "Hệ thống chọn",
+    "change": "Đổi",
+    "choose": "Chọn đội xử lý",
+    "order": "Gần trước, đội đã đủ việc xếp cuối",
+    "load": "{{distance}} · đang làm {{open}}/{{capacity}} việc",
+    "full": "{{distance}} · đã đủ {{open}}/{{capacity}} việc",
+    "suggested": "đề xuất",
+    "noneTitle": "Chưa có đội phù hợp",
+    "none_in_range": "Không đội nào nhận {{category}} có vùng hoạt động tới đây.",
+    "all_full": "Các đội nhận {{category}} ở vùng này đều đã đủ việc.",
+    "manual": "Chọn đội",
+    "noTeam": "Chưa giao đội",
+    "noTeamHint": "Xác minh trước, giao đội sau",
+    "leader": "Trưởng đội {{phone}}",
+    "call": "Gọi {{team}}",
+    "manage": "Quản lý đội",
+    "assigned": "Đã giao {{team}}",
+    "unassigned": "Đã bỏ giao đội"
+  },
+  "note": {
+    "label": "Ghi chú",
+    "private": "Chỉ admin thấy",
+    "placeholder": "Ví dụ: đã gọi xác nhận, 4 người, cần xuồng"
+  },
+  "actions": {
+    "verifyWith": "Xác minh, giao đội",
+    "verify": "Xác minh, chưa giao đội",
+    "reject": "Từ chối",
+    "complete": "Đã xong",
+    "confirmReject": "Từ chối yêu cầu",
+    "back": "Quay lại",
+    "saving": "Đang lưu…"
+  },
+  "reject": {
+    "title": "Lý do từ chối",
+    "reasons": {
+      "duplicate": "Trùng yêu cầu khác",
+      "unreachable": "Không liên lạc được",
+      "incorrect": "Thông tin không chính xác",
+      "out_of_area": "Ngoài khu vực hoạt động",
+      "helped_elsewhere": "Đã được hỗ trợ từ nguồn khác"
+    },
+    "sees": "Người gửi sẽ thấy:",
+    "duplicateOf": "Trùng với",
+    "noNearby": "Không có yêu cầu đang mở nào trong 300 m"
+  },
+  "toast": {
+    "new": "Yêu cầu mới: {{category}}, khẩn cấp {{urgency}}",
+    "view": "Xem",
+    "verified": "Đã xác minh yêu cầu {{category}} của {{name}}",
+    "completed": "Đã đánh dấu xong yêu cầu {{category}} của {{name}}",
+    "rejected": "Đã từ chối yêu cầu {{category}} của {{name}}"
+  },
+  "teams": {
+    "title": "Đội cứu trợ",
+    "summary": "{{active}} đang hoạt động · {{count}} việc đang làm",
+    "add": "Thêm đội",
+    "cols": {
+      "team": "Đội",
+      "needs": "Nhận",
+      "radius": "Bán kính",
+      "load": "Đang làm",
+      "active": "Hoạt động"
+    },
+    "load": "{{open}}/{{capacity}} việc",
+    "loadFull": "{{open}}/{{capacity}} việc, đã đủ",
+    "resting": "Tạm nghỉ",
+    "km": "{{km}} km",
+    "toggle": "Cho {{name}} hoạt động",
+    "empty": "Chưa có đội nào. Thêm đội đầu tiên để hệ thống tự chọn đội cho các yêu cầu.",
+    "pick": "Chọn một đội để sửa, hoặc thêm đội mới",
+    "form": {
+      "newTitle": "Đội mới",
+      "name": "Tên đội",
+      "phone": "SĐT trưởng đội",
+      "place": "Điểm đóng quân và vùng hoạt động",
+      "placeHint": "Kéo bản đồ để đặt điểm đóng quân giữa vòng tròn",
+      "placeMap": "Bản đồ chọn điểm đóng quân",
+      "radius": "Bán kính hoạt động: {{km}} km",
+      "needs": "Nhận loại nhu cầu",
+      "capacity": "Số việc tối đa cùng lúc",
+      "fewer": "Bớt một",
+      "more": "Thêm một",
+      "active": "Đang hoạt động",
+      "save": "Lưu",
+      "saving": "Đang lưu…",
+      "cancel": "Huỷ",
+      "added": "Đã thêm {{name}}",
+      "saved": "Đã lưu {{name}}"
+    },
+    "validation": {
+      "nameRequired": "Nhập tên đội",
+      "nameTooLong": "Tên đội tối đa 80 ký tự",
+      "phoneRequired": "Nhập số điện thoại",
+      "phoneInvalid": "Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84",
+      "needsRequired": "Chọn ít nhất một loại nhu cầu"
+    }
+  }
+}

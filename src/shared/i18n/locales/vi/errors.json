@@ -12,6 +12,10 @@
   "code": {
     "OPEN_REQUESTS_LIMIT": "Tài khoản đã có đủ số yêu cầu đang mở.",
     "REQUEST_NOT_FOUND": "Không tìm thấy yêu cầu này.",
-    "REQUEST_NOT_OPEN": "Yêu cầu này đã đóng nên không huỷ được nữa."
+    "REQUEST_NOT_OPEN": "Yêu cầu này đã đóng nên không thay đổi được nữa.",
+    "TRANSITION_NOT_ALLOWED": "Không thể đổi sang trạng thái này.",
+    "REQUEST_STATUS_CHANGED": "Yêu cầu vừa được người khác xử lý. Màn hình đã hiện trạng thái mới.",
+    "TEAM_NOT_FOUND": "Không tìm thấy đội này.",
+    "TEAM_UNAVAILABLE": "Đội này vừa đủ việc hoặc đã tạm nghỉ. Hãy chọn đội khác."
   }
 }
