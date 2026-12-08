@@ -65,14 +65,12 @@
   "stage": {
     "pending": "Đã gửi",
     "verified": "Xác minh",
-    "in_progress": "Hỗ trợ",
     "completed": "Xong",
     "label": "Đã qua {{reached}} trên {{total}} chặng"
   },
   "status": {
     "pending": "Chờ xác minh",
     "verified": "Đã xác minh",
-    "in_progress": "Đang hỗ trợ",
     "completed": "Hoàn thành",
     "rejected": "Bị từ chối",
     "cancelled": "Đã huỷ"
@@ -80,7 +78,6 @@
   "history": {
     "pending": "Đã gửi",
     "verified": "Đã xác minh",
-    "in_progress": "Đang hỗ trợ",
     "completed": "Hoàn thành",
     "rejected": "Bị từ chối",
     "cancelled": "Đã huỷ"

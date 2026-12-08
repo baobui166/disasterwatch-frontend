@@ -12,7 +12,7 @@ import { cn } from "@/shared/lib";
 import { shortWhen } from "../lib/when";
 
 // One request in the list: what is needed, for whom, when, where it stands,
-// and (while open) how far along the four stages it is. A finished one is
+// and (while open) how far along the three stages it is. A finished one is
 // quieter; a refused one says why instead of for whom.
 export function RequestCard({
   request,

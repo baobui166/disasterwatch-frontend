@@ -65,14 +65,12 @@
   "stage": {
     "pending": "Sent",
     "verified": "Verified",
-    "in_progress": "Helping",
     "completed": "Done",
     "label": "{{reached}} of {{total}} stages reached"
   },
   "status": {
     "pending": "Waiting to be checked",
     "verified": "Checked",
-    "in_progress": "Help on the way",
     "completed": "Done",
     "rejected": "Turned down",
     "cancelled": "Cancelled"
@@ -80,7 +78,6 @@
   "history": {
     "pending": "Sent",
     "verified": "Checked",
-    "in_progress": "Help on the way",
     "completed": "Done",
     "rejected": "Turned down",
     "cancelled": "Cancelled"

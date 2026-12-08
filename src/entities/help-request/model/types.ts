@@ -3,7 +3,7 @@
 export const HELP_CATEGORIES = ["food", "evacuation", "medical"] as const;
 export const URGENCIES = ["low", "medium", "high"] as const;
 // Still being handled: these count against the account's limit.
-export const OPEN_STATUSES = ["pending", "verified", "in_progress"] as const;
+export const OPEN_STATUSES = ["pending", "verified"] as const;
 
 export type HelpCategory = (typeof HELP_CATEGORIES)[number];
 export type Urgency = (typeof URGENCIES)[number];
@@ -36,10 +36,10 @@ export type NewHelpRequest = Pick<
 export const isOpen = (request: Pick<HelpRequest, "status">) =>
   (OPEN_STATUSES as readonly string[]).includes(request.status);
 
-// The four stages a request goes through when all goes well.
-export const STAGES = ["pending", "verified", "in_progress", "completed"] as const;
+// The three stages a request goes through when all goes well.
+export const STAGES = ["pending", "verified", "completed"] as const;
 
-// How many of the four stages the request has reached: 1 just sent, 4 done.
+// How many of the three stages the request has reached: 1 just sent, 3 done.
 // A rejected or cancelled request stopped on the way: 0.
 export const stagesReached = (status: RequestStatus) =>
   (STAGES as readonly string[]).indexOf(status) + 1;
