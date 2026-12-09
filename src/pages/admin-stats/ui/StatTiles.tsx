@@ -4,9 +4,9 @@ import { formatDuration, topReasons } from "../lib/format";
 
 function Tile({ label, value, note }: { label: string; value: string; note: string }) {
   return (
-    <div className="grid content-start gap-1 rounded-2xl border border-border bg-card px-4 py-3">
+    <div className="grid content-start gap-1 rounded-2xl border border-border bg-card px-3 py-3 md:px-4">
       <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="text-2xl font-semibold tracking-tight tabular-nums">{value}</p>
+      <p className="text-xl font-semibold tracking-tight tabular-nums md:text-2xl">{value}</p>
       <p className="text-xs text-muted-foreground">{note}</p>
     </div>
   );
