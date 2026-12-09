@@ -10,5 +10,6 @@ export const ROUTES = {
   admin: "/admin",
   adminRequests: "/admin/requests",
   adminTeams: "/admin/teams",
+  adminStats: "/admin/stats",
   adminUsers: "/admin/users",
 } as const;

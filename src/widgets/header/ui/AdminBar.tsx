@@ -36,6 +36,9 @@ export function AdminBar({ children }: { children?: React.ReactNode }) {
         <NavLink to={ROUTES.adminTeams} className={tab}>
           {t("nav.teams")}
         </NavLink>
+        <NavLink to={ROUTES.adminStats} className={tab}>
+          {t("nav.stats")}
+        </NavLink>
         <NavLink to={ROUTES.adminUsers} className={tab}>
           {t("nav.users")}
         </NavLink>

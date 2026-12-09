@@ -4,6 +4,7 @@
     "label": "Admin pages",
     "requests": "Requests",
     "teams": "Relief teams",
+    "stats": "Stats",
     "users": "Users"
   },
   "live": {
@@ -268,6 +269,43 @@
     "error": "Could not load the users."
   },
   "stats": {
+    "title": "Stats",
+    "subtitle": "Requests sent in the range, in Vietnam time",
+    "range": "Time range",
+    "ranges": {
+      "24h": "24 hours",
+      "7d": "7 days",
+      "30d": "30 days"
+    },
+    "tiles": {
+      "sent": "Sent",
+      "previous_one": "{{count}} the period before",
+      "previous_other": "{{count}} the period before",
+      "rejected": "Refused",
+      "share": "{{percent}}%",
+      "reason": "{{reason}} {{count}}",
+      "otherReasons": "other {{count}}",
+      "toVerified": "Sent → verified",
+      "toCompleted": "Verified → done"
+    },
+    "median": "median",
+    "overTime": "Over time",
+    "overTimeNote": "Requests sent in each period, by where they stand now",
+    "status": {
+      "completed": "Completed",
+      "open": "Open",
+      "closedOther": "Refused or cancelled"
+    },
+    "asTable": "Show the numbers as a table",
+    "bucket": {
+      "hour": "Hour",
+      "day": "Day"
+    },
+    "byCategory": "By need",
+    "medianOverTime": "Sent → verified over time",
+    "medianNote": "Median, minutes. Left blank where fewer than 3 requests were verified",
+    "empty": "No requests in this range yet",
+    "error": "Could not load the stats.",
     "duration": {
       "minutes": "{{m}} min",
       "hours": "{{h}} h",
