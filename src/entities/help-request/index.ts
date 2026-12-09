@@ -20,12 +20,14 @@ export {
 export { cancelHelpRequest, createHelpRequest, getMyRequests } from "./api/helpRequests";
 export type { AdminRequestDetail, StatusChangeBody, TeamOption } from "./api/adminRequests";
 export { assignRequestTeam, changeRequestStatus } from "./api/adminRequests";
+export type { AdminStats, StatsBucket, StatsRange } from "./api/adminStats";
 export { helpRequestKeys, putMyRequest, useMyRequests } from "./model/queries";
 export {
   adminRequestKeys,
   prefetchAdminRequest,
   putAdminRequest,
   useAdminRequest,
+  useAdminStats,
   useClosedRequests,
   useOpenCountByTeam,
   useOpenRequests,

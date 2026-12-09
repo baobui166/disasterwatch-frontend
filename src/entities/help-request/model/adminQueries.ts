@@ -1,10 +1,16 @@
 import { useMemo } from "react";
-import { type QueryClient, useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  type QueryClient,
+  useInfiniteQuery,
+  useQuery,
+} from "@tanstack/react-query";
 import {
   getAdminRequest,
   getClosedRequests,
   getOpenRequests,
 } from "../api/adminRequests";
+import { getStats, type StatsRange } from "../api/adminStats";
 import {
   type AdminHelpRequest,
   countOpenByTeam,
@@ -18,6 +24,8 @@ export const adminRequestKeys = {
   open: ["admin-requests", "open"] as const,
   closed: (filters: object) => ["admin-requests", "closed", filters] as const,
   detail: (id: string) => ["admin-requests", "detail", id] as const,
+  // Under `all`, so whatever refreshes the requests refreshes the stats too.
+  stats: (range: StatsRange) => ["admin-requests", "stats", range] as const,
 };
 
 type OpenRequests = Awaited<ReturnType<typeof getOpenRequests>>;
@@ -44,6 +52,14 @@ export function useClosedRequests(
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (page) => page.nextCursor ?? undefined,
     enabled,
+  });
+}
+
+export function useAdminStats(range: StatsRange) {
+  return useQuery({
+    queryKey: adminRequestKeys.stats(range),
+    queryFn: () => getStats(range),
+    placeholderData: keepPreviousData,
   });
 }
 

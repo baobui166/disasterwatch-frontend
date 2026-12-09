@@ -266,5 +266,12 @@
     "page": "Page {{page}} of {{pages}}",
     "empty": "No users match",
     "error": "Could not load the users."
+  },
+  "stats": {
+    "duration": {
+      "minutes": "{{m}} min",
+      "hours": "{{h}} h",
+      "hoursMinutes": "{{h}} h {{m}} min"
+    }
   }
 }

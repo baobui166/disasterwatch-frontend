@@ -257,5 +257,12 @@
     "page": "Trang {{page}}/{{pages}}",
     "empty": "Không có người dùng nào khớp",
     "error": "Không tải được danh sách người dùng."
+  },
+  "stats": {
+    "duration": {
+      "minutes": "{{m}} phút",
+      "hours": "{{h}} giờ",
+      "hoursMinutes": "{{h}} giờ {{m}} phút"
+    }
   }
 }
