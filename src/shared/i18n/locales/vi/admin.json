@@ -212,5 +212,20 @@
       "phoneInvalid": "Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84",
       "needsRequired": "Chọn ít nhất một loại nhu cầu"
     }
+  },
+  "ban": {
+    "title": "Khoá tài khoản {{name}}?",
+    "body": "Người này không đăng nhập và không gửi yêu cầu được nữa, có hiệu lực ngay. Mở khoá lại được ở trang Người dùng.",
+    "rejectOpen": "Từ chối luôn {{count}} yêu cầu đang mở của người này",
+    "confirm": "Khoá tài khoản",
+    "confirmReject": "Khoá và từ chối {{count}} yêu cầu",
+    "unbanTitle": "Mở khoá tài khoản {{name}}?",
+    "unbanBody": "Người này đăng nhập và gửi yêu cầu được trở lại.",
+    "unban": "Mở khoá",
+    "cancel": "Huỷ",
+    "close": "Đóng",
+    "done": "Đã khoá {{name}}",
+    "doneRejected": "Đã khoá {{name}} · đã từ chối {{count}} yêu cầu",
+    "undone": "Đã mở khoá {{name}}"
   }
 }

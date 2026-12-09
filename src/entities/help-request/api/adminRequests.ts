@@ -1,3 +1,4 @@
+import type { Role } from "@/entities/user/@x/help-request";
 import { api } from "@/shared/api";
 import type {
   AdminHelpRequest,
@@ -45,6 +46,7 @@ export interface AdminRequestDetail {
     name: string;
     email: string;
     phone: string;
+    role: Role;
     isBanned: boolean;
     counts: { total: number; open: number; rejected: number };
   } | null;

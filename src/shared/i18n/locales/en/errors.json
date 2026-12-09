@@ -16,6 +16,8 @@
     "TRANSITION_NOT_ALLOWED": "This change of status is not allowed.",
     "REQUEST_STATUS_CHANGED": "Someone else just handled this request. The screen now shows where it stands.",
     "TEAM_NOT_FOUND": "This team was not found.",
-    "TEAM_UNAVAILABLE": "This team just filled up or is resting. Choose another team."
+    "TEAM_UNAVAILABLE": "This team just filled up or is resting. Choose another team.",
+    "USER_NOT_FOUND": "This user could not be found.",
+    "CANNOT_BAN_ADMIN": "Admin accounts cannot be blocked or unblocked."
   }
 }

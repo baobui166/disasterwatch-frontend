@@ -56,6 +56,7 @@ const detailOf = (req: AdminHelpRequest): AdminRequestDetail => ({
     name: req.contactName,
     email: "b@example.com",
     phone: "",
+    role: "citizen",
     isBanned: false,
     counts: { total: 3, open: 1, rejected: 1 },
   },

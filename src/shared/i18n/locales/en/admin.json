@@ -215,5 +215,23 @@
       "phoneInvalid": "10 digits starting with 0, or +84",
       "needsRequired": "Pick at least one need"
     }
+  },
+  "ban": {
+    "title": "Block {{name}}'s account?",
+    "body": "They can no longer sign in or send requests, starting now. You can unblock them on the Users page.",
+    "rejectOpen_one": "Also refuse their {{count}} open request",
+    "rejectOpen_other": "Also refuse their {{count}} open requests",
+    "confirm": "Block account",
+    "confirmReject_one": "Block and refuse {{count}} request",
+    "confirmReject_other": "Block and refuse {{count}} requests",
+    "unbanTitle": "Unblock {{name}}'s account?",
+    "unbanBody": "They can sign in and send requests again.",
+    "unban": "Unblock",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Blocked {{name}}",
+    "doneRejected_one": "Blocked {{name}} · refused {{count}} request",
+    "doneRejected_other": "Blocked {{name}} · refused {{count}} requests",
+    "undone": "Unblocked {{name}}"
   }
 }

@@ -16,6 +16,8 @@
     "TRANSITION_NOT_ALLOWED": "Không thể đổi sang trạng thái này.",
     "REQUEST_STATUS_CHANGED": "Yêu cầu vừa được người khác xử lý. Màn hình đã hiện trạng thái mới.",
     "TEAM_NOT_FOUND": "Không tìm thấy đội này.",
-    "TEAM_UNAVAILABLE": "Đội này vừa đủ việc hoặc đã tạm nghỉ. Hãy chọn đội khác."
+    "TEAM_UNAVAILABLE": "Đội này vừa đủ việc hoặc đã tạm nghỉ. Hãy chọn đội khác.",
+    "USER_NOT_FOUND": "Không tìm thấy người dùng này.",
+    "CANNOT_BAN_ADMIN": "Không thể khoá hoặc mở khoá tài khoản admin."
   }
 }
