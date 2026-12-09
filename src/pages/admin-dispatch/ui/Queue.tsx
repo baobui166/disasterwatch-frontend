@@ -57,7 +57,9 @@ export function Queue(props: Props) {
       : t("queue.hours", { count: Math.floor(minutes / 60) });
   const teamName = (id: string | null) => (id ? teams.find((x) => x.id === id)?.name : undefined);
   const empty = groups.every((g) => g.requests.length === 0);
-  const filtered = filters.category || filters.urgency || props.inView || props.closedStatus;
+  // Only the filters this tab shows: an empty list must not blame one hidden.
+  const filtered =
+    filters.category || (tab === "closed" ? props.closedStatus : filters.urgency || props.inView);
 
   const select =
     "h-8 appearance-none rounded-lg border border-input bg-card pr-7 pl-2.5 text-[13px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";

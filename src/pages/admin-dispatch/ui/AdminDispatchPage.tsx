@@ -19,7 +19,7 @@ import { ReviewRequest } from "@/features/review-request";
 import { ApiError } from "@/shared/api";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn, useMediaQuery } from "@/shared/lib";
+import { cn, isTyping, useMediaQuery } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { AdminBar } from "@/widgets/header";
 import { beep, useNow, useSoundSetting } from "../lib/alerts";
@@ -31,10 +31,6 @@ import { RequestFacts } from "./RequestFacts";
 
 // The tablet's request panel, over the right of the map.
 const DRAWER_WIDTH = 420;
-
-const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
 // Someone else moved the request the admin has open.
 interface Moved {
@@ -165,7 +161,8 @@ export function AdminDispatchPage() {
         return;
       }
       if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-      if (order.length === 0) return;
+      // Arrows on a radio move between its choices.
+      if (event.target instanceof HTMLInputElement || order.length === 0) return;
       event.preventDefault();
       const at = requestId ? order.indexOf(requestId) : -1;
       const next =
@@ -226,7 +223,8 @@ export function AdminDispatchPage() {
       </ReviewRequest>
     ) : (
       <p className="m-auto px-6 text-center text-sm text-muted-foreground">
-        {detailQuery.error instanceof ApiError && detailQuery.error.status === 404
+        {/* 400: the id in the address is not one the server gives out. */}
+        {detailQuery.error instanceof ApiError && [400, 404].includes(detailQuery.error.status)
           ? t("detail.notFound")
           : detailQuery.isError
             ? errorMessage(detailQuery.error)

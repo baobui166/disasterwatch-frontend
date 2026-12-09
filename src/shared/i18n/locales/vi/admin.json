@@ -47,7 +47,7 @@
       "filtered": "Không có yêu cầu nào khớp bộ lọc"
     },
     "more": "Tải thêm",
-    "truncated": "Đang hiện 2000 yêu cầu mở cũ nhất",
+    "truncated": "Đang hiện 2000 yêu cầu mở mới nhất: các yêu cầu cũ hơn không hiện, và các con số chỉ tính trên chúng",
     "keys": {
       "move": "chọn",
       "verify": "xác minh",

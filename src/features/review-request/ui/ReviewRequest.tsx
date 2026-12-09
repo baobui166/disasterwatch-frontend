@@ -15,15 +15,10 @@ import {
 import { useTeams } from "@/entities/team";
 import { LIMITS } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn } from "@/shared/lib";
+import { cn, isTyping } from "@/shared/lib";
 import { Button, Kbd } from "@/shared/ui";
 import { useAssignTeam, useChangeStatus } from "../model/mutations";
 import { TeamSection } from "./TeamSection";
-
-// Keys are for the page, not for someone typing a note.
-const isTyping = (target: EventTarget | null) =>
-  target instanceof HTMLElement &&
-  (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
 // The decision on one request (admin-dashboard-flow 5.3-5.6). `children` is
 // what the admin reads first (the facts); below come the team, the internal
@@ -139,16 +134,8 @@ export function ReviewRequest({
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isTyping(event.target)) return;
+      if (isTyping(event.target) || rejecting || busy) return;
       const key = event.key.toLowerCase();
-      if (rejecting) {
-        if (key === "escape") {
-          event.preventDefault();
-          setRejecting(false);
-        }
-        return;
-      }
-      if (busy) return;
       if (key === "v" && pending) {
         event.preventDefault();
         verify();
@@ -163,6 +150,19 @@ export function ReviewRequest({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   });
+
+  // Esc leaves the refusal and keeps the request open. In the capture phase,
+  // so it is always seen before the page's own Esc, which closes the request.
+  useEffect(() => {
+    if (!open || !rejecting) return;
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented || isTyping(event.target)) return;
+      event.preventDefault();
+      setRejecting(false);
+    };
+    window.addEventListener("keydown", onEscape, true);
+    return () => window.removeEventListener("keydown", onEscape, true);
+  }, [open, rejecting]);
 
   const action = "h-11 rounded-xl text-sm font-semibold";
 

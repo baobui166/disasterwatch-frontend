@@ -25,14 +25,18 @@ export function putTeam(client: QueryClient, team: Team): void {
   );
 }
 
-// Teams added or edited by another admin show up here at once.
+// Teams added or edited by another admin show up here at once. On every
+// connect the list is fetched again, for the changes made while offline.
 export function useLiveTeams(client: QueryClient): void {
   useEffect(() => {
     const socket = getSocket();
     const update = (team: Team) => putTeam(client, team);
+    const refetch = () => void client.invalidateQueries({ queryKey: teamKeys.all });
     socket.on("admin:team:updated", update);
+    socket.on("connect", refetch);
     return () => {
       socket.off("admin:team:updated", update);
+      socket.off("connect", refetch);
     };
   }, [client]);
 }

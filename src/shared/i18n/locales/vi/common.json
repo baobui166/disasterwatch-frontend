@@ -1,6 +1,7 @@
 {
   "appName": "DisasterWatch",
   "loading": "Đang tải...",
+  "retry": "Thử lại",
   "nav": {
     "home": "Trang chủ",
     "login": "Đăng nhập",

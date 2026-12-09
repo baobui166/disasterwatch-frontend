@@ -37,6 +37,10 @@ interface Props {
   className?: string;
 }
 
+// React Hook Form marks a changed array or object field by its parts.
+const isDirty = (mark: unknown): boolean =>
+  mark === true || (typeof mark === "object" && mark !== null && Object.values(mark).some(isDirty));
+
 // A relief team: who leads it, where it is based and how far it goes, what
 // it can help with, and how many requests it takes at once. The system picks
 // teams for requests from these (admin-dashboard-flow 5.6).
@@ -48,7 +52,7 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
     register,
     control,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, dirtyFields },
   } = useForm<TeamFormInput, unknown, TeamFormValues>({
     resolver: zodResolver(teamSchema),
     defaultValues: team
@@ -73,7 +77,13 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
   });
   const message = (key?: string) => (key ? t(key) : undefined);
 
-  const submit = handleSubmit((body) =>
+  // An edit sends only the fields changed here, so it never puts back what
+  // changed elsewhere meanwhile (the switch in the table, another admin).
+  const submit = handleSubmit((values) => {
+    const body = team
+      ? Object.fromEntries(Object.entries(values).filter(([key]) => isDirty(dirtyFields[key as keyof TeamFormValues])))
+      : values;
+    if (team && Object.keys(body).length === 0) return onSaved(team);
     save.mutate(
       { id: team?.id, body },
       {
@@ -83,8 +93,8 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
         },
         onError: (error) => toast.error(errorMessage(error)),
       },
-    ),
-  );
+    );
+  });
 
   return (
     <form noValidate onSubmit={submit} className={cn("flex min-h-0 flex-col", className)}>

@@ -81,3 +81,25 @@ test("at least one need stays chosen", async () => {
   await user.click(screen.getByRole("button", { name: "Lưu" }));
   expect(await screen.findByText("Chọn ít nhất một loại nhu cầu")).toBeInTheDocument();
 });
+
+test("an edit sends only what changed, not back what changed elsewhere", async () => {
+  const team: Team = {
+    id: "t1",
+    name: "Đội Vỹ Dạ",
+    leaderPhone: "0905214377",
+    base: BASE,
+    radiusKm: 5,
+    categories: ["food"],
+    capacity: 5,
+    active: true,
+    openCount: 0,
+  };
+  const patch = vi.spyOn(api, "patch").mockResolvedValue({ team: { ...team, capacity: 6 } });
+  renderForm(team);
+  const user = userEvent.setup();
+
+  await user.click(screen.getByRole("button", { name: "Thêm một" }));
+  await user.click(screen.getByRole("button", { name: "Lưu" }));
+
+  expect(patch).toHaveBeenCalledWith("/admin/teams/t1", { capacity: 6 });
+});

@@ -122,3 +122,19 @@ test("filters the queue by need", async () => {
   expect(within(queue).queryByRole("button", { name: /Lương thực/ })).not.toBeInTheDocument();
   expect(within(queue).getByRole("button", { name: /Sơ tán/ })).toBeInTheDocument();
 });
+
+test("Esc in the refusal leaves the refusal only, after a reason was picked", async () => {
+  renderAt("/admin/requests/flood");
+  const user = userEvent.setup();
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+  await within(panel).findByText("Khẩn cấp cao");
+
+  await user.keyboard("x");
+  // Picking a reason re-renders the decision, not the page.
+  await user.click(within(panel).getByRole("radio", { name: "Trùng yêu cầu khác" }));
+  await user.keyboard("{Escape}");
+
+  expect(within(panel).queryByRole("button", { name: "Từ chối yêu cầu" })).not.toBeInTheDocument();
+  expect(screen.getByRole("region", { name: "Yêu cầu đang xử lý" })).toBeInTheDocument();
+  expect(within(panel).getByText("Khẩn cấp cao")).toBeInTheDocument();
+});

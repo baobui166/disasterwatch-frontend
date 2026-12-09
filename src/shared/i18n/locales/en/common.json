@@ -1,6 +1,7 @@
 {
   "appName": "DisasterWatch",
   "loading": "Loading...",
+  "retry": "Try again",
   "nav": {
     "home": "Home",
     "login": "Sign in",

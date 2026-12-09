@@ -75,7 +75,8 @@ export function TeamSection({
             <li key={x.team.id}>
               <button
                 type="button"
-                disabled={isFull(x.team) && x.team.id !== value}
+                // Its own team counts this request: going back to it takes no new place.
+                disabled={isFull(x.team) && x.team.id !== value && x.team.id !== request.teamId}
                 aria-pressed={x.team.id === value}
                 onClick={() => pick(x.team.id)}
                 className={cn(row, "hover:border-input disabled:opacity-55", x.team.id === value && chosen)}

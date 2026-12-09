@@ -12,8 +12,9 @@ interface Listeners {
 }
 
 // Keeps the dashboard current from the admin room: new requests join the
-// queue, changes made by other admins or by senders land in place. After a
-// dropped connection everything is fetched again, to catch what was missed.
+// queue, changes made by other admins or by senders land in place. On every
+// connect (the first one too, which can come after the list was fetched, and
+// each one after a drop) everything is fetched again, to catch what was missed.
 // Gives whether the socket is connected now.
 export function useLiveAdminRequests(listeners: Listeners = {}): boolean {
   const client = useQueryClient();
@@ -25,7 +26,6 @@ export function useLiveAdminRequests(listeners: Listeners = {}): boolean {
 
   useEffect(() => {
     const socket = getSocket();
-    let dropped = false;
     const added = (request: AdminHelpRequest) => {
       putAdminRequest(client, request);
       latest.current.onNew?.(request);
@@ -36,13 +36,9 @@ export function useLiveAdminRequests(listeners: Listeners = {}): boolean {
     };
     const up = () => {
       setConnected(true);
-      if (dropped) void client.invalidateQueries({ queryKey: adminRequestKeys.all });
-      dropped = false;
+      void client.invalidateQueries({ queryKey: adminRequestKeys.all });
     };
-    const down = () => {
-      setConnected(false);
-      dropped = true;
-    };
+    const down = () => setConnected(false);
     socket.on("admin:request:new", added);
     socket.on("admin:request:updated", changed);
     socket.on("connect", up);

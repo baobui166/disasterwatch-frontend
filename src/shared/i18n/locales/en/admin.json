@@ -48,7 +48,7 @@
       "filtered": "No request matches the filters"
     },
     "more": "Load more",
-    "truncated": "Showing the 2000 oldest open requests",
+    "truncated": "Showing the 2000 newest open requests: older ones are left out, and the counts cover only these",
     "keys": {
       "move": "select",
       "verify": "verify",
