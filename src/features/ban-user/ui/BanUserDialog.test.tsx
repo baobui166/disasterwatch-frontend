@@ -37,7 +37,9 @@ test("blocking refuses the open requests with the default reason", async () => {
   const patch = vi.spyOn(api, "patch").mockResolvedValue(answer(VIET, 2));
   const { onOpenChange, user } = renderDialog();
 
-  expect(screen.getByRole("dialog", { name: "Khoá tài khoản Trần Quốc Việt?" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("dialog", { name: "Khoá tài khoản Trần Quốc Việt?" }),
+  ).toBeInTheDocument();
   expect(
     screen.getByRole("checkbox", { name: "Từ chối luôn 2 yêu cầu đang mở của người này" }),
   ).toBeChecked();
@@ -83,7 +85,9 @@ test("a blocked account is unblocked in one step", async () => {
   const patch = vi.spyOn(api, "patch").mockResolvedValue(answer(blocked));
   const { user } = renderDialog(blocked);
 
-  expect(screen.getByRole("dialog", { name: "Mở khoá tài khoản Trần Quốc Việt?" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("dialog", { name: "Mở khoá tài khoản Trần Quốc Việt?" }),
+  ).toBeInTheDocument();
   expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Mở khoá" }));
 
@@ -98,6 +102,8 @@ test("a refusal from the server keeps the dialog open", async () => {
 
   await user.click(screen.getByRole("button", { name: "Khoá và từ chối 2 yêu cầu" }));
 
-  await waitFor(() => expect(screen.getByRole("button", { name: "Khoá và từ chối 2 yêu cầu" })).toBeEnabled());
+  await waitFor(() =>
+    expect(screen.getByRole("button", { name: "Khoá và từ chối 2 yêu cầu" })).toBeEnabled(),
+  );
   expect(onOpenChange).not.toHaveBeenCalledWith(false);
 });

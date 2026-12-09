@@ -49,14 +49,14 @@ const OPEN = [
   request({ id: "checked", status: "verified", category: "medical" }),
 ];
 
-const detailOf = (req: AdminHelpRequest): AdminRequestDetail => ({
+const detailOf = (req: AdminHelpRequest, role: "citizen" | "admin" = "citizen"): AdminRequestDetail => ({
   request: req,
   sender: {
     id: "u1",
     name: req.contactName,
     email: "b@example.com",
     phone: "",
-    role: "citizen",
+    role,
     isBanned: false,
     counts: { total: 3, open: 1, rejected: 1 },
   },
@@ -65,12 +65,12 @@ const detailOf = (req: AdminHelpRequest): AdminRequestDetail => ({
   teams: { suggestedId: null, options: [], none: "none_in_range" },
 });
 
-const renderAt = (path: string) => {
+const renderAt = (path: string, senderRole: "citizen" | "admin" = "citizen") => {
   vi.spyOn(api, "get").mockImplementation(async (url: string) => {
     if (url === "/admin/help-requests") return { requests: OPEN, truncated: false };
     if (url === "/admin/teams") return { teams: [] };
     const id = url.split("/").at(-1);
-    return detailOf(OPEN.find((r) => r.id === id)!);
+    return detailOf(OPEN.find((r) => r.id === id)!, senderRole);
   });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(
@@ -110,6 +110,24 @@ test("opening a request shows its facts, sender and the decision", async () => {
   expect(within(panel).getByText("3 yêu cầu · 1 bị từ chối")).toBeInTheDocument();
   expect(within(panel).getByText("Chưa có đội phù hợp")).toBeInTheDocument();
   expect(within(panel).getByRole("button", { name: /Xác minh, chưa giao đội/ })).toBeInTheDocument();
+});
+
+test("the sender can be blocked from the request", async () => {
+  renderAt("/admin/requests/flood");
+  const user = userEvent.setup();
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+
+  await user.click(await within(panel).findByRole("button", { name: "Khoá" }));
+
+  expect(await screen.findByRole("dialog", { name: "Khoá tài khoản Lê Thị Hoa?" })).toBeInTheDocument();
+});
+
+test("an admin who sent a request cannot be blocked from it", async () => {
+  renderAt("/admin/requests/flood", "admin");
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+
+  expect(await within(panel).findByText("3 yêu cầu · 1 bị từ chối")).toBeInTheDocument();
+  expect(within(panel).queryByRole("button", { name: "Khoá" })).not.toBeInTheDocument();
 });
 
 test("filters the queue by need", async () => {

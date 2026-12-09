@@ -6,7 +6,14 @@ import { type RejectReason, RejectReasonPicker } from "@/entities/help-request";
 import type { BanBody } from "@/entities/user";
 import { LIMITS } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { Button, Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/shared/ui";
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/shared/ui";
 import { useSetBan } from "../model/useSetBan";
 
 // The usual reason when an account is blocked for sending made-up requests.
@@ -101,7 +108,10 @@ export function BanUserDialog({
               <>
                 <RejectReasonPicker value={reason} onChange={setReason} name="ban-reject-reason" />
                 <div className="grid gap-2">
-                  <label htmlFor="ban-note" className="flex items-center gap-1.5 text-sm font-medium">
+                  <label
+                    htmlFor="ban-note"
+                    className="flex items-center gap-1.5 text-sm font-medium"
+                  >
                     {t("note.label")}
                     <span className="ml-auto inline-flex items-center gap-1 text-xs font-normal text-muted-foreground">
                       <Lock aria-hidden className="size-3.5" />
@@ -135,7 +145,11 @@ export function BanUserDialog({
             disabled={setBan.isPending}
             onClick={confirm}
           >
-            {!banning ? t("ban.unban") : refusing ? t("ban.confirmReject", { count }) : t("ban.confirm")}
+            {!banning
+              ? t("ban.unban")
+              : refusing
+                ? t("ban.confirmReject", { count })
+                : t("ban.confirm")}
           </Button>
         </div>
       </DialogContent>

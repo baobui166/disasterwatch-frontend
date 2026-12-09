@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Lock, MapPin, Phone, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -7,7 +8,9 @@ import {
   StatusBadge,
 } from "@/entities/help-request";
 import type { Team } from "@/entities/team";
+import { BanUserDialog } from "@/features/ban-user";
 import { cn, formatVnPhone } from "@/shared/lib";
+import { Button } from "@/shared/ui";
 import { LATE_MINUTES, stageStart, waitedMinutes } from "../lib/queue";
 import { clock } from "../lib/time";
 
@@ -32,6 +35,7 @@ export function RequestFacts({
 }) {
   const { t, i18n } = useTranslation("admin");
   const { request, sender, nearby, actors } = detail;
+  const [banning, setBanning] = useState(false);
   const open = isOpen(request);
   const waited = waitedMinutes(request, now);
   const Icon = CATEGORY_ICON[request.category];
@@ -56,7 +60,10 @@ export function RequestFacts({
                   since: waitText,
                 })}
             {request.status === "pending" && (
-              <span className={cn(waited > LATE_MINUTES && "font-medium text-destructive")}> {waitText}</span>
+              <span className={cn(waited > LATE_MINUTES && "font-medium text-destructive")}>
+                {" "}
+                {waitText}
+              </span>
             )}
           </span>
         ) : (
@@ -122,25 +129,53 @@ export function RequestFacts({
         </div>
         <div>
           <dt>{t("detail.sender")}</dt>
-          <dd className="grid py-2">
+          <dd className="flex items-center gap-3 py-2">
             {sender ? (
               <>
-                <span className="truncate">
-                  {sender.name}
-                  {sender.name !== request.contactName && (
-                    <span className="font-normal text-muted-foreground"> · {t("detail.forOther")}</span>
-                  )}
+                <span className="grid min-w-0 flex-1">
+                  <span className="truncate">
+                    {sender.name}
+                    {sender.name !== request.contactName && (
+                      <span className="font-normal text-muted-foreground">
+                        {" "}
+                        · {t("detail.forOther")}
+                      </span>
+                    )}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-[13px] font-normal tabular-nums",
+                      sender.isBanned || sender.counts.rejected > 0
+                        ? "text-destructive"
+                        : "text-muted-foreground",
+                    )}
+                  >
+                    {sender.isBanned
+                      ? t("detail.banned")
+                      : t("detail.senderCounts", {
+                          count: sender.counts.total,
+                          rejected: sender.counts.rejected,
+                        })}
+                  </span>
                 </span>
-                <span
-                  className={cn(
-                    "text-[13px] font-normal tabular-nums",
-                    sender.isBanned || sender.counts.rejected > 0 ? "text-destructive" : "text-muted-foreground",
-                  )}
-                >
-                  {sender.isBanned
-                    ? t("detail.banned")
-                    : t("detail.senderCounts", { count: sender.counts.total, rejected: sender.counts.rejected })}
-                </span>
+                {sender.role !== "admin" && (
+                  <>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className={cn(
+                        "shrink-0 rounded-lg",
+                        !sender.isBanned && "text-destructive hover:text-destructive",
+                      )}
+                      onClick={() => setBanning(true)}
+                    >
+                      {t(sender.isBanned ? "users.unban" : "users.ban")}
+                    </Button>
+                    {banning && (
+                      <BanUserDialog key={sender.id} user={sender} open onOpenChange={setBanning} />
+                    )}
+                  </>
+                )}
               </>
             ) : (
               <span className="font-normal text-muted-foreground">{t("detail.noSender")}</span>
@@ -189,7 +224,10 @@ export function RequestFacts({
                     })}
                   </span>
                   <span className="block truncate text-[13px] text-muted-foreground tabular-nums">
-                    {t("detail.nearbyMeta", { name: other.contactName, time: clock(other.createdAt, lang, now) })}
+                    {t("detail.nearbyMeta", {
+                      name: other.contactName,
+                      time: clock(other.createdAt, lang, now),
+                    })}
                   </span>
                 </span>
                 <button
@@ -221,7 +259,11 @@ export function RequestFacts({
                 <span
                   className={cn(
                     "size-2.5 rounded-full",
-                    change.status === "rejected" ? "bg-destructive" : change.status === "pending" ? "bg-input" : "bg-primary",
+                    change.status === "rejected"
+                      ? "bg-destructive"
+                      : change.status === "pending"
+                        ? "bg-input"
+                        : "bg-primary",
                   )}
                 />
               </span>
@@ -234,7 +276,9 @@ export function RequestFacts({
                   </span>
                 </p>
                 {change.reason && (
-                  <p className="text-[13px] text-muted-foreground">{t(`request:reason.${change.reason}`)}</p>
+                  <p className="text-[13px] text-muted-foreground">
+                    {t(`request:reason.${change.reason}`)}
+                  </p>
                 )}
                 {change.note && (
                   <p className="flex gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 text-[13px]">

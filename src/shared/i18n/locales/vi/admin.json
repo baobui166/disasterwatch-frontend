@@ -3,7 +3,8 @@
   "nav": {
     "label": "Trang quản trị",
     "requests": "Yêu cầu",
-    "teams": "Đội cứu trợ"
+    "teams": "Đội cứu trợ",
+    "users": "Người dùng"
   },
   "live": {
     "on": "Tự cập nhật",
@@ -227,5 +228,34 @@
     "done": "Đã khoá {{name}}",
     "doneRejected": "Đã khoá {{name}} · đã từ chối {{count}} yêu cầu",
     "undone": "Đã mở khoá {{name}}"
+  },
+  "users": {
+    "title": "Người dùng",
+    "summary": "{{count}} tài khoản",
+    "search": "Tìm người dùng",
+    "searchHint": "Tên, email hoặc số điện thoại",
+    "filter": "Lọc người dùng",
+    "all": "Tất cả",
+    "banned": "Đã khoá",
+    "admin": "Admin",
+    "cols": {
+      "user": "Người dùng",
+      "phone": "Số điện thoại",
+      "requests": "Yêu cầu",
+      "lastLogin": "Đăng nhập gần nhất"
+    },
+    "total": "{{count}} yêu cầu",
+    "rejected": "{{count}} bị từ chối",
+    "open": "{{count}} đang mở",
+    "yesterday": "Hôm qua",
+    "daysAgo": "{{count}} ngày trước",
+    "never": "Chưa đăng nhập",
+    "ban": "Khoá",
+    "unban": "Mở khoá",
+    "prev": "Trang trước",
+    "next": "Trang sau",
+    "page": "Trang {{page}}/{{pages}}",
+    "empty": "Không có người dùng nào khớp",
+    "error": "Không tải được danh sách người dùng."
   }
 }
