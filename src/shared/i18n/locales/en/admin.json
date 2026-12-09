@@ -1,0 +1,219 @@
+{
+  "title": "Dispatch board",
+  "nav": {
+    "label": "Admin pages",
+    "requests": "Requests",
+    "teams": "Relief teams"
+  },
+  "live": {
+    "on": "Live",
+    "off": "Connection lost, retrying"
+  },
+  "sound": {
+    "label": "Alert sound",
+    "hint": "Play a sound when a high-urgency request comes in"
+  },
+  "queue": {
+    "label": "Queue",
+    "pending": "to verify",
+    "high": "high urgency",
+    "longest": "longest wait",
+    "tabs": {
+      "pending": "To verify",
+      "verified": "Verified",
+      "closed": "Closed"
+    },
+    "filter": {
+      "category": "Need",
+      "urgency": "Urgency",
+      "status": "Status",
+      "all": "All",
+      "inView": "In the map view"
+    },
+    "group": {
+      "high": "High urgency",
+      "medium": "Medium",
+      "low": "Low",
+      "noTeam": "No team yet",
+      "withTeam": "Team sent"
+    },
+    "minutes": "{{count}}m",
+    "waitFor_one": "waiting {{count}} minute",
+    "waitFor_other": "waiting {{count}} minutes",
+    "new": "new",
+    "empty": {
+      "pending": "Nothing waiting to be verified",
+      "verified": "No request being helped",
+      "closed": "No closed request yet",
+      "filtered": "No request matches the filters"
+    },
+    "more": "Load more",
+    "truncated": "Showing the 2000 newest open requests: older ones are left out, and the counts cover only these",
+    "keys": {
+      "move": "select",
+      "verify": "verify",
+      "reject": "refuse",
+      "done": "done"
+    },
+    "hours": "{{count}} h"
+  },
+  "map": {
+    "label": "Map of requests and relief teams",
+    "show": "Map",
+    "hide": "Queue",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "legend": {
+      "pending": "To verify",
+      "verified": "Verified",
+      "high": "High urgency",
+      "team": "Relief team"
+    },
+    "selected": "{{category}} · waiting {{count}}m",
+    "km": "{{km}} km"
+  },
+  "detail": {
+    "label": "Request being handled",
+    "empty": "Pick a request from the queue",
+    "close": "Close",
+    "back": "Back to the queue",
+    "sentWaiting": "Sent {{time}} · waiting",
+    "sent": "Sent {{time}}",
+    "underMinute": "under a minute",
+    "minutes": "{{count}} min",
+    "hours": "{{hours}} h {{minutes}} min",
+    "verifiedAt": "Verified {{time}} · {{since}} ago",
+    "person": "Person in need",
+    "phone": "Phone",
+    "place": "Place",
+    "sender": "Sent by",
+    "forOther": "for someone else",
+    "senderCounts_one": "{{count}} request · {{rejected}} refused",
+    "senderCounts_other": "{{count}} requests · {{rejected}} refused",
+    "banned": "This account is banned",
+    "noSender": "The sender's account no longer exists",
+    "nearby": "Nearby, within 300 m",
+    "nearbyItem": "{{category}}, {{distance}} m",
+    "nearbyMeta": "{{name}} · sent {{time}} · may be the same",
+    "open": "Open",
+    "history": "History",
+    "historyTeam": "sent {{team}}",
+    "someone": "Another admin",
+    "notFound": "This request was not found",
+    "duplicateOf": "Same as another request",
+    "changedBy": {
+      "verified": "{{name}} verified it at {{time}}.",
+      "completed": "{{name}} marked it done at {{time}}.",
+      "rejected": "{{name}} refused it at {{time}}.",
+      "cancelled": "The sender cancelled it at {{time}}."
+    },
+    "draftKept": "Your note is still here.",
+    "urgencyLevel": {
+      "high": "High urgency",
+      "medium": "Medium urgency",
+      "low": "Low urgency"
+    },
+    "team": "Team"
+  },
+  "team": {
+    "title": "Team",
+    "auto": "Chosen by the system",
+    "change": "Change",
+    "choose": "Choose a team",
+    "order": "Nearest first, full teams last",
+    "load": "{{distance}} · {{open}}/{{capacity}} jobs",
+    "full": "{{distance}} · full, {{open}}/{{capacity}} jobs",
+    "suggested": "suggested",
+    "noneTitle": "No suitable team",
+    "none_in_range": "No team taking {{category}} covers this place.",
+    "all_full": "Every team taking {{category}} here is full.",
+    "manual": "Choose a team",
+    "noTeam": "No team yet",
+    "noTeamHint": "Verify now, send a team later",
+    "leader": "Leader {{phone}}",
+    "call": "Call {{team}}",
+    "manage": "Manage teams",
+    "assigned": "Sent {{team}}",
+    "unassigned": "No team now"
+  },
+  "note": {
+    "label": "Note",
+    "private": "Admins only",
+    "placeholder": "e.g. called back, 4 people, need a boat"
+  },
+  "actions": {
+    "verifyWith": "Verify, send the team",
+    "verify": "Verify, no team yet",
+    "reject": "Refuse",
+    "complete": "Done",
+    "confirmReject": "Refuse request",
+    "back": "Back",
+    "saving": "Saving…"
+  },
+  "reject": {
+    "title": "Reason",
+    "reasons": {
+      "duplicate": "Duplicate",
+      "unreachable": "Could not reach",
+      "incorrect": "Incorrect information",
+      "out_of_area": "Outside the area",
+      "helped_elsewhere": "Helped elsewhere"
+    },
+    "sees": "The sender will see:",
+    "duplicateOf": "Same as",
+    "noNearby": "No open request within 300 m"
+  },
+  "toast": {
+    "new": "New request: {{category}}, {{urgency}} urgency",
+    "view": "View",
+    "verified": "Verified the {{category}} request from {{name}}",
+    "completed": "Marked the {{category}} request from {{name}} done",
+    "rejected": "Refused the {{category}} request from {{name}}"
+  },
+  "teams": {
+    "title": "Relief teams",
+    "summary_one": "{{active}} active · {{count}} job in hand",
+    "summary_other": "{{active}} active · {{count}} jobs in hand",
+    "add": "Add team",
+    "cols": {
+      "team": "Team",
+      "needs": "Takes",
+      "radius": "Radius",
+      "load": "Jobs",
+      "active": "Active"
+    },
+    "load": "{{open}}/{{capacity}} jobs",
+    "loadFull": "{{open}}/{{capacity}} jobs, full",
+    "resting": "Resting",
+    "km": "{{km}} km",
+    "toggle": "{{name}} is active",
+    "empty": "No team yet. Add the first one so the system can choose teams for requests.",
+    "pick": "Pick a team to edit, or add a new one",
+    "form": {
+      "newTitle": "New team",
+      "name": "Team name",
+      "phone": "Leader's phone",
+      "place": "Base and area",
+      "placeHint": "Drag the map to put the base in the middle of the circle",
+      "placeMap": "Map for the team's base",
+      "radius": "Area radius: {{km}} km",
+      "needs": "Takes these needs",
+      "capacity": "Jobs at once, at most",
+      "fewer": "One fewer",
+      "more": "One more",
+      "active": "Active",
+      "save": "Save",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "added": "Added {{name}}",
+      "saved": "Saved {{name}}"
+    },
+    "validation": {
+      "nameRequired": "Enter the team's name",
+      "nameTooLong": "At most 80 characters",
+      "phoneRequired": "Enter a phone number",
+      "phoneInvalid": "10 digits starting with 0, or +84",
+      "needsRequired": "Pick at least one need"
+    }
+  }
+}

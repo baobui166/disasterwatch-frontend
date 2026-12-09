@@ -105,7 +105,10 @@
       "title": "Bạn chưa gửi yêu cầu nào",
       "body": "Cần lương thực, sơ tán hay y tế, cho bạn hoặc người thân? Gửi vị trí và nhu cầu, đội điều phối sẽ liên hệ.",
       "action": "Gửi yêu cầu hỗ trợ"
-    }
+    },
+    "teamWillCall": "{{team}} sẽ liên hệ",
+    "teamFrom": "Giữ máy, đội gọi từ số {{phone}}",
+    "callTeam": "Gọi {{team}}"
   },
   "cancel": {
     "action": "Huỷ yêu cầu",
@@ -116,5 +119,12 @@
     "cancelling": "Đang huỷ…",
     "keep": "Giữ lại",
     "close": "Đóng"
+  },
+  "reason": {
+    "duplicate": "Trùng với một yêu cầu khác đang được xử lý",
+    "unreachable": "Không liên lạc được qua số điện thoại đã cho",
+    "incorrect": "Thông tin không chính xác",
+    "out_of_area": "Ngoài khu vực đội cứu trợ hoạt động",
+    "helped_elsewhere": "Đã được hỗ trợ từ nguồn khác"
   }
 }

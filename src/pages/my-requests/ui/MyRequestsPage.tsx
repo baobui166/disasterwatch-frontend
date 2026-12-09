@@ -57,7 +57,11 @@ export function MyRequestsPage() {
         }),
         {
           id: `${request.id}:${request.status}`,
-          description: request.statusHistory.at(-1)?.note ?? undefined,
+          description: request.rejectReason
+            ? t(`reason.${request.rejectReason}`)
+            : request.team
+              ? t("mine.teamWillCall", { team: request.team.name })
+              : undefined,
         },
       );
       setFlashId(request.id);

@@ -1,13 +1,15 @@
 {
   "appName": "DisasterWatch",
   "loading": "Đang tải...",
+  "retry": "Thử lại",
   "nav": {
     "home": "Trang chủ",
     "login": "Đăng nhập",
     "register": "Đăng ký",
     "account": "Tài khoản",
     "profile": "Hồ sơ",
-    "myRequests": "Yêu cầu của tôi"
+    "myRequests": "Yêu cầu của tôi",
+    "dispatch": "Bảng điều phối"
   },
   "language": {
     "label": "Ngôn ngữ",

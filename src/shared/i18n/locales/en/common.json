@@ -1,13 +1,15 @@
 {
   "appName": "DisasterWatch",
   "loading": "Loading...",
+  "retry": "Try again",
   "nav": {
     "home": "Home",
     "login": "Sign in",
     "register": "Sign up",
     "account": "Account",
     "profile": "Profile",
-    "myRequests": "My requests"
+    "myRequests": "My requests",
+    "dispatch": "Dispatch board"
   },
   "language": {
     "label": "Language",

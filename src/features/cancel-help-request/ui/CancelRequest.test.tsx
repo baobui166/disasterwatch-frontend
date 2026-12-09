@@ -24,6 +24,8 @@ const request: HelpRequest = {
   contactPhone: "0912345678",
   location: { lat: 16, lng: 108 },
   status: "pending",
+  rejectReason: null,
+  team: null,
   statusHistory: [],
   createdAt: "2026-12-08T00:00:00Z",
   updatedAt: "2026-12-08T00:00:00Z",
@@ -85,7 +87,7 @@ test("a request closed meanwhile says so and refreshes the list", async () => {
   await user.click(dialog.querySelector("button.bg-destructive") as HTMLElement);
 
   expect(await screen.findByRole("alert")).toHaveTextContent(
-    "Yêu cầu này đã đóng nên không huỷ được nữa.",
+    "Yêu cầu này đã đóng nên không thay đổi được nữa.",
   );
   expect(invalidate).toHaveBeenCalledWith({ queryKey: helpRequestKeys.mine });
 });

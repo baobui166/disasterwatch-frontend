@@ -6,4 +6,6 @@ export const LIMITS = {
   EMAIL: 254,
   PHONE: 20,
   DESCRIPTION: 1000,
+  NOTE: 500,
+  TEAM_NAME: 80,
 } as const;

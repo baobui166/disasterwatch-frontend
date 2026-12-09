@@ -36,7 +36,8 @@
     "range": "Time range",
     "types": "Disaster types",
     "allTypes": "All types",
-    "typeCount": "{{count}} types",
+    "typeCount_one": "{{count}} type",
+    "typeCount_other": "{{count}} types",
     "more": "Alert level, radius around you"
   },
   "locate": {
@@ -58,7 +59,8 @@
   },
   "legend": {
     "title": "Alert level",
-    "hidden": "Hiding {{count}} {{level}} level events",
+    "hidden_one": "Hiding {{count}} {{level}} level event",
+    "hidden_other": "Hiding {{count}} {{level}} level events",
     "low": "Low",
     "high": "High"
   },
@@ -66,8 +68,10 @@
     "label": "Disasters on the map",
     "expand": "Expand",
     "collapse": "Collapse",
-    "nearTitle": "Near you ({{radius}} km): {{count}} events",
-    "allTitle": "Whole region: {{count}} events",
+    "nearTitle_one": "Near you ({{radius}} km): {{count}} event",
+    "nearTitle_other": "Near you ({{radius}} km): {{count}} events",
+    "allTitle_one": "Whole region: {{count}} event",
+    "allTitle_other": "Whole region: {{count}} events",
     "nothingNear": "No disasters within {{radius}} km of you",
     "showAll": "See whole region",
     "showAllCount": "See whole region ({{count}})",
@@ -86,8 +90,10 @@
     "staleError": "Could not load new data; showing older data",
     "truncated": "Showing only the 500 newest events. Pick a shorter time range to see them all.",
     "source": "Source",
-    "moreBelow": "{{count}} more events",
-    "moreBelowLabel": "{{count}} more events below, scroll down"
+    "moreBelow_one": "{{count}} more event",
+    "moreBelow_other": "{{count}} more events",
+    "moreBelowLabel_one": "{{count}} more event below, scroll down",
+    "moreBelowLabel_other": "{{count}} more events below, scroll down"
   },
   "status": {
     "updatedAt": "Updated at {{time}}",

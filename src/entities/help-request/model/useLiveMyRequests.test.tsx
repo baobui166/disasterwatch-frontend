@@ -24,6 +24,8 @@ const request = (over: Partial<HelpRequest>): HelpRequest => ({
   contactPhone: "0912345678",
   location: { lat: 16, lng: 108 },
   status: "pending",
+  rejectReason: null,
+  team: null,
   statusHistory: [],
   createdAt: "2026-12-08T00:00:00Z",
   updatedAt: "2026-12-08T00:00:00Z",

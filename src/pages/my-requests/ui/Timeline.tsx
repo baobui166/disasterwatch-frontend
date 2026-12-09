@@ -5,11 +5,12 @@ import { cn } from "@/shared/lib";
 import { stampWhen } from "../lib/when";
 
 type Item =
-  | { kind: "done"; status: HelpRequest["status"]; note: string | null; at: string; last: boolean }
+  | { kind: "done"; status: HelpRequest["status"]; reason: string | null; at: string; last: boolean }
   | { kind: "todo"; status: HelpRequest["status"] };
 
-// Every change of status, oldest first, with the coordinators' notes; while
-// the request is open, the stages still to come follow, greyed out.
+// Every change of status, oldest first, a refusal with its reason; while the
+// request is open, the stages still to come follow, greyed out. The
+// coordinators' notes are theirs alone and never come here.
 export function Timeline({ request }: { request: HelpRequest }) {
   const { t, i18n } = useTranslation("request");
   const words = { today: t("mine.today"), yesterday: t("mine.yesterday") };
@@ -72,7 +73,9 @@ export function Timeline({ request }: { request: HelpRequest }) {
                   <p className="text-[13px] text-muted-foreground tabular-nums">
                     {stampWhen(item.at, i18n.language, words)}
                   </p>
-                  {item.note && <p className="mt-1 text-sm">{item.note}</p>}
+                  {item.reason && (
+                    <p className="mt-1 text-sm">{t(`reason.${item.reason}`)}</p>
+                  )}
                 </>
               )}
             </div>
