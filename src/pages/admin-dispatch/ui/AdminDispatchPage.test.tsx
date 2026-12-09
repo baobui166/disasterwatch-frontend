@@ -122,6 +122,22 @@ test("the sender can be blocked from the request", async () => {
   expect(await screen.findByRole("dialog", { name: "Khoá tài khoản Lê Thị Hoa?" })).toBeInTheDocument();
 });
 
+test("the request's shortcuts stay quiet while the block dialog is open", async () => {
+  const patch = vi.spyOn(api, "patch");
+  renderAt("/admin/requests/flood");
+  const user = userEvent.setup();
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+
+  await user.click(await within(panel).findByRole("button", { name: "Khoá" }));
+  const dialog = await screen.findByRole("dialog", { name: /Khoá tài khoản/ });
+  within(dialog).getByRole("checkbox").focus();
+  await user.keyboard("vdx");
+
+  expect(patch).not.toHaveBeenCalled();
+  // X did not open the refusal behind: the dialog's reasons are the only ones.
+  expect(screen.getAllByRole("group", { name: "Lý do từ chối" })).toHaveLength(1);
+});
+
 test("an admin who sent a request cannot be blocked from it", async () => {
   renderAt("/admin/requests/flood", "admin");
   const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });

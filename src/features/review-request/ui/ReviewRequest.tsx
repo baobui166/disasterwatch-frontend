@@ -136,7 +136,7 @@ export function ReviewRequest({
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isTyping(event.target) || rejecting || busy) return;
+      if (isTyping(event.target) || inOverlay(event.target) || rejecting || busy) return;
       const key = event.key.toLowerCase();
       if (key === "v" && pending) {
         event.preventDefault();
@@ -158,7 +158,8 @@ export function ReviewRequest({
   useEffect(() => {
     if (!open || !rejecting) return;
     const onEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented || isTyping(event.target)) return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (isTyping(event.target) || inOverlay(event.target)) return;
       event.preventDefault();
       setRejecting(false);
     };
@@ -254,6 +255,11 @@ export function ReviewRequest({
     </>
   );
 }
+
+// Keys pressed in a dialog or a menu over the panel (blocking the sender, the
+// account menu) are that layer's, never a decision on the request behind it.
+const inOverlay = (target: EventTarget | null) =>
+  target instanceof Element && target.closest('[role="dialog"], [role="menu"]') !== null;
 
 // One of the fixed reasons, and for a duplicate, which nearby request it repeats.
 function RejectForm({

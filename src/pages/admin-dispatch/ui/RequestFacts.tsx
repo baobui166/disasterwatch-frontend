@@ -60,10 +60,7 @@ export function RequestFacts({
                   since: waitText,
                 })}
             {request.status === "pending" && (
-              <span className={cn(waited > LATE_MINUTES && "font-medium text-destructive")}>
-                {" "}
-                {waitText}
-              </span>
+              <span className={cn(waited > LATE_MINUTES && "font-medium text-destructive")}> {waitText}</span>
             )}
           </span>
         ) : (
@@ -136,46 +133,32 @@ export function RequestFacts({
                   <span className="truncate">
                     {sender.name}
                     {sender.name !== request.contactName && (
-                      <span className="font-normal text-muted-foreground">
-                        {" "}
-                        · {t("detail.forOther")}
-                      </span>
+                      <span className="font-normal text-muted-foreground"> · {t("detail.forOther")}</span>
                     )}
                   </span>
                   <span
                     className={cn(
                       "text-[13px] font-normal tabular-nums",
-                      sender.isBanned || sender.counts.rejected > 0
-                        ? "text-destructive"
-                        : "text-muted-foreground",
+                      sender.isBanned || sender.counts.rejected > 0 ? "text-destructive" : "text-muted-foreground",
                     )}
                   >
                     {sender.isBanned
                       ? t("detail.banned")
-                      : t("detail.senderCounts", {
-                          count: sender.counts.total,
-                          rejected: sender.counts.rejected,
-                        })}
+                      : t("detail.senderCounts", { count: sender.counts.total, rejected: sender.counts.rejected })}
                   </span>
                 </span>
+                {/* Admins are never blocked, so their requests show no button. */}
                 {sender.role !== "admin" && (
-                  <>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className={cn(
-                        "shrink-0 rounded-lg",
-                        !sender.isBanned && "text-destructive hover:text-destructive",
-                      )}
-                      onClick={() => setBanning(true)}
-                    >
-                      {t(sender.isBanned ? "users.unban" : "users.ban")}
-                    </Button>
-                    {banning && (
-                      <BanUserDialog key={sender.id} user={sender} open onOpenChange={setBanning} />
-                    )}
-                  </>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className={cn("shrink-0 rounded-lg", !sender.isBanned && "text-destructive hover:text-destructive")}
+                    onClick={() => setBanning(true)}
+                  >
+                    {t(sender.isBanned ? "users.unban" : "users.ban")}
+                  </Button>
                 )}
+                {banning && <BanUserDialog key={sender.id} user={sender} open onOpenChange={setBanning} />}
               </>
             ) : (
               <span className="font-normal text-muted-foreground">{t("detail.noSender")}</span>
@@ -224,10 +207,7 @@ export function RequestFacts({
                     })}
                   </span>
                   <span className="block truncate text-[13px] text-muted-foreground tabular-nums">
-                    {t("detail.nearbyMeta", {
-                      name: other.contactName,
-                      time: clock(other.createdAt, lang, now),
-                    })}
+                    {t("detail.nearbyMeta", { name: other.contactName, time: clock(other.createdAt, lang, now) })}
                   </span>
                 </span>
                 <button
@@ -259,11 +239,7 @@ export function RequestFacts({
                 <span
                   className={cn(
                     "size-2.5 rounded-full",
-                    change.status === "rejected"
-                      ? "bg-destructive"
-                      : change.status === "pending"
-                        ? "bg-input"
-                        : "bg-primary",
+                    change.status === "rejected" ? "bg-destructive" : change.status === "pending" ? "bg-input" : "bg-primary",
                   )}
                 />
               </span>
@@ -276,9 +252,7 @@ export function RequestFacts({
                   </span>
                 </p>
                 {change.reason && (
-                  <p className="text-[13px] text-muted-foreground">
-                    {t(`request:reason.${change.reason}`)}
-                  </p>
+                  <p className="text-[13px] text-muted-foreground">{t(`request:reason.${change.reason}`)}</p>
                 )}
                 {change.note && (
                   <p className="flex gap-1.5 rounded-lg bg-muted px-2.5 py-1.5 text-[13px]">

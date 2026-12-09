@@ -6,8 +6,8 @@ import { cn } from "@/shared/lib";
 import { AccountMenu } from "./AccountMenu";
 
 // The bar over the admin pages: the product, the admin pages (scrolled
-// sideways on a phone), whatever the
-// page puts on the right (live state, sound), and who is signed in.
+// sideways on a phone), whatever the page puts on the right (live state,
+// sound), and who is signed in.
 export function AdminBar({ children }: { children?: React.ReactNode }) {
   const { t } = useTranslation("admin");
   const tab = ({ isActive }: { isActive: boolean }) =>
