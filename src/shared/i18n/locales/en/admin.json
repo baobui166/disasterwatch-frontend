@@ -3,7 +3,8 @@
   "nav": {
     "label": "Admin pages",
     "requests": "Requests",
-    "teams": "Relief teams"
+    "teams": "Relief teams",
+    "users": "Users"
   },
   "live": {
     "on": "Live",
@@ -215,5 +216,55 @@
       "phoneInvalid": "10 digits starting with 0, or +84",
       "needsRequired": "Pick at least one need"
     }
+  },
+  "ban": {
+    "title": "Block {{name}}'s account?",
+    "body": "They can no longer sign in or send requests, starting now. You can unblock them on the Users page.",
+    "rejectOpen_one": "Also refuse their {{count}} open request",
+    "rejectOpen_other": "Also refuse their {{count}} open requests",
+    "confirm": "Block account",
+    "confirmReject_one": "Block and refuse {{count}} request",
+    "confirmReject_other": "Block and refuse {{count}} requests",
+    "unbanTitle": "Unblock {{name}}'s account?",
+    "unbanBody": "They can sign in and send requests again.",
+    "unban": "Unblock",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Blocked {{name}}",
+    "doneRejected_one": "Blocked {{name}} · refused {{count}} request",
+    "doneRejected_other": "Blocked {{name}} · refused {{count}} requests",
+    "undone": "Unblocked {{name}}"
+  },
+  "users": {
+    "title": "Users",
+    "summary_one": "{{count}} account",
+    "summary_other": "{{count}} accounts",
+    "search": "Search users",
+    "searchHint": "Name, email or phone number",
+    "filter": "Filter users",
+    "all": "All",
+    "banned": "Blocked",
+    "admin": "Admin",
+    "cols": {
+      "user": "User",
+      "phone": "Phone",
+      "requests": "Requests",
+      "lastLogin": "Last signed in"
+    },
+    "total_one": "{{count}} request",
+    "total_other": "{{count}} requests",
+    "rejected": "{{count}} refused",
+    "open": "{{count}} open",
+    "yesterday": "Yesterday",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "never": "Never signed in",
+    "ban": "Block",
+    "unban": "Unblock",
+    "prev": "Previous page",
+    "next": "Next page",
+    "page": "Page {{page}} of {{pages}}",
+    "empty": "No users match",
+    "error": "Could not load the users."
   }
 }

@@ -5,8 +5,9 @@ import { ROUTES } from "@/shared/config";
 import { cn } from "@/shared/lib";
 import { AccountMenu } from "./AccountMenu";
 
-// The bar over the admin pages: the product, the two admin pages, whatever the
-// page puts on the right (live state, sound), and who is signed in.
+// The bar over the admin pages: the product, the admin pages (scrolled
+// sideways on a phone), whatever the page puts on the right (live state,
+// sound), and who is signed in.
 export function AdminBar({ children }: { children?: React.ReactNode }) {
   const { t } = useTranslation("admin");
   const tab = ({ isActive }: { isActive: boolean }) =>
@@ -28,12 +29,15 @@ export function AdminBar({ children }: { children?: React.ReactNode }) {
           {t("title")}
         </span>
       </Link>
-      <nav aria-label={t("nav.label")} className="flex gap-1">
+      <nav aria-label={t("nav.label")} className="flex min-w-0 gap-1 overflow-x-auto">
         <NavLink to={ROUTES.adminRequests} className={tab}>
           {t("nav.requests")}
         </NavLink>
         <NavLink to={ROUTES.adminTeams} className={tab}>
           {t("nav.teams")}
+        </NavLink>
+        <NavLink to={ROUTES.adminUsers} className={tab}>
+          {t("nav.users")}
         </NavLink>
       </nav>
       <div className="ml-auto flex items-center gap-1 text-[13px] text-muted-foreground md:gap-4">

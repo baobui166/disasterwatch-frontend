@@ -7,8 +7,10 @@ import {
   type AdminRequestDetail,
   CATEGORY_ICON,
   isOpen,
-  REJECT_REASONS,
   type RejectReason,
+  RejectReasonPicker,
+  reasonOption,
+  reasonRadio,
   type StatusChangeBody,
   useOpenCountByTeam,
 } from "@/entities/help-request";
@@ -134,7 +136,7 @@ export function ReviewRequest({
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isTyping(event.target) || rejecting || busy) return;
+      if (isTyping(event.target) || inOverlay(event.target) || rejecting || busy) return;
       const key = event.key.toLowerCase();
       if (key === "v" && pending) {
         event.preventDefault();
@@ -156,7 +158,8 @@ export function ReviewRequest({
   useEffect(() => {
     if (!open || !rejecting) return;
     const onEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented || isTyping(event.target)) return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (isTyping(event.target) || inOverlay(event.target)) return;
       event.preventDefault();
       setRejecting(false);
     };
@@ -253,6 +256,11 @@ export function ReviewRequest({
   );
 }
 
+// Keys pressed in a dialog or a menu over the panel (blocking the sender, the
+// account menu) are that layer's, never a decision on the request behind it.
+const inOverlay = (target: EventTarget | null) =>
+  target instanceof Element && target.closest('[role="dialog"], [role="menu"]') !== null;
+
 // One of the fixed reasons, and for a duplicate, which nearby request it repeats.
 function RejectForm({
   detail,
@@ -268,33 +276,9 @@ function RejectForm({
   onDuplicateOf: (id: string) => void;
 }) {
   const { t, i18n } = useTranslation("admin");
-  const option =
-    "grid cursor-pointer grid-cols-[18px_1fr] items-center gap-2.5 rounded-xl border border-border px-3 py-2.5 text-sm has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50";
-  const radio =
-    "size-[18px] appearance-none rounded-full border-[1.5px] border-input bg-card checked:border-[5px] checked:border-destructive";
 
   return (
-    <>
-      <fieldset className="grid gap-1.5">
-        <legend className="mb-2 text-[13px] text-muted-foreground">{t("reject.title")}</legend>
-        {REJECT_REASONS.map((code) => (
-          <label
-            key={code}
-            className={cn(option, reason === code && "border-destructive shadow-[inset_0_0_0_1px_var(--destructive)]")}
-          >
-            <input
-              type="radio"
-              name="reject-reason"
-              value={code}
-              checked={reason === code}
-              onChange={() => onReason(code)}
-              className={radio}
-            />
-            {t(`reject.reasons.${code}`)}
-          </label>
-        ))}
-      </fieldset>
-
+    <RejectReasonPicker value={reason} onChange={onReason} name="reject-reason">
       {reason === "duplicate" && (
         <fieldset className="grid gap-1.5">
           <legend className="mb-2 text-[13px] text-muted-foreground">{t("reject.duplicateOf")}</legend>
@@ -306,7 +290,7 @@ function RejectForm({
             return (
               <label
                 key={other.id}
-                className={cn(option, "grid-cols-[18px_18px_1fr]", duplicateOf === other.id && "border-primary bg-[#f1f7f3]")}
+                className={cn(reasonOption, "grid-cols-[18px_18px_1fr]", duplicateOf === other.id && "border-primary bg-[#f1f7f3]")}
               >
                 <input
                   type="radio"
@@ -314,7 +298,7 @@ function RejectForm({
                   value={other.id}
                   checked={duplicateOf === other.id}
                   onChange={() => onDuplicateOf(other.id)}
-                  className={cn(radio, "checked:border-primary")}
+                  className={cn(reasonRadio, "checked:border-primary")}
                 />
                 <Icon aria-hidden className="size-[18px] text-muted-foreground" />
                 <span className="min-w-0">
@@ -337,13 +321,6 @@ function RejectForm({
           })}
         </fieldset>
       )}
-
-      {reason && (
-        <p className="rounded-xl bg-muted px-3 py-2.5 text-[13px] text-muted-foreground">
-          {t("reject.sees")}{" "}
-          <span className="font-medium text-foreground">{t(`request:reason.${reason}`)}</span>
-        </p>
-      )}
-    </>
+    </RejectReasonPicker>
   );
 }
