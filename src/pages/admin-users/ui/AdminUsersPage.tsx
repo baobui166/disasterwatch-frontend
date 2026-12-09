@@ -30,7 +30,13 @@ export function AdminUsersPage() {
     ...(filter === "banned" && { banned: true }),
     page,
   };
-  const { data, dataUpdatedAt, isPending, isError, refetch } = useAdminUsers(params);
+  const { data, dataUpdatedAt, isPending, isPlaceholderData, isError, refetch } =
+    useAdminUsers(params);
+  // People can leave a filtered list while the admin pages through it (an
+  // unblocked account leaves "blocked"): past the last page, go to it.
+  const lastPage =
+    data && !isPlaceholderData ? Math.max(1, Math.ceil(data.total / PAGE_SIZE)) : null;
+  if (lastPage !== null && page > lastPage) setPaging({ key, page: lastPage });
   const [target, setTarget] = useState<AdminUser | null>(null);
 
   useEffect(() => {

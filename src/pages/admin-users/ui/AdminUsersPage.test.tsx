@@ -124,3 +124,30 @@ test("the blocked filter and the pages ask the server", async () => {
   await user.click(screen.getByRole("radio", { name: "Đã khoá" }));
   await waitFor(() => expect(asked()).toContainEqual({ banned: true, page: 1 }));
 });
+
+test("a page left empty (its last person unblocked under the filter) goes back to the last page", async () => {
+  let total = 120;
+  vi.spyOn(api, "get").mockImplementation(async (url: string, config?: { params?: object }) => {
+    const { page } = config?.params as { page: number };
+    if (url !== "/admin/users") return {};
+    return page === 1 ? { users: PEOPLE, total, page } : { users: [], total, page };
+  });
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const router = createMemoryRouter([{ path: "/admin/users", element: <AdminUsersPage /> }], {
+    initialEntries: ["/admin/users"],
+  });
+  render(
+    <QueryClientProvider client={client}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
+  const user = userEvent.setup();
+  await screen.findByRole("row", { name: /Trần Quốc Việt/ });
+
+  total = 50; // the rest went while the admin paged on
+  await user.click(screen.getByRole("button", { name: "Trang sau" }));
+
+  expect(await screen.findByRole("row", { name: /Trần Quốc Việt/ })).toBeInTheDocument();
+  await waitFor(() => expect(screen.queryByText(/Trang 2/)).not.toBeInTheDocument());
+  expect(screen.queryByText("Không có người dùng nào khớp")).not.toBeInTheDocument();
+});
