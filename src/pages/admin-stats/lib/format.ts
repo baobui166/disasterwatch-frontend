@@ -3,12 +3,17 @@ import { REJECT_REASONS, type RejectReason } from "@/entities/help-request";
 
 const MINUTE = 60_000;
 
-// "12 phút", "3 giờ 40 phút", "2 giờ"; anything under a minute is a minute.
+// Hours and minutes, rounded to the minute; anything under a minute is a
+// minute. A part that is 0 is left out (2 h, not 2 h 0 min).
+export function splitDuration(ms: number): { h: number; m: number } {
+  const minutes = Math.max(1, Math.round(ms / MINUTE));
+  return { h: Math.floor(minutes / 60), m: minutes % 60 };
+}
+
+// "12 phút", "3 giờ 40 phút", "2 giờ".
 export function formatDuration(ms: number | null, t: TFunction): string {
   if (ms === null) return "—";
-  const minutes = Math.max(1, Math.round(ms / MINUTE));
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
+  const { h, m } = splitDuration(ms);
   if (h === 0) return t("stats.duration.minutes", { m });
   if (m === 0) return t("stats.duration.hours", { h });
   return t("stats.duration.hoursMinutes", { h, m });

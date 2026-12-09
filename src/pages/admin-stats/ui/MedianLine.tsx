@@ -9,7 +9,7 @@ import {
   YAxis,
 } from "recharts";
 import type { StatsBucket } from "@/entities/help-request";
-import { ACCENT, AXIS_INK, GRID } from "../lib/colors";
+import { AXIS_INK, FOREST, GRID } from "../lib/colors";
 import { bucketLabel, formatDuration } from "../lib/format";
 
 type Row = { label: string; minutes: number | null; ms: number | null };
@@ -46,7 +46,7 @@ export function MedianLine({ series, bucket }: { series: StatsBucket[]; bucket: 
     minutes: s.medianToVerifiedMs === null ? null : Math.round(s.medianToVerifiedMs / 60_000),
   }));
   return (
-    <div className="h-52">
+    <div className="h-44">
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={rows} margin={{ top: 8, right: 8, bottom: 0, left: -12 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
@@ -54,27 +54,30 @@ export function MedianLine({ series, bucket }: { series: StatsBucket[]; bucket: 
             dataKey="label"
             tickLine={false}
             axisLine={{ stroke: GRID }}
-            tick={{ fontSize: 12, fill: AXIS_INK }}
+            tick={{ fontSize: 11, fill: AXIS_INK }}
             interval="preserveStartEnd"
             minTickGap={16}
+            // Room for the first and last labels, which are centred on the ends.
+            padding={{ left: 16, right: 16 }}
           />
           <YAxis
             allowDecimals={false}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 12, fill: AXIS_INK }}
+            tick={{ fontSize: 11, fill: AXIS_INK }}
             width={40}
+            tickFormatter={(minutes: number) => `${minutes}'`}
           />
           <Tooltip content={Readout} cursor={{ stroke: GRID }} />
           <Line
             dataKey="minutes"
-            stroke={ACCENT}
-            strokeWidth={2}
+            stroke={FOREST}
+            strokeWidth={2.5}
             strokeLinecap="round"
             strokeLinejoin="round"
             connectNulls={false}
-            dot={{ r: 4, fill: ACCENT, stroke: "#ffffff", strokeWidth: 2 }}
-            activeDot={{ r: 5, fill: ACCENT, stroke: "#ffffff", strokeWidth: 2 }}
+            dot={{ r: 3.5, fill: "#ffffff", stroke: FOREST, strokeWidth: 2 }}
+            activeDot={{ r: 5, fill: FOREST, stroke: "#ffffff", strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </LineChart>

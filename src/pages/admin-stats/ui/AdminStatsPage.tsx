@@ -13,27 +13,43 @@ import { StatusColumns } from "./StatusColumns";
 
 const RANGES: StatsRange[] = ["24h", "7d", "30d"];
 
-function Panel({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
+// A chart card: its title, and a short muted note beside it, as in the design.
+function Card({
+  title,
+  note,
+  wide = false,
+  fill = false,
+  children,
+}: {
+  title: string;
+  note?: string;
+  wide?: boolean;
+  // Its content takes the card's whole height (on a computer, where cards share a row).
+  fill?: boolean;
+  children: ReactNode;
+}) {
   const id = useId();
   return (
     <section
       aria-labelledby={id}
-      className="grid min-w-0 content-start gap-3 rounded-2xl border border-border bg-card p-4"
+      className={cn(
+        "grid min-w-0 content-start gap-3.5 rounded-2xl border border-border bg-card px-3.5 py-3.5 md:px-[18px] md:py-4",
+        wide && "md:col-span-2",
+        fill && "md:grid-rows-[auto_1fr] md:content-stretch",
+      )}
     >
-      <div>
-        <h2 id={id} className="font-semibold">
-          {title}
-        </h2>
-        {note && <p className="text-xs text-muted-foreground">{note}</p>}
-      </div>
+      <h2 className="flex flex-wrap items-baseline gap-x-2 text-[15px] font-semibold">
+        <span id={id}>{title}</span>
+        {note && <small className="text-xs font-normal text-muted-foreground">{note}</small>}
+      </h2>
       {children}
     </section>
   );
 }
 
-// How things have gone (admin-dashboard-flow 5.10): what was sent in the last
-// 24 hours, 7 days or 30 days, where it stands now and how long it waited.
-// Fetched when the page opens and when the range changes, not live.
+// How things have gone (admin-dashboard-flow 5.10, design C): what was sent in
+// the last 24 hours, 7 days or 30 days, where it stands now and how long it
+// waited. Fetched when the page opens and when the range changes, not live.
 export function AdminStatsPage() {
   const { t, i18n } = useTranslation("admin");
   const [range, setRange] = useState<StatsRange>("7d");
@@ -48,7 +64,7 @@ export function AdminStatsPage() {
 
   const segment = (on: boolean) =>
     cn(
-      "flex h-9 cursor-pointer items-center rounded-lg px-3 text-sm font-medium has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
+      "flex h-9 cursor-pointer items-center justify-center rounded-lg px-3.5 text-[13px] font-medium has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50",
       on ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
     );
 
@@ -56,13 +72,13 @@ export function AdminStatsPage() {
     <div className="flex h-dvh flex-col bg-background">
       <AdminBar />
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto grid max-w-5xl gap-4 px-4 py-5 md:px-8 md:py-8">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <div className="grid gap-1">
-              <h1 className="text-2xl font-semibold tracking-tight">{t("stats.title")}</h1>
-              <p className="text-sm text-muted-foreground">{t("stats.subtitle")}</p>
-            </div>
-            <fieldset className="flex gap-1 rounded-xl bg-muted p-0.5">
+        <div className="grid gap-3.5 px-4 py-4 md:gap-4 md:px-8 md:py-6">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+            <h1 className="text-xl font-semibold">{t("stats.title")}</h1>
+            <p className="hidden flex-1 text-[13px] text-muted-foreground md:block">
+              {t("stats.subtitle")}
+            </p>
+            <fieldset className="grid w-full grid-cols-3 gap-1 rounded-xl bg-muted p-0.5 md:ml-auto md:w-auto">
               <legend className="sr-only">{t("stats.range")}</legend>
               {RANGES.map((value) => (
                 <label key={value} className={segment(range === value)}>
@@ -98,15 +114,24 @@ export function AdminStatsPage() {
           )}
 
           {stats && (
-            <div className={cn("grid gap-4 transition-opacity", isPlaceholderData && "opacity-60")}>
+            <div
+              className={cn(
+                "grid gap-3.5 transition-opacity md:gap-4",
+                isPlaceholderData && "opacity-60",
+              )}
+            >
               <StatTiles stats={stats} />
               {stats.total === 0 ? (
                 <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
                   {t("stats.empty")}
                 </p>
               ) : (
-                <>
-                  <Panel title={t("stats.overTime")} note={t("stats.overTimeNote")}>
+                <div className="grid gap-3.5 md:grid-cols-2 md:gap-3">
+                  <Card
+                    wide
+                    title={t(`stats.overTime.${stats.bucket}`)}
+                    note={t("stats.overTimeNote")}
+                  >
                     <StatusColumns series={stats.series} bucket={stats.bucket} />
                     <details className="text-sm">
                       <summary className="cursor-pointer text-muted-foreground hover:text-foreground">
@@ -143,16 +168,17 @@ export function AdminStatsPage() {
                         </table>
                       </div>
                     </details>
-                  </Panel>
-                  <div className="grid gap-4 md:grid-cols-2">
-                    <Panel title={t("stats.byCategory")}>
-                      <CategoryBars byCategory={stats.byCategory} total={stats.total} />
-                    </Panel>
-                    <Panel title={t("stats.medianOverTime")} note={t("stats.medianNote")}>
-                      <MedianLine series={stats.series} bucket={stats.bucket} />
-                    </Panel>
-                  </div>
-                </>
+                  </Card>
+                  <Card fill title={t("stats.byCategory")}>
+                    <CategoryBars byCategory={stats.byCategory} total={stats.total} />
+                  </Card>
+                  <Card
+                    title={t(`stats.medianOverTime.${stats.bucket}`)}
+                    note={t("stats.medianNote")}
+                  >
+                    <MedianLine series={stats.series} bucket={stats.bucket} />
+                  </Card>
+                </div>
               )}
             </div>
           )}

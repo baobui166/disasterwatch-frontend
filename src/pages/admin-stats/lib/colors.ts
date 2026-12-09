@@ -1,22 +1,20 @@
-// Chart colors for the stats page, checked with the dataviz skill's
-// validate_palette.js on the card surface #ffffff (light only: the app has no
-// dark mode).
+// Chart colours for the stats page, as in design C (docs/design/admin-stats-users.html).
 //
-// The status stack, bottom to top: completed, open, refused or cancelled. The
-// order matters: green next to red fails the colour-blind check (ΔE 4.4), with
-// amber between them every check passes. Amber gets a contrast warning
-// (2.45:1), so the page always offers the numbers as a table too.
-// Bottom to top, the order the colours were checked in.
-export const STATUS_KEYS = ["completed", "open", "closedOther"] as const;
+// The status stack, bottom to top: completed, refused or cancelled, open.
+// Checked with the dataviz skill's validate_palette.js on #ffffff: green next to
+// red is hard to tell apart for red-green colour blindness (ΔE 4.4) and the
+// yellow is faint on white (1.7:1). So segments are kept apart by a 2px gap,
+// every chart has a legend and a tooltip, and the numbers are also a table.
+export const STATUS_KEYS = ["completed", "closedOther", "open"] as const;
 
 export const STATUS_COLOR = {
   completed: "#186939",
-  open: "#d99a00",
   closedOther: "#c9301a",
+  open: "#f5bf1d",
 } as const;
 
-// One series per chart (needs, median time): one accent that passes every check.
-export const ACCENT = "#3a7cb8";
+// Needs and the median line: the app's forest green, as in the design.
+export const FOREST = "#186939";
 
 // Recessive grid and axis ink, one step off the card surface.
 export const GRID = "#e5e7eb";

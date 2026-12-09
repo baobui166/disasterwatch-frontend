@@ -79,15 +79,24 @@ test("asks for 7 days first, and again when the range changes", async () => {
   expect(document.title).toBe("Thống kê");
 });
 
-test("the tiles read as people say them", async () => {
+test("the tiles follow design C: order, numbers with their units, notes", async () => {
   renderWith(STATS);
-  expect(await screen.findByText("113")).toBeInTheDocument();
-  expect(screen.getByText("12 ở kỳ trước")).toBeInTheDocument();
-  expect(
-    screen.getByText("9% · Trùng yêu cầu khác 5, Thông tin không chính xác 3, khác 2"),
-  ).toBeInTheDocument();
-  expect(screen.getByText("12 phút")).toBeInTheDocument();
-  expect(screen.getByText("3 giờ 40 phút")).toBeInTheDocument();
+  const tiles = await screen.findByRole("list", { name: "Số liệu chính" });
+  const items = within(tiles).getAllByRole("listitem");
+  expect(items.map((item) => item.firstChild?.textContent)).toEqual([
+    "Yêu cầu đã gửi",
+    "Gửi → xác minh",
+    "Xác minh → xong",
+    "Bị từ chối",
+  ]);
+  const [sent, toVerified, toCompleted, rejected] = items;
+  expect(sent).toHaveTextContent("113");
+  expect(sent).toHaveTextContent("7 ngày trước đó: 12");
+  expect(toVerified).toHaveTextContent("12 phút");
+  expect(toVerified).toHaveTextContent("Trung vị: một nửa số yêu cầu nhanh hơn");
+  expect(toCompleted).toHaveTextContent("3 giờ 40 phút");
+  expect(rejected).toHaveTextContent("10 9%");
+  expect(rejected).toHaveTextContent("Trùng 5 · sai thông tin 3 · khác 2");
 });
 
 test("a median with nothing to go on shows a dash", async () => {
@@ -108,7 +117,7 @@ test("needs are ranked, most first", async () => {
 
 test("the counts over time can be read as a table", async () => {
   renderWith(STATS);
-  const overTime = await screen.findByRole("region", { name: "Theo thời gian" });
+  const overTime = await screen.findByRole("region", { name: "Yêu cầu mỗi ngày" });
   const table = within(overTime).getByRole("table");
   const cells = within(table)
     .getAllByRole("row")
@@ -118,8 +127,8 @@ test("the counts over time can be read as a table", async () => {
         .map((cell) => cell.textContent),
     );
   expect(cells.filter((row) => row.length > 0)).toEqual([
-    ["30", "0", "9"],
-    ["35", "33", "6"],
+    ["30", "9", "0"],
+    ["35", "6", "33"],
   ]);
   expect(
     within(table)
@@ -146,7 +155,7 @@ test("an empty range says so instead of drawing", async () => {
     series: [day("2026-12-02T17:00:00.000Z", 0, 0, 0)],
   });
   expect(await screen.findByText("Chưa có yêu cầu nào trong khoảng này")).toBeInTheDocument();
-  expect(screen.queryByRole("region", { name: "Theo thời gian" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("region", { name: "Yêu cầu mỗi ngày" })).not.toBeInTheDocument();
   expect(screen.queryByTestId("status-columns")).not.toBeInTheDocument();
 });
 

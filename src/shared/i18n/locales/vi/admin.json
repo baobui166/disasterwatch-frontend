@@ -261,7 +261,7 @@
   },
   "stats": {
     "title": "Thống kê",
-    "subtitle": "Các yêu cầu gửi trong khoảng, theo giờ Việt Nam",
+    "subtitle": "Cập nhật mỗi khi mở trang",
     "range": "Khoảng thời gian",
     "ranges": {
       "24h": "24 giờ",
@@ -269,22 +269,37 @@
       "30d": "30 ngày"
     },
     "tiles": {
-      "sent": "Đã gửi",
-      "previous": "{{count}} ở kỳ trước",
-      "rejected": "Bị từ chối",
-      "share": "{{percent}}%",
-      "reason": "{{reason}} {{count}}",
-      "otherReasons": "khác {{count}}",
+      "label": "Số liệu chính",
+      "sent": "Yêu cầu đã gửi",
+      "previous": "{{range}} trước đó: {{count}}",
       "toVerified": "Gửi → xác minh",
-      "toCompleted": "Xác minh → xong"
+      "toCompleted": "Xác minh → xong",
+      "rejected": "Bị từ chối",
+      "medianHalf": "Trung vị: một nửa số yêu cầu nhanh hơn",
+      "median": "Trung vị",
+      "otherReasons": "khác {{count}}"
+    },
+    "unit": {
+      "hour": "giờ",
+      "minute": "phút"
+    },
+    "reasons": {
+      "duplicate": "trùng",
+      "unreachable": "không liên lạc được",
+      "incorrect": "sai thông tin",
+      "out_of_area": "ngoài khu vực",
+      "helped_elsewhere": "đã được giúp"
     },
     "median": "trung vị",
-    "overTime": "Theo thời gian",
-    "overTimeNote": "Yêu cầu gửi trong mỗi khung, theo trạng thái hiện tại",
+    "overTime": {
+      "hour": "Yêu cầu mỗi giờ",
+      "day": "Yêu cầu mỗi ngày"
+    },
+    "overTimeNote": "theo trạng thái hiện tại",
     "status": {
       "completed": "Hoàn thành",
-      "open": "Đang mở",
-      "closedOther": "Từ chối hoặc huỷ"
+      "closedOther": "Từ chối, huỷ",
+      "open": "Đang mở"
     },
     "asTable": "Xem số liệu dạng bảng",
     "bucket": {
@@ -292,8 +307,11 @@
       "day": "Ngày"
     },
     "byCategory": "Theo loại nhu cầu",
-    "medianOverTime": "Gửi → xác minh theo thời gian",
-    "medianNote": "Trung vị, phút. Khung có dưới 3 yêu cầu đã xác minh thì bỏ trống",
+    "medianOverTime": {
+      "hour": "Gửi → xác minh mỗi giờ",
+      "day": "Gửi → xác minh mỗi ngày"
+    },
+    "medianNote": "trung vị, phút",
     "empty": "Chưa có yêu cầu nào trong khoảng này",
     "error": "Không tải được số liệu thống kê.",
     "duration": {

@@ -21,16 +21,14 @@ type Row = Record<StatusKey, number> & { label: string };
 const MIN_COLUMN_PX = 22;
 const GAP = 2;
 
-// A segment's shape: the top one in its column gets the rounded data end, and
-// every one above the lowest leaves a 2px gap of card under it.
+// A segment's shape: 2px corners as in the design, and every segment above the
+// lowest leaves a 2px gap of card under it, so neighbours stay apart.
 const segment = (key: StatusKey) =>
   function Segment(props: RectangleProps & { payload?: Row }) {
     const row = props.payload;
-    const drawn = STATUS_KEYS.filter((k) => row && row[k] > 0);
-    const top = drawn.at(-1) === key;
-    const lowest = drawn[0] === key;
+    const lowest = STATUS_KEYS.find((k) => row && row[k] > 0) === key;
     const height = Math.max(0, (props.height ?? 0) - (lowest ? 0 : GAP));
-    return <Rectangle {...props} height={height} radius={top ? [4, 4, 0, 0] : 0} />;
+    return <Rectangle {...props} height={height} radius={2} />;
   };
 
 // The parts of Recharts' tooltip props the readout uses.
@@ -92,15 +90,19 @@ export function StatusColumns({
         ))}
       </ul>
       <div className="-mx-1 overflow-x-auto px-1">
-        <div style={{ minWidth: rows.length * MIN_COLUMN_PX }} className="h-60">
+        <div style={{ minWidth: rows.length * MIN_COLUMN_PX }} className="h-48">
           <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={rows} margin={{ top: 4, right: 4, bottom: 0, left: -12 }}>
+            <BarChart
+              data={rows}
+              barCategoryGap="22%"
+              margin={{ top: 4, right: 4, bottom: 0, left: -12 }}
+            >
               <CartesianGrid vertical={false} stroke={GRID} />
               <XAxis
                 dataKey="label"
                 tickLine={false}
                 axisLine={{ stroke: GRID }}
-                tick={{ fontSize: 12, fill: AXIS_INK }}
+                tick={{ fontSize: 11, fill: AXIS_INK }}
                 interval="preserveStartEnd"
                 minTickGap={12}
               />
@@ -108,7 +110,7 @@ export function StatusColumns({
                 allowDecimals={false}
                 tickLine={false}
                 axisLine={false}
-                tick={{ fontSize: 12, fill: AXIS_INK }}
+                tick={{ fontSize: 11, fill: AXIS_INK }}
                 width={40}
               />
               <Tooltip content={Readout} cursor={{ fill: "#f3f4f6" }} />
@@ -118,7 +120,6 @@ export function StatusColumns({
                   dataKey={key}
                   stackId="status"
                   fill={STATUS_COLOR[key]}
-                  maxBarSize={24}
                   shape={segment(key)}
                   isAnimationActive={false}
                 />
