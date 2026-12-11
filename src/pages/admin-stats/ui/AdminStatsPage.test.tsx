@@ -19,7 +19,17 @@ beforeAll(async () => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllGlobals();
 });
+
+// A computer's screen (design C) or a phone's (design A).
+const screenIsWide = (wide: boolean) =>
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    matches: wide,
+    media: query,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
 
 const day = (start: string, completed: number, open: number, closedOther: number) => ({
   start,
@@ -49,7 +59,8 @@ const STATS: AdminStats = {
   series: [day("2026-12-02T17:00:00.000Z", 30, 0, 9), day("2026-12-03T17:00:00.000Z", 35, 33, 6)],
 };
 
-const renderWith = (stats: AdminStats) => {
+const renderWith = (stats: AdminStats, wide = true) => {
+  screenIsWide(wide);
   const get = vi
     .spyOn(api, "get")
     .mockImplementation(async (url: string) => (url === "/admin/stats" ? stats : {}));
@@ -69,7 +80,7 @@ const renderWith = (stats: AdminStats) => {
 
 test("asks for 7 days first, and again when the range changes", async () => {
   const { asked } = renderWith(STATS);
-  await screen.findByText("113");
+  await screen.findByRole("list", { name: "Số liệu chính" });
   expect(asked()).toEqual([{ range: "7d" }]);
   expect(screen.getByRole("radio", { name: "7 ngày" })).toBeChecked();
 
@@ -104,15 +115,39 @@ test("a median with nothing to go on shows a dash", async () => {
   expect(await screen.findByText("—")).toBeInTheDocument();
 });
 
-test("needs are ranked, most first", async () => {
+test("needs are ranked, most first, beside the ring", async () => {
   renderWith(STATS);
   const needs = await screen.findByRole("region", { name: "Theo loại nhu cầu" });
   const rows = within(needs).getAllByRole("listitem");
-  expect(rows.map((row) => row.textContent)).toEqual([
-    expect.stringMatching(/^Sơ tán\s*61\s*54%/),
-    expect.stringMatching(/^Lương thực\s*40\s*35%/),
-    expect.stringMatching(/^Y tế\s*12\s*11%/),
+  expect(rows.map((row) => row.textContent)).toEqual(["Sơ tán61", "Lương thực40", "Y tế12"]);
+  expect(within(needs).getByText("113")).toBeInTheDocument();
+});
+
+test("on a phone: short tiles, sent and refused first, then bars by status and need", async () => {
+  renderWith(STATS, false);
+  const tiles = await screen.findByRole("list", { name: "Số liệu chính" });
+  const items = within(tiles).getAllByRole("listitem");
+  expect(items.map((item) => item.textContent)).toEqual([
+    "Đã gửi113",
+    "Bị từ chối10 9%",
+    "Gửi → xác minh12 ph",
+    "Xác minh → xong3 g 40 ph",
   ]);
+  const statuses = screen.getByRole("region", { name: "Theo trạng thái" });
+  expect(within(statuses).getAllByRole("listitem").map((row) => row.textContent)).toEqual([
+    "Chờ xác minh20",
+    "Đã xác minh13",
+    "Hoàn thành65",
+    "Bị từ chối10",
+    "Đã huỷ5",
+  ]);
+  const needs = screen.getByRole("region", { name: "Theo loại nhu cầu" });
+  expect(within(needs).getAllByRole("listitem").map((row) => row.textContent)).toEqual([
+    "Sơ tán61",
+    "Lương thực40",
+    "Y tế12",
+  ]);
+  expect(screen.queryByTestId("status-columns")).not.toBeInTheDocument();
 });
 
 test("the counts over time can be read as a table", async () => {
@@ -160,6 +195,7 @@ test("an empty range says so instead of drawing", async () => {
 });
 
 test("a failed load can be tried again", async () => {
+  screenIsWide(true);
   vi.spyOn(api, "get").mockRejectedValue(new Error("down"));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter([{ path: "/admin/stats", element: <AdminStatsPage /> }], {

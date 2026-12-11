@@ -1,6 +1,6 @@
 import { beforeAll, expect, test } from "vitest";
 import { i18n } from "@/shared/i18n";
-import { bucketLabel, formatDuration, topReasons } from "./format";
+import { bucketLabel, formatDuration, roundTicks, shortBucketLabel, topReasons } from "./format";
 
 beforeAll(async () => {
   await i18n.changeLanguage("vi");
@@ -50,4 +50,19 @@ test("the top reasons come first, ties in the usual order, the rest as one", () 
   expect(
     topReasons({ duplicate: 0, unreachable: 0, incorrect: 0, out_of_area: 0, helped_elsewhere: 0 }),
   ).toEqual({ top: [], other: 0 });
+});
+
+test("axes climb in round steps", () => {
+  expect(roundTicks(22, 3)).toEqual([0, 10, 20, 30]);
+  expect(roundTicks(0, 3)).toEqual([0, 1]);
+  expect(roundTicks(140, 3)).toEqual([0, 50, 100, 150]);
+  expect(roundTicks(46, 5)).toEqual([0, 10, 20, 30, 40, 50]);
+  expect(roundTicks(33, 5)).toEqual([0, 10, 20, 30, 40]);
+});
+
+test("short labels: a week's days by name, a month's by date, hours as they are", () => {
+  const thursday = "2026-12-02T17:00:00.000Z"; // Thursday 3/12 in Vietnam
+  expect(shortBucketLabel(thursday, "day", 7, "vi")).toBe("T5");
+  expect(shortBucketLabel(thursday, "day", 30, "vi")).toBe("3/12");
+  expect(shortBucketLabel(thursday, "hour", 24, "vi")).toBe("00:00");
 });

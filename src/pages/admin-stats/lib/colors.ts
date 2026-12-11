@@ -1,10 +1,11 @@
-// Chart colours for the stats page, as in design C (docs/design/admin-stats-users.html).
-//
-// The status stack, bottom to top: completed, refused or cancelled, open.
-// Checked with the dataviz skill's validate_palette.js on #ffffff: green next to
-// red is hard to tell apart for red-green colour blindness (ΔE 4.4) and the
-// yellow is faint on white (1.7:1). So segments are kept apart by a 2px gap,
-// every chart has a legend and a tooltip, and the numbers are also a table.
+import type { HelpCategory, RequestStatus } from "@/entities/help-request";
+
+// Chart colours for the stats page, as in docs/design/admin-stats-users.html.
+
+// The status stack of design C, bottom to top: completed, refused or
+// cancelled, open. Green next to red is hard to tell apart for red-green
+// colour blindness, so every chart has a legend and a tooltip, and the counts
+// are also a table for screen readers.
 export const STATUS_KEYS = ["completed", "closedOther", "open"] as const;
 
 export const STATUS_COLOR = {
@@ -13,9 +14,33 @@ export const STATUS_COLOR = {
   open: "#f5bf1d",
 } as const;
 
-// Needs and the median line: the app's forest green, as in the design.
+// One bar per status on a phone (design A), in the request's order.
+export const STATUS_ORDER: RequestStatus[] = [
+  "pending",
+  "verified",
+  "completed",
+  "rejected",
+  "cancelled",
+];
+
+export const STATUS_BAR_COLOR: Record<RequestStatus, string> = {
+  pending: "#f5bf1d",
+  verified: "#6fa883",
+  completed: "#186939",
+  rejected: "#c9301a",
+  cancelled: "#b9bcb5",
+};
+
+// The needs' slices in the pie of design C.
+export const CATEGORY_COLOR: Record<HelpCategory, string> = {
+  evacuation: "#186939",
+  food: "#d08a1a",
+  medical: "#c9301a",
+};
+
+// The median line and the needs' bars on a phone: the app's forest green.
 export const FOREST = "#186939";
 
-// Recessive grid and axis ink, one step off the card surface.
-export const GRID = "#e5e7eb";
-export const AXIS_INK = "#6b7280";
+// Grid lines and axis text, as the design's --line and --muted.
+export const GRID = "#e6e8e3";
+export const AXIS_INK = "#5f645c";

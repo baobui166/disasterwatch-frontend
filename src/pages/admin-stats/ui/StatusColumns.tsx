@@ -3,8 +3,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Rectangle,
-  type RectangleProps,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -12,24 +10,13 @@ import {
 } from "recharts";
 import type { StatsBucket } from "@/entities/help-request";
 import { AXIS_INK, GRID, STATUS_COLOR, STATUS_KEYS } from "../lib/colors";
-import { bucketLabel } from "../lib/format";
+import { bucketLabel, roundTicks } from "../lib/format";
 
 type StatusKey = (typeof STATUS_KEYS)[number];
 type Row = Record<StatusKey, number> & { label: string };
 
 // Narrower than this, a column's label crowds its neighbours': past it the chart scrolls.
 const MIN_COLUMN_PX = 22;
-const GAP = 2;
-
-// A segment's shape: 2px corners as in the design, and every segment above the
-// lowest leaves a 2px gap of card under it, so neighbours stay apart.
-const segment = (key: StatusKey) =>
-  function Segment(props: RectangleProps & { payload?: Row }) {
-    const row = props.payload;
-    const lowest = STATUS_KEYS.find((k) => row && row[k] > 0) === key;
-    const height = Math.max(0, (props.height ?? 0) - (lowest ? 0 : GAP));
-    return <Rectangle {...props} height={height} radius={2} />;
-  };
 
 // The parts of Recharts' tooltip props the readout uses.
 type ReadoutProps = {
@@ -75,6 +62,7 @@ export function StatusColumns({
     open: s.open,
     closedOther: s.closedOther,
   }));
+  const ticks = roundTicks(Math.max(0, ...rows.map((r) => r.completed + r.closedOther + r.open)), 5);
   return (
     <div className="grid gap-3">
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -82,7 +70,7 @@ export function StatusColumns({
           <li key={key} className="flex items-center gap-1.5">
             <span
               aria-hidden
-              className="size-2.5 rounded-sm"
+              className="size-2.5 rounded-[2px]"
               style={{ background: STATUS_COLOR[key] }}
             />
             {t(`stats.status.${key}`)}
@@ -90,7 +78,7 @@ export function StatusColumns({
         ))}
       </ul>
       <div className="-mx-1 overflow-x-auto px-1">
-        <div style={{ minWidth: rows.length * MIN_COLUMN_PX }} className="h-48">
+        <div style={{ minWidth: rows.length * MIN_COLUMN_PX }} className="h-[180px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart
               data={rows}
@@ -108,19 +96,21 @@ export function StatusColumns({
               />
               <YAxis
                 allowDecimals={false}
+                ticks={ticks}
+                domain={[0, ticks.at(-1) ?? 0]}
                 tickLine={false}
                 axisLine={false}
                 tick={{ fontSize: 11, fill: AXIS_INK }}
                 width={40}
               />
-              <Tooltip content={Readout} cursor={{ fill: "#f3f4f6" }} />
+              <Tooltip content={Readout} cursor={{ fill: "#f4f5f2" }} />
               {STATUS_KEYS.map((key) => (
                 <Bar
                   key={key}
                   dataKey={key}
                   stackId="status"
                   fill={STATUS_COLOR[key]}
-                  shape={segment(key)}
+                  radius={2}
                   isAnimationActive={false}
                 />
               ))}

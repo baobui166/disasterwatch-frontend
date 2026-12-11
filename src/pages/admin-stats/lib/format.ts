@@ -44,6 +44,30 @@ export function bucketLabel(start: string, bucket: "hour" | "day", lang: string)
   return `${parts.weekday} ${parts.month}/${parts.day}`;
 }
 
+// A shorter label, under the median line (design C): a week's days by their
+// name alone ("T5"), as seven never repeat one; a month's by the date ("3/12").
+export function shortBucketLabel(
+  start: string,
+  bucket: "hour" | "day",
+  days: number,
+  lang: string,
+): string {
+  const label = bucketLabel(start, bucket, lang);
+  if (bucket === "hour") return label;
+  const [weekday, date] = label.split(" ");
+  return days <= 7 ? weekday : date;
+}
+
+// An axis from 0 in about `steps` steps, each a round number (1, 2 or 5 times
+// a power of ten), as the design's 0 10 20 … 50 and 0' 10' 20' 30'.
+export function roundTicks(most: number, steps: number): number[] {
+  const rough = Math.max(1, most / steps);
+  const power = 10 ** Math.floor(Math.log10(rough));
+  const step = [1, 2, 5, 10].map((k) => k * power).find((s) => s >= rough) ?? 10 * power;
+  const top = step * Math.max(1, Math.ceil(most / step));
+  return Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
+}
+
 // The `n` most given reasons for refusing, and how many refusals the rest add up to.
 export function topReasons(byReason: Record<RejectReason, number>, n = 2) {
   const given = REJECT_REASONS.map((code) => ({ code, count: byReason[code] ?? 0 }))
