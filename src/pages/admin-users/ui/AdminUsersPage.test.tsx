@@ -53,7 +53,12 @@ const renderAt = (path: string, total = PEOPLE.length) => {
     .spyOn(api, "get")
     .mockImplementation(async (url: string, config?: { params?: object }) =>
       url === "/admin/users"
-        ? { users: PEOPLE, total, page: (config?.params as { page: number }).page }
+        ? {
+            users: PEOPLE,
+            total,
+            page: (config?.params as { page: number }).page,
+            accounts: { total: 1284, banned: 3 },
+          }
         : {},
     );
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -85,6 +90,23 @@ test("lists users, the often refused one marked, with the right action each", as
   expect(within(khanh).getByText("Chưa đăng nhập")).toBeInTheDocument();
   expect(within(khanh).getByRole("button", { name: "Mở khoá" })).toBeInTheDocument();
   expect(document.title).toBe("Người dùng");
+});
+
+test("the heading counts every account and the blocked ones; rows follow design A", async () => {
+  renderAt("/admin/users");
+
+  expect(await screen.findByText("1.284 tài khoản · 3 đã khoá")).toBeInTheDocument();
+  const viet = await screen.findByRole("row", { name: /Trần Quốc Việt/ });
+  expect(viet).toHaveClass("bg-warning");
+  expect(within(viet).getByText(/\d\d:\d\d hôm nay/)).toBeInTheDocument();
+  // Blocked already: the refusals stay red, the row is not marked.
+  const khanh = screen.getByRole("row", { name: /Đỗ Văn Khánh/ });
+  expect(within(khanh).getByText("1 bị từ chối")).not.toHaveClass("text-destructive");
+  expect(khanh).not.toHaveClass("bg-warning");
+  // Nothing sent yet.
+  expect(within(screen.getByRole("row", { name: /Phạm Minh Đức/ })).getByText("Chưa gửi")).toBeInTheDocument();
+  // The phone's card: the counts and the last sign-in on one line.
+  expect(screen.getByText(/^7 yêu cầu · 5 bị từ chối · \d\d:\d\d hôm nay$/)).toBeInTheDocument();
 });
 
 test("blocking from a row opens the dialog for that person", async () => {
@@ -130,7 +152,8 @@ test("a page left empty (its last person unblocked under the filter) goes back t
   vi.spyOn(api, "get").mockImplementation(async (url: string, config?: { params?: object }) => {
     const { page } = config?.params as { page: number };
     if (url !== "/admin/users") return {};
-    return page === 1 ? { users: PEOPLE, total, page } : { users: [], total, page };
+    const accounts = { total, banned: 1 };
+    return page === 1 ? { users: PEOPLE, total, page, accounts } : { users: [], total, page, accounts };
   });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter([{ path: "/admin/users", element: <AdminUsersPage /> }], {
