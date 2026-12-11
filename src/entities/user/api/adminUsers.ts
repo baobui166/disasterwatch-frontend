@@ -22,9 +22,18 @@ export interface UserListParams {
   page: number;
 }
 
+export interface UserList {
+  users: AdminUser[];
+  // How many match the search and filter.
+  total: number;
+  page: number;
+  // Every account and the blocked ones, whatever the search and filter.
+  accounts: { total: number; banned: number };
+}
+
 // Most refused requests first, 50 a page.
 export const getUsers = (params: UserListParams) =>
-  api.get<{ users: AdminUser[]; total: number; page: number }>("/admin/users", { params });
+  api.get<UserList>("/admin/users", { params });
 
 export interface BanBody {
   banned: boolean;

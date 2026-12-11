@@ -4,7 +4,9 @@
     "label": "Trang quản trị",
     "requests": "Yêu cầu",
     "teams": "Đội cứu trợ",
-    "users": "Người dùng"
+    "stats": "Thống kê",
+    "users": "Người dùng",
+    "menu": "Menu"
   },
   "live": {
     "on": "Tự cập nhật",
@@ -231,23 +233,22 @@
   },
   "users": {
     "title": "Người dùng",
-    "summary": "{{count}} tài khoản",
     "search": "Tìm người dùng",
-    "searchHint": "Tên, email hoặc số điện thoại",
+    "searchHint": "Tìm theo tên, email hoặc SĐT",
     "filter": "Lọc người dùng",
     "all": "Tất cả",
     "banned": "Đã khoá",
     "admin": "Admin",
     "cols": {
       "user": "Người dùng",
-      "phone": "Số điện thoại",
+      "phone": "SĐT",
       "requests": "Yêu cầu",
       "lastLogin": "Đăng nhập gần nhất"
     },
     "total": "{{count}} yêu cầu",
     "rejected": "{{count}} bị từ chối",
     "open": "{{count}} đang mở",
-    "yesterday": "Hôm qua",
+    "yesterday": "hôm qua, {{time}}",
     "daysAgo": "{{count}} ngày trước",
     "never": "Chưa đăng nhập",
     "ban": "Khoá",
@@ -256,6 +257,85 @@
     "next": "Trang sau",
     "page": "Trang {{page}}/{{pages}}",
     "empty": "Không có người dùng nào khớp",
-    "error": "Không tải được danh sách người dùng."
+    "error": "Không tải được danh sách người dùng.",
+    "summary": "{{total}} tài khoản",
+    "summaryBanned": "{{total}} đã khoá",
+    "searchHintShort": "Tên, email hoặc SĐT",
+    "sortNote": "Xếp: nhiều yêu cầu bị từ chối nhất trước",
+    "none": "Chưa gửi",
+    "today": "{{time}} hôm nay"
+  },
+  "stats": {
+    "title": "Thống kê",
+    "subtitle": "Cập nhật mỗi khi mở trang",
+    "range": "Khoảng thời gian",
+    "ranges": {
+      "24h": "24 giờ",
+      "7d": "7 ngày",
+      "30d": "30 ngày"
+    },
+    "tiles": {
+      "label": "Số liệu chính",
+      "sent": "Yêu cầu đã gửi",
+      "previous": "{{range}} trước đó: {{count}}",
+      "toVerified": "Gửi → xác minh",
+      "toCompleted": "Xác minh → xong",
+      "rejected": "Bị từ chối",
+      "medianHalf": "Trung vị: một nửa số yêu cầu nhanh hơn",
+      "median": "Trung vị",
+      "otherReasons": "khác {{count}}",
+      "sentShort": "Đã gửi"
+    },
+    "unit": {
+      "hour": "giờ",
+      "minute": "phút",
+      "hourShort": "g",
+      "minuteShort": "ph"
+    },
+    "reasons": {
+      "duplicate": "trùng",
+      "unreachable": "không liên lạc được",
+      "incorrect": "sai thông tin",
+      "out_of_area": "ngoài khu vực",
+      "helped_elsewhere": "đã được giúp"
+    },
+    "median": "trung vị",
+    "overTime": {
+      "hour": "Yêu cầu mỗi giờ",
+      "day": "Yêu cầu mỗi ngày"
+    },
+    "overTimeNote": "theo trạng thái hiện tại",
+    "status": {
+      "completed": "Hoàn thành",
+      "closedOther": "Từ chối, huỷ",
+      "open": "Đang mở"
+    },
+    "asTable": "Xem số liệu dạng bảng",
+    "bucket": {
+      "hour": "Giờ",
+      "day": "Ngày"
+    },
+    "byCategory": "Theo loại nhu cầu",
+    "medianOverTime": {
+      "hour": "Gửi → xác minh mỗi giờ",
+      "day": "Gửi → xác minh mỗi ngày"
+    },
+    "medianNote": "trung vị, phút",
+    "empty": "Chưa có yêu cầu nào trong khoảng này",
+    "error": "Không tải được số liệu thống kê.",
+    "duration": {
+      "minutes": "{{m}} phút",
+      "hours": "{{h}} giờ",
+      "hoursMinutes": "{{h}} giờ {{m}} phút"
+    },
+    "byStatus": "Theo trạng thái",
+    "statuses": {
+      "pending": "Chờ xác minh",
+      "verified": "Đã xác minh",
+      "completed": "Hoàn thành",
+      "rejected": "Bị từ chối",
+      "cancelled": "Đã huỷ"
+    },
+    "donutUnit": "yêu cầu"
   }
 }

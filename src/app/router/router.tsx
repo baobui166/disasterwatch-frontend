@@ -47,6 +47,10 @@ export const router = createBrowserRouter([
             lazy: () => import("@/pages/admin-teams").then((m) => ({ Component: m.AdminTeamsPage })),
           },
           {
+            path: "stats",
+            lazy: () => import("@/pages/admin-stats").then((m) => ({ Component: m.AdminStatsPage })),
+          },
+          {
             path: "users",
             lazy: () => import("@/pages/admin-users").then((m) => ({ Component: m.AdminUsersPage })),
           },
