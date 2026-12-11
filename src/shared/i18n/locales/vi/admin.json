@@ -5,7 +5,8 @@
     "requests": "Yêu cầu",
     "teams": "Đội cứu trợ",
     "stats": "Thống kê",
-    "users": "Người dùng"
+    "users": "Người dùng",
+    "menu": "Menu"
   },
   "live": {
     "on": "Tự cập nhật",
@@ -232,23 +233,22 @@
   },
   "users": {
     "title": "Người dùng",
-    "summary": "{{count}} tài khoản",
     "search": "Tìm người dùng",
-    "searchHint": "Tên, email hoặc số điện thoại",
+    "searchHint": "Tìm theo tên, email hoặc SĐT",
     "filter": "Lọc người dùng",
     "all": "Tất cả",
     "banned": "Đã khoá",
     "admin": "Admin",
     "cols": {
       "user": "Người dùng",
-      "phone": "Số điện thoại",
+      "phone": "SĐT",
       "requests": "Yêu cầu",
       "lastLogin": "Đăng nhập gần nhất"
     },
     "total": "{{count}} yêu cầu",
     "rejected": "{{count}} bị từ chối",
     "open": "{{count}} đang mở",
-    "yesterday": "Hôm qua",
+    "yesterday": "hôm qua, {{time}}",
     "daysAgo": "{{count}} ngày trước",
     "never": "Chưa đăng nhập",
     "ban": "Khoá",
@@ -257,7 +257,13 @@
     "next": "Trang sau",
     "page": "Trang {{page}}/{{pages}}",
     "empty": "Không có người dùng nào khớp",
-    "error": "Không tải được danh sách người dùng."
+    "error": "Không tải được danh sách người dùng.",
+    "summary": "{{total}} tài khoản",
+    "summaryBanned": "{{total}} đã khoá",
+    "searchHintShort": "Tên, email hoặc SĐT",
+    "sortNote": "Xếp: nhiều yêu cầu bị từ chối nhất trước",
+    "none": "Chưa gửi",
+    "today": "{{time}} hôm nay"
   },
   "stats": {
     "title": "Thống kê",
@@ -277,11 +283,14 @@
       "rejected": "Bị từ chối",
       "medianHalf": "Trung vị: một nửa số yêu cầu nhanh hơn",
       "median": "Trung vị",
-      "otherReasons": "khác {{count}}"
+      "otherReasons": "khác {{count}}",
+      "sentShort": "Đã gửi"
     },
     "unit": {
       "hour": "giờ",
-      "minute": "phút"
+      "minute": "phút",
+      "hourShort": "g",
+      "minuteShort": "ph"
     },
     "reasons": {
       "duplicate": "trùng",
@@ -318,6 +327,15 @@
       "minutes": "{{m}} phút",
       "hours": "{{h}} giờ",
       "hoursMinutes": "{{h}} giờ {{m}} phút"
-    }
+    },
+    "byStatus": "Theo trạng thái",
+    "statuses": {
+      "pending": "Chờ xác minh",
+      "verified": "Đã xác minh",
+      "completed": "Hoàn thành",
+      "rejected": "Bị từ chối",
+      "cancelled": "Đã huỷ"
+    },
+    "donutUnit": "yêu cầu"
   }
 }

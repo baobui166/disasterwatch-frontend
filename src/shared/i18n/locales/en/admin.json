@@ -5,7 +5,8 @@
     "requests": "Requests",
     "teams": "Relief teams",
     "stats": "Stats",
-    "users": "Users"
+    "users": "Users",
+    "menu": "Menu"
   },
   "live": {
     "on": "Live",
@@ -238,10 +239,10 @@
   },
   "users": {
     "title": "Users",
-    "summary_one": "{{count}} account",
-    "summary_other": "{{count}} accounts",
+    "summary_one": "{{total}} account",
+    "summary_other": "{{total}} accounts",
     "search": "Search users",
-    "searchHint": "Name, email or phone number",
+    "searchHint": "Search by name, email or phone",
     "filter": "Filter users",
     "all": "All",
     "banned": "Blocked",
@@ -256,7 +257,7 @@
     "total_other": "{{count}} requests",
     "rejected": "{{count}} refused",
     "open": "{{count}} open",
-    "yesterday": "Yesterday",
+    "yesterday": "yesterday, {{time}}",
     "daysAgo_one": "{{count}} day ago",
     "daysAgo_other": "{{count}} days ago",
     "never": "Never signed in",
@@ -266,7 +267,12 @@
     "next": "Next page",
     "page": "Page {{page}} of {{pages}}",
     "empty": "No users match",
-    "error": "Could not load the users."
+    "error": "Could not load the users.",
+    "summaryBanned": "{{total}} blocked",
+    "searchHintShort": "Name, email or phone",
+    "sortNote": "Sorted: most refused requests first",
+    "none": "None sent",
+    "today": "{{time}} today"
   },
   "stats": {
     "title": "Stats",
@@ -287,11 +293,14 @@
       "rejected": "Refused",
       "medianHalf": "Median: half the requests were faster",
       "median": "Median",
-      "otherReasons": "other {{count}}"
+      "otherReasons": "other {{count}}",
+      "sentShort": "Sent"
     },
     "unit": {
       "hour": "h",
-      "minute": "min"
+      "minute": "min",
+      "hourShort": "h",
+      "minuteShort": "min"
     },
     "reasons": {
       "duplicate": "duplicate",
@@ -328,6 +337,16 @@
       "minutes": "{{m}} min",
       "hours": "{{h}} h",
       "hoursMinutes": "{{h}} h {{m}} min"
-    }
+    },
+    "byStatus": "By status",
+    "statuses": {
+      "pending": "Awaiting check",
+      "verified": "Verified",
+      "completed": "Completed",
+      "rejected": "Refused",
+      "cancelled": "Cancelled"
+    },
+    "donutUnit_one": "request",
+    "donutUnit_other": "requests"
   }
 }
