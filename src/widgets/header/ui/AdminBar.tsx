@@ -1,51 +1,86 @@
-import { Siren } from "lucide-react";
+import { Menu } from "lucide-react";
+import { DropdownMenu } from "radix-ui";
 import { useTranslation } from "react-i18next";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useLocation } from "react-router";
 import { ROUTES } from "@/shared/config";
 import { cn } from "@/shared/lib";
-import { AccountMenu } from "./AccountMenu";
+import { AccountMenu, AccountMenuItems, menuContentClass, menuItemClass } from "./AccountMenu";
 
-// The bar over the admin pages: the product, the admin pages (scrolled
-// sideways on a phone), whatever the page puts on the right (live state,
-// sound), and who is signed in.
+// The admin pages, in the bar's order. `title` is what a phone's bar calls the
+// page: the dispatch board goes by the board's name, as in the design.
+const PAGES = [
+  { to: ROUTES.adminRequests, label: "nav.requests", title: "title" },
+  { to: ROUTES.adminTeams, label: "nav.teams", title: "nav.teams" },
+  { to: ROUTES.adminStats, label: "nav.stats", title: "nav.stats" },
+  { to: ROUTES.adminUsers, label: "nav.users", title: "nav.users" },
+] as const;
+
+// The bar over the admin pages (docs/design/admin-dashboard.html,
+// admin-stats-users.html). On a computer: the product, the admin pages,
+// whatever the page puts on the right (live state, sound), and who is signed
+// in. On a phone: a menu button with the pages and the account, the page's
+// name, and the page's own things.
 export function AdminBar({ children }: { children?: React.ReactNode }) {
   const { t } = useTranslation("admin");
+  const { pathname } = useLocation();
+  const current = PAGES.find((page) => pathname.startsWith(page.to));
   const tab = ({ isActive }: { isActive: boolean }) =>
     cn(
       "flex h-9 items-center rounded-lg px-3 text-sm font-medium whitespace-nowrap transition-colors",
-      isActive ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground",
+      isActive ? "bg-[#f4f5f2] text-foreground" : "text-muted-foreground hover:text-foreground",
     );
 
   return (
-    <header className="z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card px-3 md:gap-6 md:px-5">
+    <header className="z-20 flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card pr-4 pl-2 md:gap-6 md:px-5">
+      <DropdownMenu.Root modal={false}>
+        <DropdownMenu.Trigger
+          aria-label={t("nav.menu")}
+          className="grid size-10 shrink-0 place-items-center rounded-full outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring md:hidden"
+        >
+          <Menu aria-hidden className="size-5" />
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content align="start" sideOffset={8} className={menuContentClass}>
+            {PAGES.map((page) => (
+              <DropdownMenu.Item key={page.to} asChild>
+                <Link
+                  to={page.to}
+                  aria-current={current === page ? "page" : undefined}
+                  className={cn(menuItemClass, current === page && "font-semibold")}
+                >
+                  {t(page.label)}
+                </Link>
+              </DropdownMenu.Item>
+            ))}
+            <DropdownMenu.Separator className="mx-1 my-1 h-px bg-border" />
+            <AccountMenuItems dispatchLink={false} />
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+      <span className="min-w-0 flex-1 truncate text-base font-semibold md:hidden">
+        {current ? t(current.title) : t("title")}
+      </span>
+
       <Link
         to={ROUTES.home}
-        className="flex min-h-11 shrink-0 items-center gap-3 font-semibold tracking-tight"
+        className="flex min-h-11 shrink-0 items-center gap-3 font-semibold tracking-tight max-md:hidden"
         aria-label={t("common:appName")}
       >
-        <Siren aria-hidden className="size-5 text-primary md:hidden" />
-        <span className="text-[17px] max-md:hidden">DisasterWatch</span>
+        <span className="text-[17px]">DisasterWatch</span>
         <span className="border-l border-border pl-3 text-sm font-medium tracking-normal text-muted-foreground max-lg:hidden">
           {t("title")}
         </span>
       </Link>
-      <nav aria-label={t("nav.label")} className="flex min-w-0 gap-1 overflow-x-auto">
-        <NavLink to={ROUTES.adminRequests} className={tab}>
-          {t("nav.requests")}
-        </NavLink>
-        <NavLink to={ROUTES.adminTeams} className={tab}>
-          {t("nav.teams")}
-        </NavLink>
-        <NavLink to={ROUTES.adminStats} className={tab}>
-          {t("nav.stats")}
-        </NavLink>
-        <NavLink to={ROUTES.adminUsers} className={tab}>
-          {t("nav.users")}
-        </NavLink>
+      <nav aria-label={t("nav.label")} className="flex min-w-0 gap-1 max-md:hidden">
+        {PAGES.map((page) => (
+          <NavLink key={page.to} to={page.to} className={tab}>
+            {t(page.label)}
+          </NavLink>
+        ))}
       </nav>
-      <div className="ml-auto flex items-center gap-1 text-[13px] text-muted-foreground md:gap-4">
+      <div className="flex items-center gap-1 text-[13px] text-muted-foreground md:ml-auto md:gap-5">
         {children}
-        <AccountMenu buttonClassName="size-11 hover:bg-muted" />
+        <AccountMenu withName buttonClassName="h-11 pr-1 max-md:hidden max-lg:[&>span+span]:hidden" />
       </div>
     </header>
   );
