@@ -70,7 +70,10 @@ export function AdminDispatchPage() {
   const openQuery = useOpenRequests();
   const openRequests = useMemo(() => openQuery.data?.requests ?? [], [openQuery.data]);
   const closedQuery = useClosedRequests(
-    { ...(closedStatus && { status: closedStatus }), ...(filters.category && { category: filters.category }) },
+    {
+      ...(closedStatus && { status: closedStatus }),
+      ...(filters.category && { category: filters.category }),
+    },
     tab === "closed",
   );
   const { data: teams = [] } = useTeams();
@@ -109,7 +112,8 @@ export function AdminDispatchPage() {
       if (request.id !== requestId || !before || before.status === request.status) return;
       const last = request.statusHistory.at(-1);
       // This admin's own change can arrive before its answer: not news.
-      if (last && last.by !== me) setMoved({ id: request.id, status: request.status, by: last.by, at: last.at });
+      if (last && last.by !== me)
+        setMoved({ id: request.id, status: request.status, by: last.by, at: last.at });
     },
   });
 
@@ -154,7 +158,11 @@ export function AdminDispatchPage() {
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || isTyping(event.target)) return;
       // The map's own keys, and a menu or dialog closing on Esc.
-      if (event.target instanceof Element && event.target.closest('.leaflet-container, [role="menu"], [role="dialog"]')) return;
+      if (
+        event.target instanceof Element &&
+        event.target.closest('.leaflet-container, [role="menu"], [role="dialog"]')
+      )
+        return;
       if (event.key === "Escape" && requestId) {
         event.preventDefault();
         go();
@@ -272,9 +280,17 @@ export function AdminDispatchPage() {
 
   const live = (
     <>
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap max-md:sr-only" role="status">
-        <span className={cn("size-2 rounded-full", connected ? "bg-primary" : "bg-input")} />
-        {connected ? t("live.on") : t("live.off")}
+      {/* Below a wide screen the bar has no room for the words: the dot stays,
+          with the words for screen readers and on hover. */}
+      <span
+        className="inline-flex items-center gap-1.5 whitespace-nowrap"
+        role="status"
+        title={connected ? t("live.on") : t("live.off")}
+      >
+        <span
+          className={cn("size-2 rounded-full max-md:hidden", connected ? "bg-primary" : "bg-input")}
+        />
+        <span className="max-xl:sr-only">{connected ? t("live.on") : t("live.off")}</span>
       </span>
       <button
         type="button"
@@ -284,40 +300,48 @@ export function AdminDispatchPage() {
         onClick={() => setSound(!sound)}
         className="inline-flex h-11 items-center gap-1.5 rounded-lg px-2 whitespace-nowrap outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
       >
-        {sound ? <Volume2 aria-hidden className="size-4" /> : <VolumeX aria-hidden className="size-4" />}
-        <span className="max-lg:hidden">{t("sound.label")}</span>
+        {sound ? (
+          <Volume2 aria-hidden className="size-4" />
+        ) : (
+          <VolumeX aria-hidden className="size-4" />
+        )}
+        <span className="max-xl:hidden">{t("sound.label")}</span>
       </button>
     </>
   );
 
   const section = "flex min-h-0 flex-col bg-card";
+  // On a tablet and up the queue, the map and the request are panels under the
+  // floating bar, set in from the page's edges as the bar is.
+  const panelBox = "overflow-hidden rounded-2xl border border-border";
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div className="flex h-dvh flex-col bg-card md:bg-background">
       <AdminBar>{live}</AdminBar>
 
       {wide ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)_420px]">
-          <section aria-label={t("queue.label")} className={cn(section, "border-r border-border")}>
+        <div className="grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)_420px] gap-3 px-4 pt-3 pb-4">
+          <section aria-label={t("queue.label")} className={cn(section, panelBox)}>
             {queue}
           </section>
-          {map}
-          <section aria-label={t("detail.label")} className={cn(section, "border-l border-border")}>
+          <div className={cn("relative min-h-0", panelBox)}>{map}</div>
+          <section aria-label={t("detail.label")} className={cn(section, panelBox)}>
             {panel}
           </section>
         </div>
       ) : tablet ? (
-        <div className="relative grid min-h-0 flex-1 grid-cols-[360px_minmax(0,1fr)]">
-          <section aria-label={t("queue.label")} className={cn(section, "border-r border-border")}>
+        <div className="relative grid min-h-0 flex-1 grid-cols-[360px_minmax(0,1fr)] gap-3 px-4 pt-3 pb-4">
+          <section aria-label={t("queue.label")} className={cn(section, panelBox)}>
             {queue}
           </section>
-          {map}
+          <div className={cn("relative min-h-0", panelBox)}>{map}</div>
           {requestId && (
             <section
               aria-label={t("detail.label")}
               className={cn(
                 section,
-                "absolute inset-y-0 right-0 z-[800] w-[420px] border-l border-border shadow-[-12px_0_32px_rgb(20_30_22/0.12)]",
+                panelBox,
+                "absolute top-3 right-4 bottom-4 z-[800] w-[420px] shadow-[-12px_0_32px_rgb(20_30_22/0.12)]",
               )}
             >
               {panel}
@@ -351,7 +375,11 @@ export function AdminDispatchPage() {
               onClick={() => setPhoneMap((on) => !on)}
               className="glass absolute bottom-5 left-1/2 z-[900] flex h-11 -translate-x-1/2 items-center gap-2 rounded-full px-4 text-sm font-medium"
             >
-              {phoneMap ? <List aria-hidden className="size-4" /> : <MapIcon aria-hidden className="size-4" />}
+              {phoneMap ? (
+                <List aria-hidden className="size-4" />
+              ) : (
+                <MapIcon aria-hidden className="size-4" />
+              )}
               {phoneMap ? t("map.hide") : t("map.show")}
             </button>
           )}

@@ -61,7 +61,10 @@ export function AdminTeamsPage() {
       <div className="mx-auto grid max-w-5xl gap-4 px-4 py-5 md:px-8 md:py-8">
         <div className="flex flex-wrap items-end gap-3">
           <div className="mr-auto grid gap-1">
-            <h1 className="text-2xl font-semibold tracking-tight">{t("teams.title")}</h1>
+            {/* On a phone the bar names the page. */}
+            <h1 className="text-2xl font-semibold tracking-tight max-md:sr-only">
+              {t("teams.title")}
+            </h1>
             <p className="text-sm text-muted-foreground tabular-nums">
               {t("teams.summary", { active: activeCount, count: openCount })}
             </p>
@@ -139,7 +142,12 @@ export function AdminTeamsPage() {
                     <td className="max-md:col-start-1">
                       {team.active ? (
                         <span className="grid max-w-40 gap-1">
-                          <span className={cn("text-[13px] tabular-nums", full && "font-medium text-destructive")}>
+                          <span
+                            className={cn(
+                              "text-[13px] tabular-nums",
+                              full && "font-medium text-destructive",
+                            )}
+                          >
                             {t(full ? "teams.loadFull" : "teams.load", {
                               open: team.openCount,
                               capacity: team.capacity,
@@ -147,8 +155,13 @@ export function AdminTeamsPage() {
                           </span>
                           <span className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
                             <span
-                              className={cn("block h-full rounded-full", full ? "bg-destructive" : "bg-primary")}
-                              style={{ width: `${Math.min(100, (team.openCount / team.capacity) * 100)}%` }}
+                              className={cn(
+                                "block h-full rounded-full",
+                                full ? "bg-destructive" : "bg-primary",
+                              )}
+                              style={{
+                                width: `${Math.min(100, (team.openCount / team.capacity) * 100)}%`,
+                              }}
                             />
                           </span>
                         </span>
@@ -191,14 +204,19 @@ export function AdminTeamsPage() {
   );
 
   return (
-    <div className="flex h-dvh flex-col bg-background">
+    <div className="flex h-dvh flex-col bg-card md:bg-background">
       <AdminBar />
       {wide ? (
-        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_440px]">
-          <div className="flex min-h-0 flex-col">{table}</div>
-          <section className="flex min-h-0 flex-col border-l border-border bg-card">
+        // Two panels under the floating bar, set in from the edges as it is.
+        <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)_440px] gap-3 px-4 pt-3 pb-4">
+          <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-card">
+            {table}
+          </div>
+          <section className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-border bg-card">
             {form || (
-              <p className="m-auto px-6 text-center text-sm text-muted-foreground">{t("teams.pick")}</p>
+              <p className="m-auto px-6 text-center text-sm text-muted-foreground">
+                {t("teams.pick")}
+              </p>
             )}
           </section>
         </div>
