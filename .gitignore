@@ -6,3 +6,6 @@ coverage
 !.env.example
 *.log
 *.tsbuildinfo
+
+# CodeGraph index (local)
+.codegraph/
