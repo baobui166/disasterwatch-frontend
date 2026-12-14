@@ -46,7 +46,7 @@ test("a new team needs a name and a valid phone", async () => {
   expect(post).not.toHaveBeenCalled();
 });
 
-test("adds a team with its base, radius, needs and capacity", async () => {
+test("adds a team with its base, radius and needs", async () => {
   const saved = { id: "t1", name: "Đội Vỹ Dạ" };
   const post = vi.spyOn(api, "post").mockResolvedValue({ team: saved });
   const onSaved = renderForm();
@@ -55,7 +55,6 @@ test("adds a team with its base, radius, needs and capacity", async () => {
   await user.type(screen.getByLabelText("Tên đội"), "Đội Vỹ Dạ");
   await user.type(screen.getByLabelText("SĐT trưởng đội"), "+84 905 214 377");
   await user.click(screen.getByRole("button", { name: /Y tế/ }));
-  await user.click(screen.getByRole("button", { name: "Thêm một" }));
 
   expect(screen.getByText("bản đồ 5 km")).toBeInTheDocument();
   await user.click(screen.getByRole("button", { name: "Lưu" }));
@@ -66,7 +65,6 @@ test("adds a team with its base, radius, needs and capacity", async () => {
     categories: ["food", "evacuation"],
     base: BASE,
     radiusKm: 5,
-    capacity: 6,
     active: true,
   });
   expect(onSaved).toHaveBeenCalledWith(saved);
@@ -90,16 +88,15 @@ test("an edit sends only what changed, not back what changed elsewhere", async (
     base: BASE,
     radiusKm: 5,
     categories: ["food"],
-    capacity: 5,
     active: true,
     openCount: 0,
   };
-  const patch = vi.spyOn(api, "patch").mockResolvedValue({ team: { ...team, capacity: 6 } });
+  const patch = vi.spyOn(api, "patch").mockResolvedValue({ team: { ...team, active: false } });
   renderForm(team);
   const user = userEvent.setup();
 
-  await user.click(screen.getByRole("button", { name: "Thêm một" }));
+  await user.click(screen.getByRole("switch", { name: "Đang hoạt động" }));
   await user.click(screen.getByRole("button", { name: "Lưu" }));
 
-  expect(patch).toHaveBeenCalledWith("/admin/teams/t1", { capacity: 6 });
+  expect(patch).toHaveBeenCalledWith("/admin/teams/t1", { active: false });
 });

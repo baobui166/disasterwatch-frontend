@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import { CATEGORY_ICON, useLiveAdminRequests, useOpenCountByTeam } from "@/entities/help-request";
-import { type Team, useLiveTeams, useTeams } from "@/entities/team";
+import { isBusy, type Team, useLiveTeams, useTeams } from "@/entities/team";
 import { TeamForm, useSaveTeam } from "@/features/edit-team";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
@@ -54,7 +54,7 @@ export function AdminTeamsPage() {
     );
 
   const activeCount = list.filter((x) => x.active).length;
-  const openCount = list.reduce((sum, x) => sum + x.openCount, 0);
+  const busyCount = list.filter(isBusy).length;
 
   const table = (
     <div className="min-h-0 flex-1 overflow-y-auto">
@@ -66,8 +66,9 @@ export function AdminTeamsPage() {
               {t("teams.title")}
             </h1>
             <p className="text-sm text-muted-foreground tabular-nums">
-              {t("teams.summary", { active: activeCount, count: openCount })}
+              {t("teams.summary", { active: activeCount, count: busyCount })}
             </p>
+            <p className="text-sm text-muted-foreground">{t("teams.oneJob")}</p>
           </div>
           <Button className="h-10 rounded-xl" onClick={() => go(NEW)}>
             <Plus aria-hidden className="size-4" />
@@ -94,7 +95,7 @@ export function AdminTeamsPage() {
             </thead>
             <tbody>
               {list.map((team) => {
-                const full = team.openCount >= team.capacity;
+                const busy = isBusy(team);
                 return (
                   <tr
                     key={team.id}
@@ -141,28 +142,13 @@ export function AdminTeamsPage() {
                     </td>
                     <td className="max-md:col-start-1">
                       {team.active ? (
-                        <span className="grid max-w-40 gap-1">
+                        <span className="inline-flex items-center gap-2 text-[13px]">
                           <span
-                            className={cn(
-                              "text-[13px] tabular-nums",
-                              full && "font-medium text-destructive",
-                            )}
-                          >
-                            {t(full ? "teams.loadFull" : "teams.load", {
-                              open: team.openCount,
-                              capacity: team.capacity,
-                            })}
-                          </span>
-                          <span className="h-1.5 overflow-hidden rounded-full bg-muted" aria-hidden>
-                            <span
-                              className={cn(
-                                "block h-full rounded-full",
-                                full ? "bg-destructive" : "bg-primary",
-                              )}
-                              style={{
-                                width: `${Math.min(100, (team.openCount / team.capacity) * 100)}%`,
-                              }}
-                            />
+                            aria-hidden
+                            className={cn("size-2 rounded-full", busy ? "bg-alert-orange" : "bg-primary")}
+                          />
+                          <span className={cn(busy && "font-medium")}>
+                            {t(busy ? "teams.busy" : "teams.free")}
                           </span>
                         </span>
                       ) : (

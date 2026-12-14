@@ -23,9 +23,8 @@ const team = (over: Partial<Team>): Team => ({
   base: { lat: 16.47, lng: 107.6 },
   radiusKm: 5,
   categories: ["food", "evacuation", "medical"],
-  capacity: 5,
   active: true,
-  openCount: 1,
+  openCount: 0,
   ...over,
 });
 const TEAMS = [team({}), team({ id: "t2", name: "Đội Phú Hội", openCount: 0 })];
@@ -119,6 +118,29 @@ test("another team can be picked before verifying", async () => {
     "/admin/help-requests/r1/status",
     expect.objectContaining({ teamId: "t2" }),
   );
+});
+
+test("a team busy with another request is shown as busy and cannot be picked", async () => {
+  // Đội Phú Hội is on another request: the live list of open requests says so.
+  vi.spyOn(api, "get").mockImplementation(async (url: string) =>
+    url === "/admin/teams"
+      ? { teams: TEAMS }
+      : { requests: [request({ id: "r9", status: "verified", teamId: "t2" })], truncated: false },
+  );
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={client}>
+      <ReviewRequest detail={detailOf(request())} onDecided={vi.fn()}>
+        <p>chi tiết</p>
+      </ReviewRequest>
+    </QueryClientProvider>,
+  );
+  const user = userEvent.setup();
+
+  await user.click(await screen.findByRole("button", { name: "Đổi" }));
+  const busy = await screen.findByRole("button", { name: /Đội Phú Hội.*Đang bận một việc/ });
+  expect(busy).toBeDisabled();
+  expect(screen.getByRole("button", { name: /Đội Vỹ Dạ/ })).toBeEnabled();
 });
 
 test("refusing asks for a reason and shows the sentence the sender will read", async () => {

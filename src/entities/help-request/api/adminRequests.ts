@@ -32,7 +32,6 @@ export interface TeamOption {
     leaderPhone: string;
     base: { lat: number; lng: number };
     radiusKm: number;
-    capacity: number;
     active: boolean;
     openCount: number;
   };
@@ -65,7 +64,7 @@ export interface AdminRequestDetail {
   teams: {
     suggestedId: string | null;
     options: TeamOption[];
-    none: "none_in_range" | "all_full" | null;
+    none: "none_in_range" | "all_busy" | null;
   } | null;
 }
 

@@ -121,13 +121,10 @@
     "auto": "Hệ thống chọn",
     "change": "Đổi",
     "choose": "Chọn đội xử lý",
-    "order": "Gần trước, đội đã đủ việc xếp cuối",
-    "load": "{{distance}} · đang làm {{open}}/{{capacity}} việc",
-    "full": "{{distance}} · đã đủ {{open}}/{{capacity}} việc",
+    "order": "Gần trước, đội đang bận xếp cuối",
     "suggested": "đề xuất",
     "noneTitle": "Chưa có đội phù hợp",
     "none_in_range": "Không đội nào nhận {{category}} có vùng hoạt động tới đây.",
-    "all_full": "Các đội nhận {{category}} ở vùng này đều đã đủ việc.",
     "manual": "Chọn đội",
     "noTeam": "Chưa giao đội",
     "noTeamHint": "Xác minh trước, giao đội sau",
@@ -135,7 +132,10 @@
     "call": "Gọi {{team}}",
     "manage": "Quản lý đội",
     "assigned": "Đã giao {{team}}",
-    "unassigned": "Đã bỏ giao đội"
+    "unassigned": "Đã bỏ giao đội",
+    "free": "{{distance}} · đang rảnh",
+    "busy": "{{distance}} · đang bận một việc",
+    "all_busy": "Các đội nhận {{category}} ở vùng này đều đang bận."
   },
   "note": {
     "label": "Ghi chú",
@@ -173,7 +173,7 @@
   },
   "teams": {
     "title": "Đội cứu trợ",
-    "summary": "{{active}} đang hoạt động · {{count}} việc đang làm",
+    "summary": "{{active}} đang hoạt động · {{count}} đội đang bận",
     "add": "Thêm đội",
     "cols": {
       "team": "Đội",
@@ -182,8 +182,6 @@
       "load": "Đang làm",
       "active": "Hoạt động"
     },
-    "load": "{{open}}/{{capacity}} việc",
-    "loadFull": "{{open}}/{{capacity}} việc, đã đủ",
     "resting": "Tạm nghỉ",
     "km": "{{km}} km",
     "toggle": "Cho {{name}} hoạt động",
@@ -198,9 +196,6 @@
       "placeMap": "Bản đồ chọn điểm đóng quân",
       "radius": "Bán kính hoạt động: {{km}} km",
       "needs": "Nhận loại nhu cầu",
-      "capacity": "Số việc tối đa cùng lúc",
-      "fewer": "Bớt một",
-      "more": "Thêm một",
       "active": "Đang hoạt động",
       "save": "Lưu",
       "saving": "Đang lưu…",
@@ -214,7 +209,10 @@
       "phoneRequired": "Nhập số điện thoại",
       "phoneInvalid": "Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84",
       "needsRequired": "Chọn ít nhất một loại nhu cầu"
-    }
+    },
+    "free": "Rảnh",
+    "busy": "Đang bận một việc",
+    "oneJob": "Mỗi đội làm một việc một lúc, xong việc mới nhận việc mới."
   },
   "ban": {
     "title": "Khoá tài khoản {{name}}?",
