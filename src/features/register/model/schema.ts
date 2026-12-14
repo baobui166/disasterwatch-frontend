@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { LIMITS } from "@/shared/config";
+import { vnPhoneField } from "@/shared/lib";
 import { passwordIssue } from "./password";
 
 // Same limits as the backend (core/limits.ts, validations/auth.validation.ts).
@@ -21,7 +22,8 @@ export const registerSchema = z
       .min(8, "validation.passwordTooShort")
       .max(100, "validation.passwordTooLong"),
     confirmPassword: z.string().min(1, "validation.confirmRequired"),
-    phone: z.string().trim().max(LIMITS.PHONE, "validation.phoneTooLong"),
+    // Required (decided 2026-12-14): the teams call it back.
+    phone: vnPhoneField({ required: "validation.phoneRequired", invalid: "validation.phoneInvalid" }),
   })
   .superRefine(({ password, confirmPassword, email }, ctx) => {
     const issue = password.length >= 8 ? passwordIssue(password, email) : null;

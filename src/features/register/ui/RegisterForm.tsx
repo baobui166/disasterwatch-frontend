@@ -71,6 +71,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         inputMode="tel"
         autoComplete="tel"
         className="h-[46px] rounded-[14px]"
+        hint={t("fields.phoneHint")}
         error={message(errors.phone?.message)}
         {...register("phone")}
       />
