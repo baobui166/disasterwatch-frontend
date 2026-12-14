@@ -123,13 +123,10 @@
     "auto": "Chosen by the system",
     "change": "Change",
     "choose": "Choose a team",
-    "order": "Nearest first, full teams last",
-    "load": "{{distance}} · {{open}}/{{capacity}} jobs",
-    "full": "{{distance}} · full, {{open}}/{{capacity}} jobs",
+    "order": "Nearest first, busy teams last",
     "suggested": "suggested",
     "noneTitle": "No suitable team",
     "none_in_range": "No team taking {{category}} covers this place.",
-    "all_full": "Every team taking {{category}} here is full.",
     "manual": "Choose a team",
     "noTeam": "No team yet",
     "noTeamHint": "Verify now, send a team later",
@@ -137,7 +134,10 @@
     "call": "Call {{team}}",
     "manage": "Manage teams",
     "assigned": "Sent {{team}}",
-    "unassigned": "No team now"
+    "unassigned": "No team now",
+    "free": "{{distance}} · free",
+    "busy": "{{distance}} · busy with a job",
+    "all_busy": "Every team taking {{category}} here is busy."
   },
   "note": {
     "label": "Note",
@@ -185,8 +185,6 @@
       "load": "Jobs",
       "active": "Active"
     },
-    "load": "{{open}}/{{capacity}} jobs",
-    "loadFull": "{{open}}/{{capacity}} jobs, full",
     "resting": "Resting",
     "km": "{{km}} km",
     "toggle": "{{name}} is active",
@@ -201,9 +199,6 @@
       "placeMap": "Map for the team's base",
       "radius": "Area radius: {{km}} km",
       "needs": "Takes these needs",
-      "capacity": "Jobs at once, at most",
-      "fewer": "One fewer",
-      "more": "One more",
       "active": "Active",
       "save": "Save",
       "saving": "Saving…",
@@ -217,7 +212,11 @@
       "phoneRequired": "Enter a phone number",
       "phoneInvalid": "10 digits starting with 0, or +84",
       "needsRequired": "Pick at least one need"
-    }
+    },
+    "free": "Free",
+    "busy": "Busy with a job",
+    "summary": "{{active}} active · {{count}} busy",
+    "oneJob": "A team does one job at a time and takes a new one once it is done."
   },
   "ban": {
     "title": "Block {{name}}'s account?",

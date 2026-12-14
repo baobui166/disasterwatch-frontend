@@ -1,11 +1,10 @@
 import type { ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Minus, Plus } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import { CATEGORY_ICON, HELP_CATEGORIES } from "@/entities/help-request";
-import { type Team, TEAM_CAPACITY, TEAM_RADIUS_KM } from "@/entities/team";
+import { type Team, TEAM_RADIUS_KM } from "@/entities/team";
 import { LIMITS } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
@@ -62,7 +61,6 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
           categories: team.categories,
           base: team.base,
           radiusKm: team.radiusKm,
-          capacity: team.capacity,
           active: team.active,
         }
       : {
@@ -71,7 +69,6 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
           categories: [...HELP_CATEGORIES],
           base: defaultBase,
           radiusKm: 5,
-          capacity: 5,
           active: true,
         },
   });
@@ -192,45 +189,6 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
                 </p>
               )}
             </fieldset>
-          )}
-        />
-
-        <Controller
-          control={control}
-          name="capacity"
-          render={({ field }) => (
-            <div className="flex items-center justify-between gap-4">
-              <span id="team-capacity" className="text-sm font-medium">
-                {t("teams.form.capacity")}
-              </span>
-              <div role="group" aria-labelledby="team-capacity" className="flex items-center gap-1">
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="size-10 rounded-xl"
-                  aria-label={t("teams.form.fewer")}
-                  disabled={field.value <= TEAM_CAPACITY.min}
-                  onClick={() => field.onChange(field.value - 1)}
-                >
-                  <Minus aria-hidden className="size-4" />
-                </Button>
-                <output aria-live="polite" className="w-10 text-center text-base font-medium tabular-nums">
-                  {field.value}
-                </output>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon"
-                  className="size-10 rounded-xl"
-                  aria-label={t("teams.form.more")}
-                  disabled={field.value >= TEAM_CAPACITY.max}
-                  onClick={() => field.onChange(field.value + 1)}
-                >
-                  <Plus aria-hidden className="size-4" />
-                </Button>
-              </div>
-            </div>
           )}
         />
 

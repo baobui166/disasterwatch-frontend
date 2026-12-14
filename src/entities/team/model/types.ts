@@ -1,7 +1,7 @@
 import type { HelpCategory } from "@/entities/help-request/@x/team";
 
-// A relief team the admins send to requests (GET /admin/teams). `openCount`
-// is how many open requests it has now.
+// A relief team the admins send to requests (GET /admin/teams). A team does
+// one request at a time: `openCount` is 1 while it is on one, 0 when free.
 export interface Team {
   id: string;
   name: string;
@@ -9,15 +9,13 @@ export interface Team {
   base: { lat: number; lng: number };
   radiusKm: number;
   categories: HelpCategory[];
-  capacity: number;
   active: boolean;
   openCount: number;
 }
 
 export type TeamInput = Omit<Team, "id" | "openCount">;
 
-export const isFull = (team: Pick<Team, "openCount" | "capacity">) => team.openCount >= team.capacity;
+export const isBusy = (team: Pick<Team, "openCount">) => team.openCount > 0;
 
 // Same bounds as the backend (model/team.model.ts).
 export const TEAM_RADIUS_KM = { min: 0.5, max: 200 } as const;
-export const TEAM_CAPACITY = { min: 1, max: 50 } as const;

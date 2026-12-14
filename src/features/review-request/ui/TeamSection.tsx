@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Check, Phone, Shuffle, UsersRound, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { AdminRequestDetail, TeamOption } from "@/entities/help-request";
-import { isFull, type Team } from "@/entities/team";
+import { isBusy, type Team } from "@/entities/team";
 import { cn, formatDistance, formatVnPhone } from "@/shared/lib";
 
 const row =
@@ -37,11 +37,7 @@ export function TeamSection({
   const verified = request.status === "verified";
 
   const loadOf = ({ team: x, distanceM }: TeamOption) =>
-    t(isFull(x) ? "team.full" : "team.load", {
-      distance: formatDistance(distanceM, i18n.language),
-      open: x.openCount,
-      capacity: x.capacity,
-    });
+    t(isBusy(x) ? "team.busy" : "team.free", { distance: formatDistance(distanceM, i18n.language) });
   // Teams the chooser did not offer (out of range or other needs), still
   // there to pick by hand.
   const others = teams.filter((x) => x.active && !ranked.some((o) => o.team.id === x.id));
@@ -76,7 +72,7 @@ export function TeamSection({
               <button
                 type="button"
                 // Its own team counts this request: going back to it takes no new place.
-                disabled={isFull(x.team) && x.team.id !== value && x.team.id !== request.teamId}
+                disabled={isBusy(x.team) && x.team.id !== value && x.team.id !== request.teamId}
                 aria-pressed={x.team.id === value}
                 onClick={() => pick(x.team.id)}
                 className={cn(row, "hover:border-input disabled:opacity-55", x.team.id === value && chosen)}
@@ -97,7 +93,7 @@ export function TeamSection({
             <li key={x.id}>
               <button
                 type="button"
-                disabled={isFull(x) && x.id !== value}
+                disabled={isBusy(x) && x.id !== value}
                 aria-pressed={x.id === value}
                 onClick={() => pick(x.id)}
                 className={cn(row, "hover:border-input disabled:opacity-55", x.id === value && chosen)}
@@ -106,7 +102,7 @@ export function TeamSection({
                 <span className="min-w-0">
                   <span className="block font-medium">{x.name}</span>
                   <span className="text-[13px] text-muted-foreground tabular-nums">
-                    {t(isFull(x) ? "teams.loadFull" : "teams.load", { open: x.openCount, capacity: x.capacity })}
+                    {t(isBusy(x) ? "teams.busy" : "teams.free")}
                   </span>
                 </span>
               </button>
