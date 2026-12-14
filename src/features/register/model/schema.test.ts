@@ -6,7 +6,7 @@ const valid = {
   email: "lan@example.com",
   password: "Strong@Pass1",
   confirmPassword: "Strong@Pass1",
-  phone: "",
+  phone: "0912345678",
 };
 
 test("the same password twice passes", () => {
@@ -33,4 +33,12 @@ test("an email longer than 254 characters is refused with its own message", () =
   expect(registerSchema.safeParse({ ...valid, email: emailOf(254) }).success).toBe(true);
   const result = registerSchema.safeParse({ ...valid, email: emailOf(255) });
   expect(result.error?.issues.map((i) => i.message)).toContain("validation.emailTooLong");
+});
+
+test("a phone number is required, Vietnamese, and sent in the stored form", () => {
+  const messages = (phone: string) =>
+    registerSchema.safeParse({ ...valid, phone }).error?.issues.map((i) => i.message) ?? [];
+  expect(messages("")).toContain("validation.phoneRequired");
+  expect(messages("12345")).toContain("validation.phoneInvalid");
+  expect(registerSchema.parse({ ...valid, phone: "+84 912 345 678" }).phone).toBe("0912345678");
 });
