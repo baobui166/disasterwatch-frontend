@@ -70,7 +70,7 @@ export function EventSheet(props: Props & { popover?: boolean; className?: strin
       <div
         key={rest.selectedId ?? "list"}
         ref={scrollRef}
-        className="min-h-0 flex-1 overflow-y-auto px-4 pb-2 md:pt-4"
+        className="relative min-h-0 flex-1 overflow-y-auto px-4 pb-2 md:pt-4"
       >
         {rest.selectedId ? (
           <Selected {...rest} selectedId={rest.selectedId} />

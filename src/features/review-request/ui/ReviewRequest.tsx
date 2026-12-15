@@ -171,7 +171,7 @@ export function ReviewRequest({
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="relative min-h-0 flex-1 overflow-y-auto">
         <div className="grid gap-4 px-4 py-4 md:px-6 md:py-5">
           {children}
 

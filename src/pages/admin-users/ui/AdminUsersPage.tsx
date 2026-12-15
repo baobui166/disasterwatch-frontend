@@ -124,7 +124,7 @@ export function AdminUsersPage() {
   return (
     <div className="flex h-dvh flex-col bg-card">
       <AdminBar />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="relative min-h-0 flex-1 overflow-y-auto">
         <div className="grid content-start gap-3.5 p-4 md:gap-4 md:px-8 md:py-6">
           {/* On a phone the bar names the page. */}
           <div className="flex items-baseline gap-4 max-md:sr-only">

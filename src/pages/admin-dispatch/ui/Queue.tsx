@@ -220,7 +220,7 @@ export function Queue(props: Props) {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-y-auto px-2 pt-1 pb-2 max-md:pb-20">
+      <div className="relative min-h-0 flex-1 overflow-y-auto px-2 pt-1 pb-2 max-md:pb-20">
         {props.truncated && tab !== "closed" && (
           <p className="mx-2 mt-2 rounded-lg bg-muted px-3 py-2 text-[13px] text-muted-foreground">
             {t("queue.truncated")}

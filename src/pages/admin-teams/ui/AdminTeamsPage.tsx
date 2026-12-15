@@ -57,7 +57,7 @@ export function AdminTeamsPage() {
   const busyCount = list.filter(isBusy).length;
 
   const table = (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="relative min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto grid max-w-5xl gap-4 px-4 py-5 md:px-8 md:py-8">
         <div className="flex flex-wrap items-end gap-3">
           <div className="mr-auto grid gap-1">

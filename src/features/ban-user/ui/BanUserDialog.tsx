@@ -84,7 +84,7 @@ export function BanUserDialog({
 
   return (
     <Dialog open={open} onOpenChange={change}>
-      <DialogContent closeLabel={t("ban.close")} className="max-h-[90dvh] overflow-y-auto">
+      <DialogContent closeLabel={t("ban.close")} className="relative max-h-[90dvh] overflow-y-auto">
         <DialogTitle>
           {t(banning ? "ban.title" : "ban.unbanTitle", { name: user.name })}
         </DialogTitle>

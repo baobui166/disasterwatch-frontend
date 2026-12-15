@@ -195,7 +195,7 @@ export function MyRequestsPage() {
       >
         {showList && (
           <div className={cn("relative h-full min-h-0", wide && "border-r border-border bg-card")}>
-            <div className="h-full overflow-y-auto">{list}</div>
+            <div className="relative h-full overflow-y-auto">{list}</div>
             {hasList && (
               <Link
                 to={ROUTES.newRequest}
@@ -211,7 +211,7 @@ export function MyRequestsPage() {
           </div>
         )}
         {showDetail && detail && (
-          <div className="h-full min-h-0 overflow-y-auto">
+          <div className="relative h-full min-h-0 overflow-y-auto">
             <div className="mx-auto max-w-[600px] px-4 pt-5 pb-10 md:pt-6 xl:mx-0 xl:max-w-[640px] xl:px-10 xl:pt-7">
               {detail}
             </div>
