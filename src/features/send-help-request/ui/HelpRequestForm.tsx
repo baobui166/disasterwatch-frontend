@@ -79,7 +79,7 @@ export function HelpRequestForm({
 
   return (
     <form noValidate onSubmit={submit} className={cn("flex min-h-0 flex-col", className)}>
-      <div className="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto px-4 pt-1 pb-4">
+      <div className="relative grid min-h-0 flex-1 content-start gap-5 overflow-y-auto px-4 pt-1 pb-4">
         {header}
 
         <fieldset

@@ -2,11 +2,12 @@ import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { RegisterForm } from "@/features/register";
 import { ROUTES } from "@/shared/config";
-import { safeReturnTo } from "@/shared/lib";
+import { safeReturnTo, useDocumentTitle } from "@/shared/lib";
 import { AuthHeading } from "@/widgets/auth-shell";
 
 export function RegisterPage() {
   const { t } = useTranslation("auth");
+  useDocumentTitle(t("register.title"));
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const returnTo = params.get("returnTo");

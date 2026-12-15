@@ -18,7 +18,7 @@ import { useTeams } from "@/entities/team";
 import { LIMITS } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { cn, isTyping } from "@/shared/lib";
-import { Button, Kbd } from "@/shared/ui";
+import { Button } from "@/shared/ui";
 import { useAssignTeam, useChangeStatus } from "../model/mutations";
 import { TeamSection } from "./TeamSection";
 
@@ -132,27 +132,6 @@ export function ReviewRequest({
     );
   };
 
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
-      if (isTyping(event.target) || inOverlay(event.target) || rejecting || busy) return;
-      const key = event.key.toLowerCase();
-      if (key === "v" && pending) {
-        event.preventDefault();
-        verify();
-      } else if (key === "d" && !pending) {
-        event.preventDefault();
-        complete();
-      } else if (key === "x") {
-        event.preventDefault();
-        setRejecting(true);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
-
   // Esc leaves the refusal and keeps the request open. In the capture phase,
   // so it is always seen before the page's own Esc, which closes the request.
   useEffect(() => {
@@ -171,7 +150,7 @@ export function ReviewRequest({
 
   return (
     <>
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="relative min-h-0 flex-1 overflow-y-auto">
         <div className="grid gap-4 px-4 py-4 md:px-6 md:py-5">
           {children}
 
@@ -235,9 +214,6 @@ export function ReviewRequest({
                         : t("actions.verify")
                       : t("actions.complete")}
                 </span>
-                <Kbd onDark className="max-md:hidden">
-                  {pending ? "V" : "D"}
-                </Kbd>
               </Button>
               <Button
                 variant="outline"
@@ -246,7 +222,6 @@ export function ReviewRequest({
                 onClick={() => setRejecting(true)}
               >
                 {t("actions.reject")}
-                <Kbd className="max-md:hidden">X</Kbd>
               </Button>
             </>
           )}
@@ -256,8 +231,8 @@ export function ReviewRequest({
   );
 }
 
-// Keys pressed in a dialog or a menu over the panel (blocking the sender, the
-// account menu) are that layer's, never a decision on the request behind it.
+// Esc pressed in a dialog or a menu over the panel (blocking the sender, the
+// account menu) is that layer's, and leaves the refusal behind it as it is.
 const inOverlay = (target: EventTarget | null) =>
   target instanceof Element && target.closest('[role="dialog"], [role="menu"]') !== null;
 

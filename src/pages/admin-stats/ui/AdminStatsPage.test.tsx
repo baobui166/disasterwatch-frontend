@@ -87,7 +87,7 @@ test("asks for 7 days first, and again when the range changes", async () => {
   await userEvent.click(screen.getByRole("radio", { name: "30 ngày" }));
 
   await waitFor(() => expect(asked()).toContainEqual({ range: "30d" }));
-  expect(document.title).toBe("Thống kê");
+  expect(document.title).toBe("Thống kê · DisasterWatch");
 });
 
 test("the tiles follow design C: order, numbers with their units, notes", async () => {

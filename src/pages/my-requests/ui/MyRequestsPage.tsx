@@ -11,7 +11,7 @@ import {
 } from "@/entities/help-request";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn, useMediaQuery } from "@/shared/lib";
+import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { buttonVariants } from "@/shared/ui";
 import { RequestCard } from "./RequestCard";
 import { RequestDetail } from "./RequestDetail";
@@ -35,6 +35,7 @@ const newButton = cn(buttonVariants(), "h-12 rounded-xl text-[15px] font-medium"
 // tinted for a moment.
 export function MyRequestsPage() {
   const { t } = useTranslation("request");
+  useDocumentTitle(t("mine.title"));
   const wide = useMediaQuery(WIDE);
   const { requestId } = useParams();
   const location = useLocation();
@@ -195,7 +196,7 @@ export function MyRequestsPage() {
       >
         {showList && (
           <div className={cn("relative h-full min-h-0", wide && "border-r border-border bg-card")}>
-            <div className="h-full overflow-y-auto">{list}</div>
+            <div className="relative h-full overflow-y-auto">{list}</div>
             {hasList && (
               <Link
                 to={ROUTES.newRequest}
@@ -211,7 +212,7 @@ export function MyRequestsPage() {
           </div>
         )}
         {showDetail && detail && (
-          <div className="h-full min-h-0 overflow-y-auto">
+          <div className="relative h-full min-h-0 overflow-y-auto">
             <div className="mx-auto max-w-[600px] px-4 pt-5 pb-10 md:pt-6 xl:mx-0 xl:max-w-[640px] xl:px-10 xl:pt-7">
               {detail}
             </div>

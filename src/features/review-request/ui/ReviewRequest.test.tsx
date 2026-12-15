@@ -165,25 +165,17 @@ test("refusing asks for a reason and shows the sentence the sender will read", a
   });
 });
 
-test("keys: V verifies, X opens the refusal and Esc goes back", async () => {
-  const patch = vi.spyOn(api, "patch").mockResolvedValue({ request: request({ status: "verified" }) });
+test("Esc leaves the refusal", async () => {
   renderReview();
   const user = userEvent.setup();
-  await screen.findByRole("button", { name: /Xác minh, giao đội/ });
 
-  await user.keyboard("x");
+  await user.click(await screen.findByRole("button", { name: "Từ chối" }));
   expect(screen.getByRole("button", { name: "Từ chối yêu cầu" })).toBeInTheDocument();
   await user.keyboard("{Escape}");
   expect(screen.queryByRole("button", { name: "Từ chối yêu cầu" })).not.toBeInTheDocument();
-
-  await user.keyboard("v");
-  expect(patch).toHaveBeenCalledWith(
-    "/admin/help-requests/r1/status",
-    expect.objectContaining({ to: "verified" }),
-  );
 });
 
-test("a verified request changes team at once, and is marked done with D", async () => {
+test("a verified request changes team at once, and is marked done", async () => {
   const verified = request({ status: "verified", teamId: "t1" });
   const patch = vi.spyOn(api, "patch").mockResolvedValue({ request: verified });
   renderReview(verified);
@@ -193,21 +185,21 @@ test("a verified request changes team at once, and is marked done with D", async
   await user.click(screen.getByRole("button", { name: /Đội Phú Hội/ }));
   expect(patch).toHaveBeenCalledWith("/admin/help-requests/r1/assign", { teamId: "t2" });
 
-  await user.keyboard("d");
+  await user.click(screen.getByRole("button", { name: "Đã xong" }));
   expect(patch).toHaveBeenLastCalledWith("/admin/help-requests/r1/status", {
     from: "verified",
     to: "completed",
   });
 });
 
-test("pressing V twice in a row sends the change once", async () => {
+test("verifying twice in a row sends the change once", async () => {
   let answer: (value: unknown) => void = () => {};
   const patch = vi.spyOn(api, "patch").mockReturnValue(new Promise((resolve) => (answer = resolve)));
   renderReview();
   const user = userEvent.setup();
-  await screen.findByRole("button", { name: /Xác minh, giao đội/ });
+  const verify = await screen.findByRole("button", { name: /Xác minh, giao đội/ });
 
-  await user.keyboard("vv");
+  await user.dblClick(verify);
   answer({ request: request({ status: "verified", teamId: "t1" }) });
 
   expect(patch).toHaveBeenCalledTimes(1);

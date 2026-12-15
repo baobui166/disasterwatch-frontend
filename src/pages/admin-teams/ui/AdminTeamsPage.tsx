@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { ChevronLeft, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -9,7 +8,7 @@ import { isBusy, type Team, useLiveTeams, useTeams } from "@/entities/team";
 import { TeamForm, useSaveTeam } from "@/features/edit-team";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn, formatVnPhone, useMediaQuery } from "@/shared/lib";
+import { cn, formatVnPhone, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { Button, Switch } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { BaseMap } from "./BaseMap";
@@ -35,12 +34,7 @@ export function AdminTeamsPage() {
   useLiveAdminRequests();
   const save = useSaveTeam();
 
-  useEffect(() => {
-    document.title = t("teams.title");
-    return () => {
-      document.title = t("common:appName");
-    };
-  }, [t]);
+  useDocumentTitle(t("teams.title"));
 
   const list = (teams ?? []).map((team) => ({ ...team, openCount: busy.get(team.id) ?? 0 }));
   const editing = teamId && teamId !== NEW ? list.find((x) => x.id === teamId) : undefined;
@@ -57,7 +51,7 @@ export function AdminTeamsPage() {
   const busyCount = list.filter(isBusy).length;
 
   const table = (
-    <div className="min-h-0 flex-1 overflow-y-auto">
+    <div className="relative min-h-0 flex-1 overflow-y-auto">
       <div className="mx-auto grid max-w-5xl gap-4 px-4 py-5 md:px-8 md:py-8">
         <div className="flex flex-wrap items-end gap-3">
           <div className="mr-auto grid gap-1">

@@ -12,10 +12,6 @@
     "on": "Live",
     "off": "Connection lost, retrying"
   },
-  "sound": {
-    "label": "Alert sound",
-    "hint": "Play a sound when a high-urgency request comes in"
-  },
   "queue": {
     "label": "Queue",
     "pending": "to verify",
@@ -52,12 +48,6 @@
     },
     "more": "Load more",
     "truncated": "Showing the 2000 newest open requests: older ones are left out, and the counts cover only these",
-    "keys": {
-      "move": "select",
-      "verify": "verify",
-      "reject": "refuse",
-      "done": "done"
-    },
     "hours": "{{count}} h"
   },
   "map": {

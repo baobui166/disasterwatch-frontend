@@ -25,3 +25,9 @@ vi.mock("socket.io-client", () => {
   };
   return { io: () => socket };
 });
+
+// Nor the pointer capture and scrolling Radix Select uses to open its list
+// and bring the chosen item into view.
+Element.prototype.hasPointerCapture ??= () => false;
+Element.prototype.releasePointerCapture ??= () => {};
+Element.prototype.scrollIntoView ??= () => {};

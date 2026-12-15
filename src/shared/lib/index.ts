@@ -6,3 +6,4 @@ export { useMediaQuery } from "./useMediaQuery";
 export { formatDistance } from "./distance";
 export { isTyping } from "./isTyping";
 export { useDebouncedValue } from "./useDebouncedValue";
+export { useDocumentTitle } from "./useDocumentTitle";

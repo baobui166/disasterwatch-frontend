@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   CATEGORY_ICON,
@@ -6,7 +6,7 @@ import {
   type StatsRange,
   useAdminStats,
 } from "@/entities/help-request";
-import { cn, useMediaQuery } from "@/shared/lib";
+import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { FOREST, STATUS_BAR_COLOR, STATUS_KEYS, STATUS_ORDER } from "../lib/colors";
@@ -61,12 +61,7 @@ export function AdminStatsPage() {
   const [range, setRange] = useState<StatsRange>("7d");
   const { data: stats, isPlaceholderData, isError, refetch } = useAdminStats(range);
 
-  useEffect(() => {
-    document.title = t("stats.title");
-    return () => {
-      document.title = t("common:appName");
-    };
-  }, [t]);
+  useDocumentTitle(t("stats.title"));
 
   const segment = (on: boolean) =>
     cn(
@@ -79,7 +74,7 @@ export function AdminStatsPage() {
   return (
     <div className="flex h-dvh flex-col bg-card">
       <AdminBar />
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="relative min-h-0 flex-1 overflow-y-auto">
         <div className="grid content-start gap-3.5 p-4 md:gap-4 md:px-8 md:py-6">
           <div className="flex items-center gap-4">
             {/* On a phone the bar names the page. */}

@@ -95,7 +95,7 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
 
   return (
     <form noValidate onSubmit={submit} className={cn("flex min-h-0 flex-col", className)}>
-      <div className="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto px-4 py-4 md:px-6 md:py-5">
+      <div className="relative grid min-h-0 flex-1 content-start gap-5 overflow-y-auto px-4 py-4 md:px-6 md:py-5">
         <h2 className="text-xl font-semibold tracking-tight">{team ? team.name : t("teams.form.newTitle")}</h2>
 
         <FormField
