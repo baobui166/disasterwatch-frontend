@@ -122,22 +122,6 @@ test("the sender can be blocked from the request", async () => {
   expect(await screen.findByRole("dialog", { name: "Khoá tài khoản Lê Thị Hoa?" })).toBeInTheDocument();
 });
 
-test("the request's shortcuts stay quiet while the block dialog is open", async () => {
-  const patch = vi.spyOn(api, "patch");
-  renderAt("/admin/requests/flood");
-  const user = userEvent.setup();
-  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
-
-  await user.click(await within(panel).findByRole("button", { name: "Khoá" }));
-  const dialog = await screen.findByRole("dialog", { name: /Khoá tài khoản/ });
-  within(dialog).getByRole("checkbox").focus();
-  await user.keyboard("vdx");
-
-  expect(patch).not.toHaveBeenCalled();
-  // X did not open the refusal behind: the dialog's reasons are the only ones.
-  expect(screen.getAllByRole("group", { name: "Lý do từ chối" })).toHaveLength(1);
-});
-
 test("an admin who sent a request cannot be blocked from it", async () => {
   renderAt("/admin/requests/flood", "admin");
   const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
@@ -152,7 +136,8 @@ test("filters the queue by need", async () => {
   const queue = await screen.findByRole("region", { name: "Hàng chờ" });
   await within(queue).findByRole("button", { name: /Lương thực/ });
 
-  await user.selectOptions(within(queue).getByRole("combobox", { name: "Loại" }), "evacuation");
+  await user.click(within(queue).getByRole("combobox", { name: "Loại" }));
+  await user.click(await screen.findByRole("option", { name: "Sơ tán" }));
 
   expect(within(queue).queryByRole("button", { name: /Lương thực/ })).not.toBeInTheDocument();
   expect(within(queue).getByRole("button", { name: /Sơ tán/ })).toBeInTheDocument();
@@ -164,7 +149,7 @@ test("Esc in the refusal leaves the refusal only, after a reason was picked", as
   const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
   await within(panel).findByText("Khẩn cấp cao");
 
-  await user.keyboard("x");
+  await user.click(within(panel).getByRole("button", { name: "Từ chối" }));
   // Picking a reason re-renders the decision, not the page.
   await user.click(within(panel).getByRole("radio", { name: "Trùng yêu cầu khác" }));
   await user.keyboard("{Escape}");

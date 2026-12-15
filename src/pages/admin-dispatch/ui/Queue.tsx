@@ -1,4 +1,3 @@
-import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   type AdminHelpRequest,
@@ -9,7 +8,7 @@ import {
 } from "@/entities/help-request";
 import type { Team } from "@/entities/team";
 import { cn } from "@/shared/lib";
-import { Button, Kbd } from "@/shared/ui";
+import { Button, Select } from "@/shared/ui";
 import {
   CLOSED_STATUSES,
   type Filters,
@@ -60,9 +59,6 @@ export function Queue(props: Props) {
   // Only the filters this tab shows: an empty list must not blame one hidden.
   const filtered =
     filters.category || (tab === "closed" ? props.closedStatus : filters.urgency || props.inView);
-
-  const select =
-    "h-8 appearance-none rounded-lg border border-input bg-card pr-7 pl-2.5 text-[13px] outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50";
 
   const row = (r: AdminHelpRequest) => {
     const Icon = CATEGORY_ICON[r.category];
@@ -168,41 +164,51 @@ export function Queue(props: Props) {
               )}
             >
               {t(`queue.tabs.${key}`)}
-              {key !== "closed" && " "}
+              {/* A dot, not the count, says the tab has requests: the
+                  count would not fit three tabs on a phone, and the line
+                  above already gives the pending one. Red for those
+                  waiting on an admin; screen readers still hear the count. */}
               {key !== "closed" && (
-                <span className="font-medium text-muted-foreground tabular-nums">
-                  {key === "pending" ? counts.pending : counts.verified}
-                </span>
+                <>
+                  {" "}
+                  <span className="sr-only">{counts[key]}</span>
+                  {counts[key] > 0 && (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "relative -top-1.5 size-1.5 shrink-0 rounded-full",
+                        key === "pending" ? "bg-destructive" : "bg-primary",
+                      )}
+                    />
+                  )}
+                </>
               )}
             </button>
           ))}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Picker
+          <Select
             label={t("queue.filter.category")}
             value={filters.category}
             options={HELP_CATEGORIES.map((c) => [c, t(`request:category.${c}`)])}
             onChange={(category) => props.onFilters({ ...filters, category })}
-            className={select}
             all={t("queue.filter.all")}
           />
           {tab === "closed" ? (
-            <Picker
+            <Select
               label={t("queue.filter.status")}
               value={props.closedStatus}
               options={CLOSED_STATUSES.map((s) => [s, t(`request:status.${s}`)])}
               onChange={props.onClosedStatus}
-              className={select}
               all={t("queue.filter.all")}
             />
           ) : (
-            <Picker
+            <Select
               label={t("queue.filter.urgency")}
               value={filters.urgency}
               options={[...URGENCIES].reverse().map((u) => [u, t(`request:urgency.${u}`)])}
               onChange={(urgency) => props.onFilters({ ...filters, urgency })}
-              className={select}
               all={t("queue.filter.all")}
             />
           )}
@@ -257,55 +263,6 @@ export function Queue(props: Props) {
           </div>
         )}
       </div>
-
-      <p className="flex items-center gap-1.5 border-t border-border px-4 py-2.5 text-xs whitespace-nowrap text-muted-foreground max-md:hidden">
-        <Kbd>↑</Kbd>
-        <Kbd>↓</Kbd> {t("queue.keys.move")}
-        <span className="w-2" />
-        <Kbd>V</Kbd> {t("queue.keys.verify")}
-        <span className="w-2" />
-        <Kbd>X</Kbd> {t("queue.keys.reject")}
-        <span className="w-2" />
-        <Kbd>D</Kbd> {t("queue.keys.done")}
-      </p>
     </div>
-  );
-}
-
-// A filter as a native select dressed as a chip: the phone's own picker.
-function Picker<T extends string>({
-  label,
-  value,
-  options,
-  onChange,
-  className,
-  all,
-}: {
-  label: string;
-  value: T | null;
-  options: [T, string][];
-  onChange: (value: T | null) => void;
-  className: string;
-  all: string;
-}) {
-  return (
-    <span className="relative inline-flex">
-      <select
-        aria-label={label}
-        value={value ?? ""}
-        onChange={(event) => onChange((event.target.value || null) as T | null)}
-        className={cn(className, value && "border-primary text-primary")}
-      >
-        <option value="">
-          {label}: {all}
-        </option>
-        {options.map(([key, text]) => (
-          <option key={key} value={key}>
-            {text}
-          </option>
-        ))}
-      </select>
-      <ChevronDown aria-hidden className="pointer-events-none absolute top-1/2 right-2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-    </span>
   );
 }

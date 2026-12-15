@@ -152,8 +152,7 @@ export function AdminDispatchPage() {
     };
   }, [counts.pending, t]);
 
-  // ↑ ↓ walk the queue, Esc closes the request. Not while the map has the
-  // keys (its arrows pan it).
+  // Esc closes the request, unless the map, a menu or a dialog has the keys.
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.defaultPrevented || isTyping(event.target)) return;
@@ -163,19 +162,9 @@ export function AdminDispatchPage() {
         event.target.closest('.leaflet-container, [role="menu"], [role="dialog"]')
       )
         return;
-      if (event.key === "Escape" && requestId) {
-        event.preventDefault();
-        go();
-        return;
-      }
-      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-      // Arrows on a radio move between its choices.
-      if (event.target instanceof HTMLInputElement || order.length === 0) return;
+      if (event.key !== "Escape" || !requestId) return;
       event.preventDefault();
-      const at = requestId ? order.indexOf(requestId) : -1;
-      const next =
-        event.key === "ArrowDown" ? Math.min(at + 1, order.length - 1) : Math.max(at - 1, 0);
-      select(order[next]);
+      go();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);

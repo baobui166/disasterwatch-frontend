@@ -51,12 +51,6 @@
     },
     "more": "Tải thêm",
     "truncated": "Đang hiện 2000 yêu cầu mở mới nhất: các yêu cầu cũ hơn không hiện, và các con số chỉ tính trên chúng",
-    "keys": {
-      "move": "chọn",
-      "verify": "xác minh",
-      "reject": "từ chối",
-      "done": "đã xong"
-    },
     "hours": "{{count}} giờ"
   },
   "map": {
