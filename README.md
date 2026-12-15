@@ -1,5 +1,7 @@
 # DisasterWatch — Frontend
 
+[![CI](https://github.com/baobui166/disasterwatch-frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/baobui166/disasterwatch-frontend/actions/workflows/ci.yml)
+
 Ứng dụng web của [DisasterWatch](https://github.com/baobui166/disasterwatch-backend): bản đồ thiên tai thời gian thực, gửi yêu cầu cứu trợ (SOS) và bảng điều phối cho admin. Thiết kế cho điện thoại trước, hai ngôn ngữ (tiếng Việt mặc định, tiếng Anh).
 
 > Giới thiệu dự án, tính năng và kiến trúc: xem [README của backend](https://github.com/baobui166/disasterwatch-backend).
