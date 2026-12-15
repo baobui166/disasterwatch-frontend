@@ -1,13 +1,25 @@
 # DisasterWatch — Frontend
 
-Ứng dụng web React cho DisasterWatch. Hiện là khung sườn gồm:
-- Trang chủ công khai (bản đồ thiên tai sẽ đặt ở đây).
-- Đăng ký, đăng nhập, đăng xuất.
-- Trang mẫu có bảo vệ `/me`.
-- Disclaimer và số khẩn cấp ở chân mọi trang.
-- Hai ngôn ngữ: tiếng Việt (mặc định) và tiếng Anh.
+Ứng dụng web của [DisasterWatch](https://github.com/baobui166/disasterwatch-backend): bản đồ thiên tai thời gian thực, gửi yêu cầu cứu trợ (SOS) và bảng điều phối cho admin. Thiết kế cho điện thoại trước, hai ngôn ngữ (tiếng Việt mặc định, tiếng Anh).
 
-Giao diện thiết kế cho điện thoại trước. Đặc tả của cả dự án nằm ở `project-spec.md` (thư mục gốc dự án).
+> Giới thiệu dự án, tính năng và kiến trúc: xem [README của backend](https://github.com/baobui166/disasterwatch-backend).
+
+<p align="center">
+  <img src="docs/images/map-mobile.png" alt="Bản đồ thiên tai trên điện thoại" width="30%">
+</p>
+
+## Các trang
+
+| Đường dẫn | Ai dùng | Nội dung |
+| --- | --- | --- |
+| `/` | mọi người | Bản đồ thiên tai, bộ lọc, sự kiện gần bạn, nút SOS |
+| `/requests/new` | đã đăng nhập | Gửi yêu cầu hỗ trợ kèm vị trí |
+| `/requests` | đã đăng nhập | Yêu cầu của tôi, trạng thái cập nhật realtime |
+| `/me` | đã đăng nhập | Tài khoản: tên, số điện thoại, đổi mật khẩu |
+| `/admin/requests` | admin | Bảng điều phối: hàng chờ, bản đồ, xác minh, giao đội |
+| `/admin/teams` | admin | Đội cứu trợ: vùng phủ, loại nhu cầu, đang bận hay rảnh |
+| `/admin/stats` | admin | Thống kê theo 24 giờ, 7 ngày, 30 ngày |
+| `/admin/users` | admin | Người dùng, khoá tài khoản spam |
 
 ## Công nghệ
 
@@ -15,7 +27,8 @@ Giao diện thiết kế cho điện thoại trước. Đặc tả của cả d�
 | --- | --- |
 | Build | Vite, React 19, TypeScript |
 | Giao diện | Tailwind CSS 4, shadcn/ui (code nằm trong `src/shared/ui`), lucide-react, sonner |
-| Dữ liệu từ server | axios, TanStack Query |
+| Bản đồ | Leaflet |
+| Dữ liệu từ server | axios, TanStack Query, socket.io-client |
 | Định tuyến | react-router |
 | Form | react-hook-form + zod |
 | Đa ngôn ngữ | i18next |
@@ -23,7 +36,7 @@ Giao diện thiết kế cho điện thoại trước. Đặc tả của cả d�
 
 ## Cài đặt và chạy
 
-Cần **Node.js 22.12 trở lên** (khuyên dùng 24 LTS) và backend đang chạy (xem README của backend).
+Cần **Node.js 22.12 trở lên** (khuyên dùng 24 LTS) và backend đang chạy ở cổng 5500 (xem [hướng dẫn phát triển của backend](https://github.com/baobui166/disasterwatch-backend/blob/main/docs/DEVELOPMENT.md)).
 
 ```bash
 npm install
@@ -34,31 +47,25 @@ npm run dev            # http://localhost:5173
 | Lệnh | Việc làm |
 | --- | --- |
 | `npm run dev` | Chạy bản phát triển, tự tải lại khi sửa code. |
-| `npm test` | Chạy test. |
-| `npm run lint` | ESLint. |
-| `npm run lint:fsd` | Steiger: kiểm tra quy tắc các tầng FSD. |
+| `npm test` | Chạy test (259 test). |
+| `npm run lint` / `npm run lint:fsd` | ESLint / Steiger: kiểm tra quy tắc các tầng FSD. |
 | `npm run build` | Kiểm tra kiểu rồi build ra `dist/`. |
-| `npm run preview` | Chạy thử bản đã build. |
 | `npm run format` | Prettier. |
 
-Backend phải cho phép origin `http://localhost:5173` (biến `ALLOWED_ORIGINS` trong `.env` của backend, đã có sẵn trong `.env.example`). `localhost:5173` và `localhost:5500` được tính là cùng site, nên cookie `SameSite=strict` vẫn chạy.
+**Bản Docker** (`Dockerfile`, `nginx.conf`): build với `VITE_API_URL=/api/v1`, rồi nginx phục vụ trang và chuyển `/api`, `/socket.io` sang service `backend`. File trong `/assets` được cache 1 năm, `index.html` luôn tải lại bản mới.
 
 ## Cấu trúc: Feature-Sliced Design
 
 ```
 src/
-  app/        khởi động app: main.tsx, App.tsx, AppProviders, queryClient, router/, layouts/, styles/
-  pages/      mỗi trang một slice: home, login, register, me, not-found
-  widgets/    khối lớn ghép từ nhiều phần: header, footer (disclaimer)
-  features/   hành động của người dùng: login, register, logout, switch-language
-  entities/   đối tượng nghiệp vụ: user
-  shared/     dùng chung, không biết gì về nghiệp vụ:
-                api/      axios client (cookie, x-client-id, refresh), ApiError
-                config/   API_URL, ROUTES
-                i18n/     i18next, locales/{vi,en}/*.json, errorMessage()
-                lib/      cn(), safeReturnTo()
-                session/  userId của người đang đăng nhập
-                ui/       component kiểu shadcn + FormField
+  app/        khởi động app: providers, router, layouts, styles
+  pages/      home, login, register, me, my-requests, new-request,
+              admin-dispatch, admin-teams, admin-stats, admin-users, not-found
+  widgets/    disaster-map, event-sheet, map-dashboard, header, footer, auth-shell
+  features/   filter-events, locate-user, send-help-request, review-request,
+              edit-team, ban-user, login, register, ... (13 feature)
+  entities/   event, help-request, team, user
+  shared/     api (axios, socket), config, i18n, lib, session, ui
 ```
 
 **Quy tắc import:**
@@ -89,7 +96,7 @@ src/
 ## Đa ngôn ngữ
 
 - **Không viết chữ thẳng trong component.** Mọi chữ hiển thị nằm trong `src/shared/i18n/locales/{vi,en}/<namespace>.json` và được lấy bằng `useTranslation()`.
-- **Namespace hiện có:** `common`, `auth`, `errors`.
+- **Namespace hiện có:** `common`, `auth`, `errors`, `map`, `request`, `admin`.
 - **Ngôn ngữ đã chọn** được nhớ ở `localStorage` (key `dw.lang`). Chưa chọn thì dùng ngôn ngữ của trình duyệt, không hỗ trợ thì dùng tiếng Việt.
 - **Lỗi từ backend** hiển thị bằng `errorMessage(error)`:
   - Có câu dịch cho `code` thì dùng câu đó (`errors.json` → `code.<CODE>`).
