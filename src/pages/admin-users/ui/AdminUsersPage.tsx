@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Ban, Check, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type AdminUser, type UserListParams, useAdminUsers } from "@/entities/user";
 import { BanUserDialog } from "@/features/ban-user";
-import { cn, formatVnPhone, useDebouncedValue, useMediaQuery } from "@/shared/lib";
+import { cn, formatVnPhone, useDebouncedValue, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { lastLogin } from "./lastLogin";
@@ -93,12 +93,7 @@ export function AdminUsersPage() {
   if (lastPage !== null && page > lastPage) setPaging({ key, page: lastPage });
   const [target, setTarget] = useState<AdminUser | null>(null);
 
-  useEffect(() => {
-    document.title = t("users.title");
-    return () => {
-      document.title = t("common:appName");
-    };
-  }, [t]);
+  useDocumentTitle(t("users.title"));
 
   const users = data?.users ?? [];
   const total = data?.total ?? 0;

@@ -89,7 +89,7 @@ test("lists users, the often refused one marked, with the right action each", as
   expect(within(khanh).getByText("Đã khoá")).toBeInTheDocument();
   expect(within(khanh).getByText("Chưa đăng nhập")).toBeInTheDocument();
   expect(within(khanh).getByRole("button", { name: "Mở khoá" })).toBeInTheDocument();
-  expect(document.title).toBe("Người dùng");
+  expect(document.title).toBe("Người dùng · DisasterWatch");
 });
 
 test("the heading counts every account and the blocked ones; rows follow design A", async () => {

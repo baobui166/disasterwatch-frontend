@@ -95,7 +95,7 @@ test("the queue shows what waits, most urgent first, late waits in red", async (
   // The verified one waits in its own tab.
   expect(within(queue).queryByRole("button", { name: /Y tế/ })).not.toBeInTheDocument();
   expect(within(queue).getByRole("tab", { name: /Đã xác minh 1/ })).toBeInTheDocument();
-  expect(document.title).toBe("(2) Bảng điều phối");
+  expect(document.title).toBe("(2) Yêu cầu · DisasterWatch");
 });
 
 test("opening a request shows its facts, sender and the decision", async () => {

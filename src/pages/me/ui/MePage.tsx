@@ -8,6 +8,7 @@ import { LogoutButton } from "@/features/logout";
 import { LanguageSwitcher } from "@/features/switch-language";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
+import { useDocumentTitle } from "@/shared/lib";
 import { AccountMenu } from "@/widgets/header";
 import { AccountSidebar, AccountTabs } from "./AccountNav";
 import { DispatchPreview } from "./DispatchPreview";
@@ -20,6 +21,7 @@ import { RecentRequests } from "./RecentRequests";
 // column for the dispatcher's card.
 export function MePage() {
   const { t } = useTranslation();
+  useDocumentTitle(t("nav.account"));
   const me = useMe();
   const mine = useMyRequests();
   const user = me.data?.user;

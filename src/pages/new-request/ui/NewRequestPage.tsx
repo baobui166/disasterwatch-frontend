@@ -8,7 +8,7 @@ import { useUserLocation } from "@/features/locate-user";
 import { HelpRequestForm } from "@/features/send-help-request";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn, useMediaQuery } from "@/shared/lib";
+import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { Button, Disclaimer } from "@/shared/ui";
 import { formatCoords, type Inset, type LatLng, NO_INSET, sameInset } from "../lib/pin";
 import { LimitReached, Sent } from "./Outcome";
@@ -30,6 +30,7 @@ type Outcome = { kind: "sent"; phone: string } | { kind: "limit"; limit: number 
 // sheet is a card on the left and the map with its pin takes the rest.
 export function NewRequestPage() {
   const { t } = useTranslation("request");
+  useDocumentTitle(t("title"));
   const wide = useMediaQuery(WIDE);
   const me = useMe();
   const mine = useMyRequests();

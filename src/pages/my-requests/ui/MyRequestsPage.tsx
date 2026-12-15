@@ -11,7 +11,7 @@ import {
 } from "@/entities/help-request";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn, useMediaQuery } from "@/shared/lib";
+import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { buttonVariants } from "@/shared/ui";
 import { RequestCard } from "./RequestCard";
 import { RequestDetail } from "./RequestDetail";
@@ -35,6 +35,7 @@ const newButton = cn(buttonVariants(), "h-12 rounded-xl text-[15px] font-medium"
 // tinted for a moment.
 export function MyRequestsPage() {
   const { t } = useTranslation("request");
+  useDocumentTitle(t("mine.title"));
   const wide = useMediaQuery(WIDE);
   const { requestId } = useParams();
   const location = useLocation();
