@@ -42,7 +42,9 @@ async function renew(target: Socket) {
 
 export function getSocket(): Socket {
   if (socket) return socket;
-  const created = io(new URL(API_URL).origin, {
+  // API_URL may be a path ("/api/v1" behind the Docker nginx), so it is read
+  // against the page's own address.
+  const created = io(new URL(API_URL, window.location.href).origin, {
     withCredentials: true,
     // Read on every (re)connect, so it always carries the current session.
     auth: (send) => {
