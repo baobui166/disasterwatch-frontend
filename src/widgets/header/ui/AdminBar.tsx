@@ -17,10 +17,11 @@ const PAGES = [
 
 // The bar over the admin pages: a glass bar floating a little off the page's
 // edges (docs/design/admin-header-options.html, option 4). On a computer: the
-// product, the admin pages, whatever the page puts on the right (live state,
-// sound), and who is signed in. On a phone: a menu button with the pages and
-// the account, the page's name, and the page's own things. It stays in the
-// page's flow, so nothing scrolls under it.
+// product's name (a link home), the admin pages, whatever the page puts on
+// the right (live state), and who is signed in, as a picture with initials.
+// On a phone: a menu button with the pages and the account, the page's name,
+// and the page's own things. It stays in the page's flow, so nothing scrolls
+// under it.
 export function AdminBar({ children }: { children?: React.ReactNode }) {
   const { t } = useTranslation("admin");
   const { pathname } = useLocation();
@@ -65,13 +66,9 @@ export function AdminBar({ children }: { children?: React.ReactNode }) {
 
         <Link
           to={ROUTES.home}
-          className="flex min-h-11 shrink-0 items-center gap-3 font-semibold tracking-tight max-md:hidden"
-          aria-label={t("common:appName")}
+          className="flex min-h-11 shrink-0 items-center text-[17px] font-semibold tracking-tight max-md:hidden"
         >
-          <span className="text-[17px]">DisasterWatch</span>
-          <span className="border-l border-border pl-3 text-sm font-medium tracking-normal text-muted-foreground max-xl:hidden">
-            {t("title")}
-          </span>
+          DisasterWatch
         </Link>
         <nav aria-label={t("nav.label")} className="flex min-w-0 gap-1 max-md:hidden">
           {PAGES.map((page) => (
@@ -82,10 +79,7 @@ export function AdminBar({ children }: { children?: React.ReactNode }) {
         </nav>
         <div className="flex items-center gap-1 text-[13px] text-muted-foreground md:ml-auto md:gap-5">
           {children}
-          <AccountMenu
-            withName
-            buttonClassName="h-11 pr-1 max-md:hidden max-xl:[&>span+span]:hidden"
-          />
+          <AccountMenu admin buttonClassName="size-11 max-md:hidden" />
         </div>
       </div>
     </header>

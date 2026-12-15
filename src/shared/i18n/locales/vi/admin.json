@@ -12,10 +12,6 @@
     "on": "Tự cập nhật",
     "off": "Mất kết nối, đang thử lại"
   },
-  "sound": {
-    "label": "Tiếng báo khẩn cấp",
-    "hint": "Phát tiếng báo khi có yêu cầu khẩn cấp cao"
-  },
   "queue": {
     "label": "Hàng chờ",
     "pending": "chờ xác minh",

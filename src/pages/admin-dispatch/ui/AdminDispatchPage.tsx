@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, Info, List, Map as MapIcon, Volume2, VolumeX } from "lucide-react";
+import { ChevronLeft, Info, List, Map as MapIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
@@ -22,7 +22,7 @@ import { errorMessage } from "@/shared/i18n";
 import { cn, isTyping, useMediaQuery } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { AdminBar } from "@/widgets/header";
-import { beep, useNow, useSoundSetting } from "../lib/alerts";
+import { useNow } from "../lib/now";
 import { type Box, type Filters, groupQueue, matches, queueCounts, type Tab } from "../lib/queue";
 import { clock } from "../lib/time";
 import { DispatchMap } from "./DispatchMap";
@@ -65,7 +65,6 @@ export function AdminDispatchPage() {
   // request so a newly picked one never borrows the last one's team.
   const [teamLine, setTeamLine] = useState<{ id: string; teamId: string | null } | null>(null);
   const [phoneMap, setPhoneMap] = useState(false);
-  const [sound, setSound] = useSoundSetting();
 
   const openQuery = useOpenRequests();
   const openRequests = useMemo(() => openQuery.data?.requests ?? [], [openQuery.data]);
@@ -106,7 +105,6 @@ export function AdminDispatchPage() {
         }),
         { action: { label: t("toast.view"), onClick: () => select(request.id) } },
       );
-      if (request.urgency === "high" && sound) beep();
     },
     onChange: (request, before) => {
       if (request.id !== requestId || !before || before.status === request.status) return;
@@ -281,21 +279,6 @@ export function AdminDispatchPage() {
         />
         <span className="max-xl:sr-only">{connected ? t("live.on") : t("live.off")}</span>
       </span>
-      <button
-        type="button"
-        aria-pressed={sound}
-        aria-label={t("sound.label")}
-        title={t("sound.hint")}
-        onClick={() => setSound(!sound)}
-        className="inline-flex h-11 items-center gap-1.5 rounded-lg px-2 whitespace-nowrap outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-      >
-        {sound ? (
-          <Volume2 aria-hidden className="size-4" />
-        ) : (
-          <VolumeX aria-hidden className="size-4" />
-        )}
-        <span className="max-xl:hidden">{t("sound.label")}</span>
-      </button>
     </>
   );
 

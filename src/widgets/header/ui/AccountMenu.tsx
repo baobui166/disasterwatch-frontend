@@ -55,34 +55,32 @@ export function AccountMenuItems({ dispatchLink = true }: { dispatchLink?: boole
 }
 
 // The signed-in person in a header. In the map's header, a round picture with
-// their initial; with `withName` (the admin bar), a grey picture with two
-// letters and the name beside it, and no link to the admin pages it is on.
+// their initial; with `admin` (the admin bar), a grey picture with two
+// letters, and no link to the admin pages it is on. The name is in the
+// button's label and at the top of the menu.
 // Either opens the account menu.
 // Radix gives it the keyboard (arrows, Enter, Escape) and the menu roles.
 // `buttonClassName` fits the button to the bar it sits in.
 export function AccountMenu({
   buttonClassName,
-  withName = false,
+  admin = false,
 }: {
   buttonClassName?: string;
-  withName?: boolean;
+  admin?: boolean;
 }) {
   const { t } = useTranslation();
   const { data } = useMe();
   const user = data?.user;
 
   let face = <CircleUser aria-hidden className="size-5" />;
-  if (user && withName) {
+  if (user && admin) {
     face = (
-      <>
-        <span
-          aria-hidden
-          className="grid size-7 place-items-center rounded-full bg-muted text-xs font-semibold text-foreground"
-        >
-          {initialsOf(user.name)}
-        </span>
-        <span className="text-[13px] font-medium text-foreground">{user.name}</span>
-      </>
+      <span
+        aria-hidden
+        className="grid size-8 place-items-center rounded-full bg-muted text-xs font-semibold text-foreground"
+      >
+        {initialsOf(user.name)}
+      </span>
     );
   } else if (user) {
     face = (
@@ -109,7 +107,7 @@ export function AccountMenu({
 
       <DropdownMenu.Portal>
         <DropdownMenu.Content align="end" sideOffset={8} className={menuContentClass}>
-          <AccountMenuItems dispatchLink={!withName} />
+          <AccountMenuItems dispatchLink={!admin} />
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
