@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, LifeBuoy } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link, Navigate, useParams } from "react-router";
+import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router";
 import { toast } from "sonner";
 import {
   type HelpRequest,
@@ -37,6 +37,8 @@ export function MyRequestsPage() {
   const { t } = useTranslation("request");
   const wide = useMediaQuery(WIDE);
   const { requestId } = useParams();
+  const location = useLocation();
+  const navigate = useNavigate();
   const mine = useMyRequests();
 
   const [flashId, setFlashId] = useState<string | null>(null);
@@ -112,6 +114,9 @@ export function MyRequestsPage() {
                     key={request.id}
                     request={request}
                     selected={wide && request.id === selected?.id}
+                    // On a wide screen the list and the request share the
+                    // screen: choosing another is not a new page to go back to.
+                    replace={wide}
                     flash={request.id === flashId}
                   />
                 ))}
@@ -147,6 +152,10 @@ export function MyRequestsPage() {
     return <Navigate to={`${ROUTES.myRequests}/${ordered[0].id}`} replace />;
   }
 
+  // Back goes to the page before, wherever that was (the account page, the
+  // map, the list). Opened straight from a link, with nothing before it in
+  // the app, it goes to the list on a phone showing one request, else home.
+  const canGoBack = location.key !== "default";
   const backTo = !wide && requestId ? ROUTES.myRequests : ROUTES.home;
   const hasList = requests.length > 0;
 
@@ -156,7 +165,14 @@ export function MyRequestsPage() {
         <div className="mx-auto flex h-14 w-full max-w-[616px] items-center gap-1 pr-4 pl-1.5 md:pr-2 md:pl-0 xl:h-16 xl:max-w-none xl:pr-6 xl:pl-4">
           <Link
             to={backTo}
-            aria-label={backTo === ROUTES.home ? t("back") : t("mine.backToList")}
+            onClick={(event) => {
+              if (!canGoBack) return;
+              event.preventDefault();
+              void navigate(-1);
+            }}
+            aria-label={
+              canGoBack ? t("mine.back") : backTo === ROUTES.home ? t("back") : t("mine.backToList")
+            }
             className="grid size-11 place-items-center rounded-full hover:bg-muted"
           >
             <ChevronLeft aria-hidden className="size-5" />

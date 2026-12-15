@@ -18,9 +18,12 @@ export function RequestCard({
   request,
   selected,
   flash,
+  replace = false,
 }: {
   request: HelpRequest;
   selected: boolean;
+  /** Picking a request replaces the address instead of adding one. */
+  replace?: boolean;
   flash: boolean;
 }) {
   const { t, i18n } = useTranslation("request");
@@ -35,6 +38,7 @@ export function RequestCard({
   return (
     <Link
       to={`${ROUTES.myRequests}/${request.id}`}
+      replace={replace}
       aria-current={selected ? "true" : undefined}
       className={cn(
         "grid gap-3 rounded-2xl border border-border bg-card px-4 transition-colors outline-none hover:border-input focus-visible:ring-[3px] focus-visible:ring-ring/50",

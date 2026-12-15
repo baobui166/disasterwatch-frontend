@@ -108,7 +108,8 @@
     },
     "teamWillCall": "{{team}} sẽ liên hệ",
     "teamFrom": "Giữ máy, đội gọi từ số {{phone}}",
-    "callTeam": "Gọi {{team}}"
+    "callTeam": "Gọi {{team}}",
+    "back": "Quay lại"
   },
   "cancel": {
     "action": "Huỷ yêu cầu",
