@@ -17,11 +17,42 @@
     "en": "English"
   },
   "me": {
-    "title": "Your account",
-    "name": "Name",
-    "email": "Email",
-    "phone": "Phone number",
-    "noPhone": "Not set"
+    "title": "Profile",
+    "subtitle": "The name and phone number rescue teams use to call you back",
+    "contact": "Contact details",
+    "password": "Password",
+    "nav": {
+      "label": "Account",
+      "account": "Account",
+      "profile": "Profile",
+      "security": "Security",
+      "support": "Support",
+      "requests": "Requests"
+    },
+    "role": {
+      "citizen": "Resident",
+      "volunteer": "Volunteer",
+      "admin": "Coordinator"
+    },
+    "preview": {
+      "title": "How rescue teams see you",
+      "what": "{{category}} · {{urgency}} urgency",
+      "sample": "Need · Urgency",
+      "place": "The place you pick when sending",
+      "caption": "Every request you send shows on the dispatch board as a card like this, with the place you picked"
+    },
+    "recent": {
+      "title": "Recent requests",
+      "all": "See all",
+      "request": "Request",
+      "sentAt": "Sent",
+      "team": "Team",
+      "status": "Status",
+      "urgency": "{{level}} urgency",
+      "noTeam": "No team yet",
+      "empty": "You have not sent a help request yet",
+      "send": "Send a help request"
+    }
   },
   "notFound": {
     "title": "Page not found",

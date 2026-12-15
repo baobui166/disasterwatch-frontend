@@ -2,24 +2,10 @@ import { CircleUser, LayoutDashboard, LifeBuoy, UserRound } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { useMe } from "@/entities/user";
+import { initialOf, initialsOf, useMe } from "@/entities/user";
 import { LogoutMenuItem } from "@/features/logout";
 import { ROUTES } from "@/shared/config";
 import { cn } from "@/shared/lib";
-
-const words = (name: string) => name.normalize("NFC").trim().split(/\s+/).filter(Boolean);
-const firstLetter = (word = "") => Array.from(word)[0]?.toUpperCase() ?? "";
-
-// The letter in the picture: the first of the given name, which Vietnamese
-// names put last ("Trần Thị Mai" is "M").
-const initialOf = (name: string) => firstLetter(words(name).at(-1));
-
-// Two letters, family and given name ("Trần Thu Trang" is "TT"), for the
-// admin bar, where the name is written beside the picture.
-const initialsOf = (name: string) => {
-  const parts = words(name);
-  return parts.length > 1 ? firstLetter(parts[0]) + firstLetter(parts.at(-1)) : firstLetter(parts[0]);
-};
 
 export const menuItemClass =
   "flex h-11 cursor-pointer items-center gap-2.5 rounded-xl px-2.5 text-sm outline-none select-none data-[highlighted]:bg-muted";

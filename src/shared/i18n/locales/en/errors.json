@@ -18,6 +18,8 @@
     "TEAM_NOT_FOUND": "This team was not found.",
     "TEAM_UNAVAILABLE": "This team just filled up or is resting. Choose another team.",
     "USER_NOT_FOUND": "This user could not be found.",
-    "CANNOT_BAN_ADMIN": "Admin accounts cannot be blocked or unblocked."
+    "CANNOT_BAN_ADMIN": "Admin accounts cannot be blocked or unblocked.",
+    "WRONG_PASSWORD": "Your current password is not right.",
+    "SAME_PASSWORD": "The new password must differ from the current one."
   }
 }
