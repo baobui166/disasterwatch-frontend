@@ -16,8 +16,9 @@ export const router = createBrowserRouter([
     hydrateFallbackElement: <div className="min-h-dvh bg-background" />,
     lazy: () => import("@/pages/home").then((m) => ({ Component: m.HomePage })),
   },
-  // Help requests, full screen with their own bars, so no MainLayout:
-  // sending one on a map like the home page, and following the ones sent.
+  // Help requests and the account page, full screen with their own bars, so
+  // no MainLayout: sending a request on a map like the home page, following
+  // the ones sent, and the profile.
   // A guest is sent to sign in and brought back here.
   {
     element: <RequireAuth />,
@@ -30,6 +31,10 @@ export const router = createBrowserRouter([
       {
         path: "requests/:requestId?",
         lazy: () => import("@/pages/my-requests").then((m) => ({ Component: m.MyRequestsPage })),
+      },
+      {
+        path: "me",
+        lazy: () => import("@/pages/me").then((m) => ({ Component: m.MePage })),
       },
       // The coordinators' dashboard, full screen with its own bar.
       {
@@ -83,15 +88,6 @@ export const router = createBrowserRouter([
     element: <MainLayout />,
     hydrateFallbackElement: <div className="min-h-dvh" />,
     children: [
-      {
-        element: <RequireAuth />,
-        children: [
-          {
-            path: "me",
-            lazy: () => import("@/pages/me").then((m) => ({ Component: m.MePage })),
-          },
-        ],
-      },
       {
         path: "*",
         lazy: () => import("@/pages/not-found").then((m) => ({ Component: m.NotFoundPage })),

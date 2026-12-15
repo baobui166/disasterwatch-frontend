@@ -11,8 +11,15 @@ import { LANGUAGES } from "@/shared/i18n";
 // roles of a menu. The choice is remembered (see shared/i18n). `short` shows
 // only the code (VI) on the button, for the map's floating bar where the app
 // name needs the room, as a round pill (a lighter pane in the phone's clear
-// glass bar, clear glass of its own on a wide screen).
-export function LanguageSwitcher({ short = false }: { short?: boolean }) {
+// glass bar, clear glass of its own on a wide screen). `className` replaces
+// that look, for a bar of another kind.
+export function LanguageSwitcher({
+  short = false,
+  className,
+}: {
+  short?: boolean;
+  className?: string;
+}) {
   const { t, i18n } = useTranslation();
   const current = i18n.resolvedLanguage ?? LANGUAGES[0];
 
@@ -23,9 +30,10 @@ export function LanguageSwitcher({ short = false }: { short?: boolean }) {
         aria-label={`${t("language.label")}: ${short ? current.toUpperCase() : t(`language.${current}`)}`}
         className={cn(
           "group flex shrink-0 items-center gap-1 rounded-full font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring",
-          short
-            ? "h-10 pr-2.5 pl-3.5 text-[13px] max-md:glass-clear-pane md:glass-clear md:h-11 md:pr-3 md:pl-4"
-            : "h-11 border bg-card px-3 text-sm",
+          className ??
+            (short
+              ? "h-10 pr-2.5 pl-3.5 text-[13px] max-md:glass-clear-pane md:glass-clear md:h-11 md:pr-3 md:pl-4"
+              : "h-11 border bg-card px-3 text-sm"),
         )}
       >
         {short ? current.toUpperCase() : t(`language.${current}`)}

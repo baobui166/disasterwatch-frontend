@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { type HelpRequest, isOpen, StatusBadge } from "@/entities/help-request";
 import { CancelRequest } from "@/features/cancel-help-request";
 import { cn, formatVnPhone } from "@/shared/lib";
-import { MiniMap } from "./MiniMap";
+import { StaticMap } from "@/widgets/disaster-map";
 import { Timeline } from "./Timeline";
 
 // One request in full: the team that will call (once verified), who needs
@@ -33,7 +33,9 @@ export function RequestDetail({
         <div className="grid grid-cols-[20px_1fr_auto] items-center gap-3 rounded-xl border border-primary bg-[#f1f7f3] px-3.5 py-3 shadow-[inset_0_0_0_1px_var(--primary)]">
           <UsersRound aria-hidden className="size-5 text-primary" strokeWidth={1.75} />
           <p className="min-w-0 text-sm">
-            <span className="block font-medium">{t("mine.teamWillCall", { team: request.team.name })}</span>
+            <span className="block font-medium">
+              {t("mine.teamWillCall", { team: request.team.name })}
+            </span>
             <span className="text-[13px] text-muted-foreground tabular-nums">
               {t("mine.teamFrom", { phone: formatVnPhone(request.team.leaderPhone) })}
             </span>
@@ -55,7 +57,10 @@ export function RequestDetail({
             {formatVnPhone(request.contactPhone)}
           </a>
         </Fact>
-        <Fact label={t("mine.urgency")} className={request.urgency === "high" ? "text-destructive" : undefined}>
+        <Fact
+          label={t("mine.urgency")}
+          className={request.urgency === "high" ? "text-destructive" : undefined}
+        >
           {t(`urgency.${request.urgency}`)}
         </Fact>
       </dl>
@@ -64,9 +69,10 @@ export function RequestDetail({
         {request.description}
       </p>
 
-      <MiniMap
+      <StaticMap
         location={request.location}
         label={t("mine.place", { coords: `${lat.toFixed(4)}, ${lng.toFixed(4)}` })}
+        className="h-32 shrink-0 rounded-xl xl:h-44"
       />
 
       <h3 className="pt-1 text-[13px] text-muted-foreground">{t("mine.progress")}</h3>

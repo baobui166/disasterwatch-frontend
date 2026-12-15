@@ -20,5 +20,7 @@ test("the timeline always has the time", () => {
 
 test("the first of a month still knows yesterday", () => {
   const first = new Date(2026, 11, 1, 8, 0);
-  expect(shortWhen(new Date(2026, 10, 30, 22, 0).toISOString(), "vi", words, first)).toBe("hôm qua");
+  expect(shortWhen(new Date(2026, 10, 30, 22, 0).toISOString(), "vi", words, first)).toBe(
+    "hôm qua",
+  );
 });

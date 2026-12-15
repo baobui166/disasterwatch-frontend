@@ -4,4 +4,4 @@ export { getMe } from "./api/getMe";
 export type { AdminUser, BanBody, UserListParams } from "./api/adminUsers";
 export { getUsers, setUserBan } from "./api/adminUsers";
 export { adminUserKeys, useAdminUsers } from "./model/adminQueries";
-export { UserCard } from "./ui/UserCard";
+export { initialOf, initialsOf } from "./lib/initials";

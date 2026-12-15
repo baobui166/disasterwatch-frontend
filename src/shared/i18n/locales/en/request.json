@@ -108,7 +108,8 @@
     },
     "teamWillCall": "{{team}} will call",
     "teamFrom": "Keep your phone on: the team calls from {{phone}}",
-    "callTeam": "Call {{team}}"
+    "callTeam": "Call {{team}}",
+    "back": "Back"
   },
   "cancel": {
     "action": "Cancel request",

@@ -1,4 +1,4 @@
-// The same rule the backend enforces on sign-up (backend
+// The same rule the backend enforces on sign-up and on a password change (backend
 // src/validations/auth.validation.ts, passwordIssue): change both together.
 // Returns an i18n key in the `auth` namespace, or null when the password is fine.
 export function passwordIssue(

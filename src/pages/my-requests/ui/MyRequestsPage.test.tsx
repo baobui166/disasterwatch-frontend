@@ -10,8 +10,8 @@ import { setUserId } from "@/shared/session";
 import { MyRequestsPage } from "./MyRequestsPage";
 
 // Leaflet needs a real browser; the page test only needs to know it is there.
-vi.mock("./MiniMap", () => ({
-  MiniMap: ({ label }: { label: string }) => <div role="img" aria-label={label} />,
+vi.mock("@/widgets/disaster-map", () => ({
+  StaticMap: ({ label }: { label: string }) => <div role="img" aria-label={label} />,
 }));
 
 beforeAll(async () => {
@@ -66,7 +66,8 @@ const REQUESTS = [
   }),
 ];
 
-const renderAt = (path: string, requests = REQUESTS) => {
+// `before`: pages opened earlier in the app, in order.
+const renderAt = (path: string, requests = REQUESTS, before: string[] = []) => {
   vi.spyOn(api, "get").mockResolvedValue({ requests, openLimit: 5 });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(
@@ -74,8 +75,9 @@ const renderAt = (path: string, requests = REQUESTS) => {
       { path: "/requests/:requestId?", element: <MyRequestsPage /> },
       { path: "/requests/new", element: <p>trang gửi</p> },
       { path: "/", element: <p>bản đồ</p> },
+      { path: "/me", element: <p>trang tài khoản</p> },
     ],
-    { initialEntries: [path] },
+    { initialEntries: [...before, path], initialIndex: before.length },
   );
   render(
     <QueryClientProvider client={client}>
@@ -136,4 +138,17 @@ test("with no request yet, the page offers the first one", async () => {
     "href",
     "/requests/new",
   );
+});
+
+test("back returns to the page before, such as the account page", async () => {
+  renderAt("/requests", REQUESTS, ["/me"]);
+  const user = userEvent.setup();
+
+  await user.click(await screen.findByRole("link", { name: "Quay lại" }));
+  expect(await screen.findByText("trang tài khoản")).toBeInTheDocument();
+});
+
+test("opened straight from a link, back goes to the map", async () => {
+  renderAt("/requests");
+  expect(await screen.findByRole("link", { name: "Về bản đồ" })).toHaveAttribute("href", "/");
 });

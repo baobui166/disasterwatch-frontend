@@ -17,11 +17,42 @@
     "en": "English"
   },
   "me": {
-    "title": "Tài khoản của bạn",
-    "name": "Họ tên",
-    "email": "Email",
-    "phone": "Số điện thoại",
-    "noPhone": "Chưa có"
+    "title": "Hồ sơ",
+    "subtitle": "Họ tên và số điện thoại đội cứu hộ dùng để gọi lại bạn",
+    "contact": "Thông tin liên hệ",
+    "password": "Mật khẩu",
+    "nav": {
+      "label": "Tài khoản",
+      "account": "Tài khoản",
+      "profile": "Hồ sơ",
+      "security": "Bảo mật",
+      "support": "Hỗ trợ",
+      "requests": "Yêu cầu"
+    },
+    "role": {
+      "citizen": "Người dân",
+      "volunteer": "Tình nguyện viên",
+      "admin": "Điều phối viên"
+    },
+    "preview": {
+      "title": "Đội cứu hộ thấy bạn thế này",
+      "what": "{{category}} · Khẩn cấp {{urgency}}",
+      "sample": "Nhu cầu · Mức khẩn cấp",
+      "place": "Vị trí bạn chọn khi gửi",
+      "caption": "Mỗi yêu cầu bạn gửi hiện trên bảng điều phối như thẻ này, kèm vị trí bạn chọn"
+    },
+    "recent": {
+      "title": "Yêu cầu gần đây",
+      "all": "Xem tất cả",
+      "request": "Yêu cầu",
+      "sentAt": "Gửi lúc",
+      "team": "Đội",
+      "status": "Trạng thái",
+      "urgency": "Khẩn cấp {{level}}",
+      "noTeam": "Chưa có đội",
+      "empty": "Bạn chưa gửi yêu cầu hỗ trợ nào",
+      "send": "Gửi yêu cầu hỗ trợ"
+    }
   },
   "notFound": {
     "title": "Không tìm thấy trang",

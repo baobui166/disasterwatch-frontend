@@ -25,3 +25,4 @@ export { Disclaimer } from "./disclaimer";
 export { Switch } from "./switch";
 export { Popover, PopoverContent, PopoverTrigger } from "./popover";
 export { Kbd } from "./kbd";
+export { Panel } from "./panel";

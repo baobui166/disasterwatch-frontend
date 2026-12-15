@@ -18,6 +18,8 @@
     "TEAM_NOT_FOUND": "Không tìm thấy đội này.",
     "TEAM_UNAVAILABLE": "Đội này vừa đủ việc hoặc đã tạm nghỉ. Hãy chọn đội khác.",
     "USER_NOT_FOUND": "Không tìm thấy người dùng này.",
-    "CANNOT_BAN_ADMIN": "Không thể khoá hoặc mở khoá tài khoản admin."
+    "CANNOT_BAN_ADMIN": "Không thể khoá hoặc mở khoá tài khoản admin.",
+    "WRONG_PASSWORD": "Mật khẩu hiện tại không đúng.",
+    "SAME_PASSWORD": "Mật khẩu mới phải khác mật khẩu hiện tại."
   }
 }
