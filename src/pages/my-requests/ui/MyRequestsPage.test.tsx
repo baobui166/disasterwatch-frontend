@@ -10,8 +10,8 @@ import { setUserId } from "@/shared/session";
 import { MyRequestsPage } from "./MyRequestsPage";
 
 // Leaflet needs a real browser; the page test only needs to know it is there.
-vi.mock("./MiniMap", () => ({
-  MiniMap: ({ label }: { label: string }) => <div role="img" aria-label={label} />,
+vi.mock("@/widgets/disaster-map", () => ({
+  StaticMap: ({ label }: { label: string }) => <div role="img" aria-label={label} />,
 }));
 
 beforeAll(async () => {

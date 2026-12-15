@@ -1,15 +1,24 @@
 import { MapContainer } from "react-leaflet";
-import type { HelpRequest } from "@/entities/help-request";
-import { BaseLayers, PlacePin } from "@/widgets/disaster-map";
+import { cn } from "@/shared/lib";
+import { BaseLayers } from "./BaseLayers";
+import { PlacePin } from "./PlacePin";
 
 // Streets around the house, close enough to recognise it.
 const ZOOM = 16;
 
-// Where the request is, as a still picture of the map: it does not move, so
-// it never catches a scroll meant for the page.
-export function MiniMap({ location, label }: { location: HelpRequest["location"]; label: string }) {
+// A place as a still picture of the map, with its pin: it does not move, so
+// it never catches a scroll meant for the page. `className` sizes it.
+export function StaticMap({
+  location,
+  label,
+  className,
+}: {
+  location: { lat: number; lng: number };
+  label: string;
+  className?: string;
+}) {
   return (
-    <div role="img" aria-label={label} className="relative h-32 shrink-0 overflow-hidden rounded-xl xl:h-44">
+    <div role="img" aria-label={label} className={cn("relative overflow-hidden", className)}>
       <MapContainer
         key={`${location.lat},${location.lng}`}
         className="dw-map h-full w-full"

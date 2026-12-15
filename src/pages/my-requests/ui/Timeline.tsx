@@ -5,7 +5,13 @@ import { cn } from "@/shared/lib";
 import { stampWhen } from "../lib/when";
 
 type Item =
-  | { kind: "done"; status: HelpRequest["status"]; reason: string | null; at: string; last: boolean }
+  | {
+      kind: "done";
+      status: HelpRequest["status"];
+      reason: string | null;
+      at: string;
+      last: boolean;
+    }
   | { kind: "todo"; status: HelpRequest["status"] };
 
 // Every change of status, oldest first, a refusal with its reason; while the
@@ -46,9 +52,18 @@ export function Timeline({ request }: { request: HelpRequest }) {
                 "grid size-5 place-items-center rounded-full",
                 item.kind === "todo" && "border-2 border-input bg-card",
                 item.kind === "done" && !item.last && "bg-primary/12 text-primary",
-                item.kind === "done" && item.last && !stopped && "bg-primary text-primary-foreground",
-                item.kind === "done" && item.last && item.status === "rejected" && "bg-destructive/10 text-destructive",
-                item.kind === "done" && item.last && item.status === "cancelled" && "bg-muted text-muted-foreground",
+                item.kind === "done" &&
+                  item.last &&
+                  !stopped &&
+                  "bg-primary text-primary-foreground",
+                item.kind === "done" &&
+                  item.last &&
+                  item.status === "rejected" &&
+                  "bg-destructive/10 text-destructive",
+                item.kind === "done" &&
+                  item.last &&
+                  item.status === "cancelled" &&
+                  "bg-muted text-muted-foreground",
               )}
             >
               {item.kind === "done" &&
@@ -73,9 +88,7 @@ export function Timeline({ request }: { request: HelpRequest }) {
                   <p className="text-[13px] text-muted-foreground tabular-nums">
                     {stampWhen(item.at, i18n.language, words)}
                   </p>
-                  {item.reason && (
-                    <p className="mt-1 text-sm">{t(`reason.${item.reason}`)}</p>
-                  )}
+                  {item.reason && <p className="mt-1 text-sm">{t(`reason.${item.reason}`)}</p>}
                 </>
               )}
             </div>

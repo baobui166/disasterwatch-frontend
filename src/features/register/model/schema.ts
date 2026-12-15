@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { LIMITS } from "@/shared/config";
-import { vnPhoneField } from "@/shared/lib";
-import { passwordIssue } from "./password";
+import { passwordIssue, vnPhoneField } from "@/shared/lib";
 
 // Same limits as the backend (core/limits.ts, validations/auth.validation.ts).
 // Messages are i18n keys in the `auth` namespace; the form translates them.
