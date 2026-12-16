@@ -72,5 +72,9 @@
   "field": {
     "showPassword": "Hiện mật khẩu"
   },
-  "or": "hoặc"
+  "or": "hoặc",
+  "update": {
+    "available": "Có bản mới của DisasterWatch",
+    "reload": "T\u1ea3i l\u1ea1i"
+  }
 }

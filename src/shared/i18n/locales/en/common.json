@@ -72,5 +72,9 @@
   "field": {
     "showPassword": "Show password"
   },
-  "or": "or"
+  "or": "or",
+  "update": {
+    "available": "A new version of DisasterWatch is ready",
+    "reload": "Reload"
+  }
 }

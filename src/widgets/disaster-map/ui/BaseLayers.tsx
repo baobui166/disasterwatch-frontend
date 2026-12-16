@@ -20,14 +20,25 @@ const NATIVE_MAX_ZOOM = 16;
 export function BaseLayers({ maxZoom = NATIVE_MAX_ZOOM }: { maxZoom?: number }) {
   return (
     <>
+      {/* crossOrigin: the service worker keeps viewed tiles for offline use, and
+          a tile fetched without CORS is stored as an opaque response that
+          Chrome counts as about 7 MB against the site's storage, enough to get
+          the whole site's data evicted, the SOS outbox with it. The tile
+          service must send CORS headers (Esri's do). */}
       <TileLayer
         url={BASEMAP_URL}
         attribution={ATTRIBUTION}
         maxNativeZoom={NATIVE_MAX_ZOOM}
         maxZoom={maxZoom}
+        crossOrigin
       />
       {BASEMAP_LABELS_URL && (
-        <TileLayer url={BASEMAP_LABELS_URL} maxNativeZoom={NATIVE_MAX_ZOOM} maxZoom={maxZoom} />
+        <TileLayer
+          url={BASEMAP_LABELS_URL}
+          maxNativeZoom={NATIVE_MAX_ZOOM}
+          maxZoom={maxZoom}
+          crossOrigin
+        />
       )}
       <Pane name={LABEL_PANE} style={{ zIndex: 450, pointerEvents: "none" }}>
         <SovereigntyLabels />

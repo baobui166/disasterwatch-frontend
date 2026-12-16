@@ -29,5 +29,7 @@ vi.mock("socket.io-client", () => {
 // Nor the pointer capture and scrolling Radix Select uses to open its list
 // and bring the chosen item into view.
 Element.prototype.hasPointerCapture ??= () => false;
+// Sonner captures the pointer when a toast is pressed (to swipe it away).
+Element.prototype.setPointerCapture ??= () => {};
 Element.prototype.releasePointerCapture ??= () => {};
 Element.prototype.scrollIntoView ??= () => {};
