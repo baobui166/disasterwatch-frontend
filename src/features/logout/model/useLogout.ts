@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { clearUserId } from "@/shared/session";
+import { clearUserId, clearUserStorage, getUserId } from "@/shared/session";
 import { logout } from "../api/logout";
 
 // Ends the session on the backend, then forgets it here whatever the answer:
@@ -11,7 +11,9 @@ export function useLogout() {
   return useMutation({
     mutationFn: logout,
     onSettled: () => {
+      const userId = getUserId();
       clearUserId("sign-out");
+      if (userId) clearUserStorage(userId);
       queryClient.clear();
     },
   });

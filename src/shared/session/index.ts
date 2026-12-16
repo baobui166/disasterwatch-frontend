@@ -7,3 +7,4 @@ export {
   useUserId,
 } from "./session";
 export type { SessionEnd } from "./session";
+export { clearUserStorage } from "./clearUserStorage";
