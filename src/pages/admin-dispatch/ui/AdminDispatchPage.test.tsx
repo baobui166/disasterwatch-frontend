@@ -37,6 +37,7 @@ const request = (over: Partial<AdminHelpRequest>): AdminHelpRequest => ({
   teamId: null,
   assignedAt: null,
   duplicateOf: null,
+  queuedAt: null,
   statusHistory: [{ status: "pending", reason: null, note: null, by: "u1", at: minutesAgo(5) }],
   createdAt: minutesAgo(5),
   updatedAt: minutesAgo(5),
@@ -44,12 +45,23 @@ const request = (over: Partial<AdminHelpRequest>): AdminHelpRequest => ({
 });
 
 const OPEN = [
-  request({ id: "flood", category: "evacuation", urgency: "high", contactName: "Lê Thị Hoa", createdAt: minutesAgo(40) }),
+  request({
+    id: "flood",
+    category: "evacuation",
+    urgency: "high",
+    contactName: "Lê Thị Hoa",
+    createdAt: minutesAgo(40),
+    // Send was pressed with no network; the request arrived later.
+    queuedAt: minutesAgo(70),
+  }),
   request({ id: "rice" }),
   request({ id: "checked", status: "verified", category: "medical" }),
 ];
 
-const detailOf = (req: AdminHelpRequest, role: "citizen" | "admin" = "citizen"): AdminRequestDetail => ({
+const detailOf = (
+  req: AdminHelpRequest,
+  role: "citizen" | "admin" = "citizen",
+): AdminRequestDetail => ({
   request: req,
   sender: {
     id: "u1",
@@ -70,7 +82,10 @@ const renderAt = (path: string, senderRole: "citizen" | "admin" = "citizen") => 
     if (url === "/admin/help-requests") return { requests: OPEN, truncated: false };
     if (url === "/admin/teams") return { teams: [] };
     const id = url.split("/").at(-1);
-    return detailOf(OPEN.find((r) => r.id === id)!, senderRole);
+    return detailOf(
+      OPEN.find((r) => r.id === id)!,
+      senderRole,
+    );
   });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(
@@ -106,10 +121,15 @@ test("opening a request shows its facts, sender and the decision", async () => {
 
   const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
   expect(await within(panel).findByText("Khẩn cấp cao")).toBeInTheDocument();
-  expect(within(panel).getByRole("link", { name: /0912 345 678/ })).toHaveAttribute("href", "tel:0912345678");
+  expect(within(panel).getByRole("link", { name: /0912 345 678/ })).toHaveAttribute(
+    "href",
+    "tel:0912345678",
+  );
   expect(within(panel).getByText("3 yêu cầu · 1 bị từ chối")).toBeInTheDocument();
   expect(within(panel).getByText("Chưa có đội phù hợp")).toBeInTheDocument();
-  expect(within(panel).getByRole("button", { name: /Xác minh, chưa giao đội/ })).toBeInTheDocument();
+  expect(
+    within(panel).getByRole("button", { name: /Xác minh, chưa giao đội/ }),
+  ).toBeInTheDocument();
 });
 
 test("the sender can be blocked from the request", async () => {
@@ -119,7 +139,9 @@ test("the sender can be blocked from the request", async () => {
 
   await user.click(await within(panel).findByRole("button", { name: "Khoá" }));
 
-  expect(await screen.findByRole("dialog", { name: "Khoá tài khoản Lê Thị Hoa?" })).toBeInTheDocument();
+  expect(
+    await screen.findByRole("dialog", { name: "Khoá tài khoản Lê Thị Hoa?" }),
+  ).toBeInTheDocument();
 });
 
 test("an admin who sent a request cannot be blocked from it", async () => {
@@ -157,4 +179,29 @@ test("Esc in the refusal leaves the refusal only, after a reason was picked", as
   expect(within(panel).queryByRole("button", { name: "Từ chối yêu cầu" })).not.toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Yêu cầu đang xử lý" })).toBeInTheDocument();
   expect(within(panel).getByText("Khẩn cấp cao")).toBeInTheDocument();
+});
+
+test("a request sent while offline is marked in the queue and says when Send was pressed", async () => {
+  renderAt("/admin/requests");
+  const user = userEvent.setup();
+  const queue = await screen.findByRole("region", { name: "Hàng chờ" });
+  const high = await within(queue).findByRole("region", { name: "Khẩn cấp cao" });
+  expect(within(high).getByRole("img", { name: "Gửi lúc mất mạng" })).toBeInTheDocument();
+
+  await user.click(within(high).getByRole("button", { name: /Sơ tán/ }));
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+  expect(await within(panel).findByText(/^Bấm gửi lúc .+, khi đang mất mạng$/)).toBeInTheDocument();
+});
+
+test("a request sent online has no offline mark", async () => {
+  renderAt("/admin/requests");
+  const user = userEvent.setup();
+  const queue = await screen.findByRole("region", { name: "Hàng chờ" });
+  const medium = await within(queue).findByRole("region", { name: "Trung bình" });
+  expect(within(medium).queryByRole("img", { name: "Gửi lúc mất mạng" })).not.toBeInTheDocument();
+
+  await user.click(within(medium).getByRole("button", { name: /Lương thực/ }));
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+  await within(panel).findByText("3 yêu cầu · 1 bị từ chối");
+  expect(within(panel).queryByText(/khi đang mất mạng/)).not.toBeInTheDocument();
 });

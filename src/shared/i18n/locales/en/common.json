@@ -72,5 +72,18 @@
   "field": {
     "showPassword": "Show password"
   },
-  "or": "or"
+  "or": "or",
+  "update": {
+    "available": "A new version of DisasterWatch is ready",
+    "reload": "Reload"
+  },
+  "offline": {
+    "banner": "Offline · data from {{time}}",
+    "bannerNoData": "Offline · no data on this device yet",
+    "pending_one": "{{count}} request waiting to be sent",
+    "pending_other": "{{count}} requests waiting to be sent"
+  },
+  "install": {
+    "hint": "Add DisasterWatch to your home screen to use it without a network."
+  }
 }

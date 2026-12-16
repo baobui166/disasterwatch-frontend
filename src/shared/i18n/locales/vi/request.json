@@ -109,7 +109,9 @@
     "teamWillCall": "{{team}} sẽ liên hệ",
     "teamFrom": "Giữ máy, đội gọi từ số {{phone}}",
     "callTeam": "Gọi {{team}}",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "queued": "Đang chờ gửi",
+    "waiting": "Chưa gửi được"
   },
   "cancel": {
     "action": "Huỷ yêu cầu",
@@ -127,5 +129,40 @@
     "incorrect": "Thông tin không chính xác",
     "out_of_area": "Ngoài khu vực đội cứu trợ hoạt động",
     "helped_elsewhere": "Đã được hỗ trợ từ nguồn khác"
+  },
+  "outbox": {
+    "sentToast": "Đã gửi yêu cầu bấm lúc {{time}}",
+    "refused": {
+      "limit": "Yêu cầu bấm lúc {{time}} không gửi được: bạn đã có {{limit}} yêu cầu đang mở.",
+      "limitUnknown": "Yêu cầu bấm lúc {{time}} không gửi được: bạn đã đủ số yêu cầu đang mở.",
+      "invalid": "Yêu cầu bấm lúc {{time}} không gửi được. Nội dung đã về bản nháp để bạn sửa rồi gửi lại.",
+      "blocked": "Yêu cầu bấm lúc {{time}} không gửi được: {{reason}}",
+      "fix": "Sửa"
+    }
+  },
+  "queued": {
+    "title": "Đã lưu yêu cầu, chưa gửi được",
+    "body": "App sẽ tự gửi khi có mạng. Giữ app mở để gửi sớm nhất.",
+    "pressedAt": "Bấm gửi lúc {{time}}",
+    "urgent": "Nguy hiểm đến tính mạng thì đừng chờ mạng, gọi",
+    "edit": "Sửa",
+    "cancel": "Huỷ yêu cầu",
+    "cancelTitle": "Huỷ yêu cầu chưa gửi?",
+    "cancelConfirm": "Yêu cầu này chưa tới đội điều phối. Huỷ thì app sẽ không gửi nữa.",
+    "cancelConfirmArrived": "Yêu cầu có thể đã tới đội điều phối. App sẽ huỷ nó khi có mạng.",
+    "confirmCancel": "Huỷ yêu cầu chưa gửi",
+    "willCancel": "Sẽ huỷ khi có mạng",
+    "mayHaveArrived": "Yêu cầu có thể đã tới. App sẽ kiểm tra khi có mạng.",
+    "cancelled": "Đã huỷ yêu cầu chưa gửi",
+    "editTooLate": "Yêu cầu này đã được gửi đi nên không sửa được nữa. Xem trong Yêu cầu của tôi.",
+    "left": "Yêu cầu đã rời hàng chờ. Xem kết quả trong Yêu cầu của tôi."
+  },
+  "draft": {
+    "stale": "Bản nháp từ {{time}}. Kiểm tra lại thông tin trước khi gửi.",
+    "clear": "Xoá nháp"
+  },
+  "offline": {
+    "gps": "Vị trí theo GPS, sai số khoảng {{meters}} m",
+    "needGps": "Bật định vị để gửi khi mất mạng"
   }
 }

@@ -10,8 +10,10 @@ import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { useDocumentTitle } from "@/shared/lib";
 import { AccountMenu } from "@/widgets/header";
+import { OfflineBanner } from "@/widgets/offline-banner";
 import { AccountSidebar, AccountTabs } from "./AccountNav";
 import { DispatchPreview } from "./DispatchPreview";
+import { InstallHint } from "./InstallHint";
 import { RecentRequests } from "./RecentRequests";
 
 // The account page (docs/design/me-page-v5.html): the name and phone number
@@ -49,6 +51,7 @@ export function MePage() {
         <AccountMenu buttonClassName="size-9 md:hidden" />
       </header>
       <AccountTabs openCount={openCount} />
+      <OfflineBanner className="mx-auto mt-3" />
 
       <div className="flex flex-1">
         <AccountSidebar user={user} openCount={openCount} />
@@ -78,6 +81,7 @@ export function MePage() {
               </p>
             )}
 
+            <InstallHint className="xl:col-span-2" />
             <LogoutButton className="h-11 px-1 font-medium text-foreground/75 md:hidden" />
           </div>
         </main>

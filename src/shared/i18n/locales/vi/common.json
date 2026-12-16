@@ -72,5 +72,17 @@
   "field": {
     "showPassword": "Hiện mật khẩu"
   },
-  "or": "hoặc"
+  "or": "hoặc",
+  "update": {
+    "available": "Có bản mới của DisasterWatch",
+    "reload": "Tải lại"
+  },
+  "offline": {
+    "banner": "Đang mất mạng · dữ liệu lúc {{time}}",
+    "bannerNoData": "Đang mất mạng · chưa có dữ liệu trên máy",
+    "pending": "{{count}} yêu cầu đang chờ gửi"
+  },
+  "install": {
+    "hint": "Thêm DisasterWatch vào màn hình chính để dùng được khi mất mạng."
+  }
 }

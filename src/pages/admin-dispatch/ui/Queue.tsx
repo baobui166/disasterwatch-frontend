@@ -1,3 +1,4 @@
+import { WifiOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   type AdminHelpRequest,
@@ -78,10 +79,22 @@ export function Queue(props: Props) {
             sel ? "bg-[#f1f7f3] shadow-[inset_0_0_0_1px_var(--primary)]" : "hover:bg-muted",
           )}
         >
-          <Icon aria-hidden className={cn("size-[18px]", sel ? "text-primary" : "text-muted-foreground")} />
+          <Icon
+            aria-hidden
+            className={cn("size-[18px]", sel ? "text-primary" : "text-muted-foreground")}
+          />
           <span className="min-w-0">
             <span className="block truncate text-sm font-medium">
               {t(`request:category.${r.category}`)}
+              {r.queuedAt && (
+                <WifiOff
+                  role="img"
+                  aria-label={t("queue.queuedOffline")}
+                  className="ml-1.5 inline size-3.5 align-[-2px] text-muted-foreground"
+                >
+                  <title>{t("queue.queuedOffline")}</title>
+                </WifiOff>
+              )}
               {r.urgency === "high" && tab !== "pending" && (
                 <span className="font-normal text-destructive"> · {t("queue.high")}</span>
               )}
@@ -126,11 +139,18 @@ export function Queue(props: Props) {
       <div className="grid gap-3 border-b border-border px-4 pt-4 pb-3">
         <p className="flex flex-wrap gap-x-3 gap-y-1 text-[13px] whitespace-nowrap text-muted-foreground">
           <span>
-            <b className="mr-0.5 text-[15px] font-semibold text-foreground tabular-nums">{counts.pending}</b>
+            <b className="mr-0.5 text-[15px] font-semibold text-foreground tabular-nums">
+              {counts.pending}
+            </b>
             {t("queue.pending")}
           </span>
           <span>
-            <b className={cn("mr-0.5 text-[15px] font-semibold tabular-nums", counts.high ? "text-destructive" : "text-foreground")}>
+            <b
+              className={cn(
+                "mr-0.5 text-[15px] font-semibold tabular-nums",
+                counts.high ? "text-destructive" : "text-foreground",
+              )}
+            >
               {counts.high}
             </b>
             {t("queue.high")}
@@ -150,7 +170,11 @@ export function Queue(props: Props) {
           )}
         </p>
 
-        <div role="tablist" aria-label={t("queue.label")} className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1">
+        <div
+          role="tablist"
+          aria-label={t("queue.label")}
+          className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1"
+        >
           {(["pending", "verified", "closed"] as const).map((key) => (
             <button
               key={key}
@@ -160,7 +184,9 @@ export function Queue(props: Props) {
               onClick={() => props.onTab(key)}
               className={cn(
                 "flex h-8 items-center justify-center gap-1 rounded-lg px-1 text-[13px] whitespace-nowrap outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
-                tab === key ? "bg-card font-medium text-foreground shadow-sm" : "text-muted-foreground",
+                tab === key
+                  ? "bg-card font-medium text-foreground shadow-sm"
+                  : "text-muted-foreground",
               )}
             >
               {t(`queue.tabs.${key}`)}
@@ -239,7 +265,10 @@ export function Queue(props: Props) {
         )}
         {groups.map((group) =>
           group.requests.length === 0 ? null : (
-            <section key={group.key} aria-label={group.key === "all" ? undefined : t(`queue.group.${group.key}`)}>
+            <section
+              key={group.key}
+              aria-label={group.key === "all" ? undefined : t(`queue.group.${group.key}`)}
+            >
               {group.key !== "all" && (
                 <h3 className="mx-3 mt-4 mb-1 flex justify-between text-xs font-medium text-muted-foreground first:mt-2">
                   <span>{t(`queue.group.${group.key}`)}</span>

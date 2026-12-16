@@ -5,6 +5,7 @@ export type {
   NewHelpRequest,
   RejectReason,
   RequestStatus,
+  SendHelpRequestBody,
   Urgency,
 } from "./model/types";
 export {
@@ -22,6 +23,17 @@ export type { AdminRequestDetail, StatusChangeBody, TeamOption } from "./api/adm
 export { assignRequestTeam, changeRequestStatus } from "./api/adminRequests";
 export type { AdminStats, StatsBucket, StatsRange } from "./api/adminStats";
 export { helpRequestKeys, putMyRequest, useMyRequests } from "./model/queries";
+export type { OutboxItem } from "./model/outbox";
+export {
+  addToOutbox,
+  cancelOutboxItem,
+  mayHaveArrived,
+  readOutbox,
+  removeFromOutbox,
+  subscribeOutbox,
+  updateOutboxItem,
+  useOutbox,
+} from "./model/outbox";
 export {
   adminRequestKeys,
   prefetchAdminRequest,

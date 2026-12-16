@@ -49,7 +49,7 @@ npm run dev            # http://localhost:5173
 | Lệnh | Việc làm |
 | --- | --- |
 | `npm run dev` | Chạy bản phát triển, tự tải lại khi sửa code. |
-| `npm test` | Chạy test (259 test). |
+| `npm test` | Chạy test (358 test). |
 | `npm run lint` / `npm run lint:fsd` | ESLint / Steiger: kiểm tra quy tắc các tầng FSD. |
 | `npm run build` | Kiểm tra kiểu rồi build ra `dist/`. |
 | `npm run format` | Prettier. |
@@ -142,6 +142,38 @@ Trang chủ là bản đồ thiên tai, đọc dữ liệu từ API `/events` c�
 - **Bản đồ nền:** đọc từ `VITE_BASEMAP_URL` và `VITE_BASEMAP_LABELS_URL`. Mặc định là Esri Light Gray Canvas công khai, dùng khi phát triển.
   - **Trước khi chạy thật:** đổi sang dịch vụ có key (ArcGIS Location Platform), rồi phóng tới Hoàng Sa và Trường Sa kiểm tra nhãn. Bản đồ không bao giờ được ghi tên nước khác cho hai quần đảo này (ví dụ "Sansha 三沙市"). Các nền dựa trên OpenStreetMap như Stadia, OpenFreeMap, CARTO ghi như vậy, nên không dùng.
   - Nhãn "Quần đảo Hoàng Sa (Việt Nam)", "Quần đảo Trường Sa (Việt Nam)" và "Biển Đông" do app tự vẽ (`widgets/disaster-map/lib/view.ts`).
+
+## PWA và offline
+
+App cài được lên màn hình chính và vẫn dùng được khi mất mạng.
+
+- **Service worker** (`vite-plugin-pwa`, cấu hình trong `vite.config.ts`):
+  - Lưu sẵn toàn bộ app (HTML, JS, CSS), nên mở lại được khi không có mạng.
+  - Ảnh nền bản đồ được cache khi đã xem (`basemap-tiles`, tối đa 1000 ô, 30 ngày).
+  - Có bản mới thì hiện thông báo "Có bản mới" với nút Tải lại. App không tự tải lại giữa chừng.
+- **Dữ liệu lần cuối:**
+  - TanStack Query lưu vào `localStorage` (khoá `dw.queries`): tài khoản, "Yêu cầu của tôi", danh sách sự kiện và giờ đồng bộ.
+  - Giữ tối đa 7 ngày, chỉ khôi phục cho cùng bản build và cùng tài khoản (`src/app/usePersistQueries.ts`).
+  - Lần tải lại thất bại khi mất mạng không xoá dữ liệu đã lưu.
+- **Banner mất mạng** (`widgets/offline-banner`): "Đang mất mạng · dữ liệu lúc HH:MM", kèm số yêu cầu đang chờ gửi. Hiện trên mọi trang.
+- **Hàng chờ gửi** (`entities/help-request/model/outbox.ts`, khoá `dw.outbox.<userId>`):
+  - Bấm Gửi lúc mất mạng thì yêu cầu được lưu lại. App tự gửi khi có mạng: khi có sự kiện `online`, khi mở lại app, và thử lại sau 15 giây, nhân đôi tới tối đa 5 phút.
+  - Mỗi mục có `clientRequestId`, nên server không tạo trùng dù một yêu cầu được gửi nhiều lần.
+  - `queuedAt` là lúc bấm Gửi. Admin thấy dòng "Bấm gửi lúc …, khi đang mất mạng".
+  - Sửa được khi chưa thử gửi lần nào; huỷ được lúc nào cũng được. Đăng xuất hỏi trước, vì đăng xuất xoá hàng chờ.
+- **Bản nháp** (`features/send-help-request/model/draft.ts`, khoá `dw.sosDraft.<userId>`):
+  - Form tự lưu khi gõ.
+  - Bản nháp **không bao giờ** tự gửi. Nháp cũ hơn 30 phút thì form nhắc kiểm tra lại.
+- **Khi mất mạng**, nút Gửi chỉ bật khi có vị trí GPS: bản đồ có thể chưa tải xong, nên ghim tay có thể sai chỗ.
+
+**Thử offline:** service worker tắt khi `npm run dev`. Dùng bản build:
+
+```bash
+npm run build
+npm run preview -- --port 5173   # cổng 5173 để backend nhận (ALLOWED_ORIGINS)
+```
+
+Mở app một lần khi có mạng. Sau đó tắt mạng trong DevTools (Network → Offline) rồi tải lại trang.
 
 ## Thêm một module mới
 

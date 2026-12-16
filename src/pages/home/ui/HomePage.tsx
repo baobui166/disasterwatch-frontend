@@ -18,6 +18,7 @@ import { DisasterMap, MapLegend } from "@/widgets/disaster-map";
 import { EventSheet } from "@/widgets/event-sheet";
 import { Header } from "@/widgets/header";
 import { MapDashboard } from "@/widgets/map-dashboard";
+import { OfflineBanner } from "@/widgets/offline-banner";
 
 // From this width the page takes the reference's desktop layout: the filters
 // in the top bar, a row of cards along the bottom, the list behind a pill on the right.
@@ -99,6 +100,8 @@ export function HomePage() {
         }
       />
 
+      {wide && <OfflineBanner className="absolute top-[88px] left-5 z-[1000]" />}
+
       {wide ? (
         <>
           {/* Bottom left: the alert scale stacked on the cards (the reference's
@@ -132,6 +135,7 @@ export function HomePage() {
           {/* Data status and the alert scale, under the filters. Only the
               panels take taps; the map gets the rest. */}
           <div className="pointer-events-none absolute inset-x-0 top-[124px] z-[1000] grid gap-2 [&>*]:pointer-events-auto">
+            <OfflineBanner className="ml-3 justify-self-start" />
             <div className="flex flex-wrap items-center gap-2 justify-self-start px-3">
               <SyncStatusChip />
               <LocateButton status={location.status} onLocate={location.locate} />

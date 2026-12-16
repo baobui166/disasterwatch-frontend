@@ -43,7 +43,10 @@ const request = (over: Partial<AdminHelpRequest> = {}): AdminHelpRequest => ({
   teamId: null,
   assignedAt: null,
   duplicateOf: null,
-  statusHistory: [{ status: "pending", reason: null, note: null, by: "u1", at: "2026-12-08T00:00:00Z" }],
+  queuedAt: null,
+  statusHistory: [
+    { status: "pending", reason: null, note: null, by: "u1", at: "2026-12-08T00:00:00Z" },
+  ],
   createdAt: "2026-12-08T00:00:00Z",
   updatedAt: "2026-12-08T00:00:00Z",
   ...over,
@@ -106,7 +109,9 @@ test("verifies with the team the system chose, and the internal note", async () 
 });
 
 test("another team can be picked before verifying", async () => {
-  const patch = vi.spyOn(api, "patch").mockResolvedValue({ request: request({ status: "verified" }) });
+  const patch = vi
+    .spyOn(api, "patch")
+    .mockResolvedValue({ request: request({ status: "verified" }) });
   renderReview();
   const user = userEvent.setup();
 
@@ -144,7 +149,9 @@ test("a team busy with another request is shown as busy and cannot be picked", a
 });
 
 test("refusing asks for a reason and shows the sentence the sender will read", async () => {
-  const patch = vi.spyOn(api, "patch").mockResolvedValue({ request: request({ status: "rejected" }) });
+  const patch = vi
+    .spyOn(api, "patch")
+    .mockResolvedValue({ request: request({ status: "rejected" }) });
   renderReview();
   const user = userEvent.setup();
 
@@ -194,7 +201,9 @@ test("a verified request changes team at once, and is marked done", async () => 
 
 test("verifying twice in a row sends the change once", async () => {
   let answer: (value: unknown) => void = () => {};
-  const patch = vi.spyOn(api, "patch").mockReturnValue(new Promise((resolve) => (answer = resolve)));
+  const patch = vi
+    .spyOn(api, "patch")
+    .mockReturnValue(new Promise((resolve) => (answer = resolve)));
   renderReview();
   const user = userEvent.setup();
   const verify = await screen.findByRole("button", { name: /Xác minh, giao đội/ });

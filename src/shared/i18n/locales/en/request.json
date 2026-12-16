@@ -109,7 +109,9 @@
     "teamWillCall": "{{team}} will call",
     "teamFrom": "Keep your phone on: the team calls from {{phone}}",
     "callTeam": "Call {{team}}",
-    "back": "Back"
+    "back": "Back",
+    "queued": "Waiting to be sent",
+    "waiting": "Not sent yet"
   },
   "cancel": {
     "action": "Cancel request",
@@ -127,5 +129,40 @@
     "incorrect": "The information was not correct",
     "out_of_area": "Outside the area the relief teams cover",
     "helped_elsewhere": "Already helped by someone else"
+  },
+  "outbox": {
+    "sentToast": "Sent the request you made at {{time}}",
+    "refused": {
+      "limit": "The request sent at {{time}} did not go through: you already have {{limit}} open requests.",
+      "limitUnknown": "The request sent at {{time}} did not go through: you already have the most open requests allowed.",
+      "invalid": "The request sent at {{time}} did not go through. It is back in your draft to fix and send again.",
+      "blocked": "The request sent at {{time}} did not go through: {{reason}}",
+      "fix": "Fix"
+    }
+  },
+  "queued": {
+    "title": "Request saved, not sent yet",
+    "body": "The app will send it when there is a network. Keep the app open to send it soonest.",
+    "pressedAt": "Sent at {{time}}",
+    "urgent": "If a life is in danger, don't wait for a network: call",
+    "edit": "Edit",
+    "cancel": "Cancel request",
+    "cancelTitle": "Cancel the unsent request?",
+    "cancelConfirm": "This request has not reached the coordinators. Cancelled, the app will not send it.",
+    "cancelConfirmArrived": "This request may have reached the coordinators. The app will cancel it when there is a network.",
+    "confirmCancel": "Cancel unsent request",
+    "willCancel": "Will be cancelled when there is a network",
+    "mayHaveArrived": "The request may have arrived. The app will check when there is a network.",
+    "cancelled": "Unsent request cancelled",
+    "editTooLate": "This request has already gone out and can no longer be edited. See it in My requests.",
+    "left": "The request has left the outbox. See what became of it in My requests."
+  },
+  "draft": {
+    "stale": "Draft from {{time}}. Check the details before sending.",
+    "clear": "Clear draft"
+  },
+  "offline": {
+    "gps": "Location from GPS, accurate to about {{meters}} m",
+    "needGps": "Turn on location to send while offline"
   }
 }

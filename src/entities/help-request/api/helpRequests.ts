@@ -1,7 +1,9 @@
 import { api } from "@/shared/api";
-import type { HelpRequest, NewHelpRequest } from "../model/types";
+import type { HelpRequest, SendHelpRequestBody } from "../model/types";
 
-export const createHelpRequest = (body: NewHelpRequest) =>
+// 201 for a new request; 200 with the stored one when this clientRequestId
+// was already received (a resend after a lost answer).
+export const createHelpRequest = (body: SendHelpRequestBody) =>
   api.post<{ request: HelpRequest }>("/help-requests", body);
 
 // The account's own requests, newest first, and how many may be open at once.

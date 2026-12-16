@@ -19,6 +19,7 @@ const request = (over: Partial<AdminHelpRequest>): AdminHelpRequest => ({
   teamId: null,
   assignedAt: null,
   duplicateOf: null,
+  queuedAt: null,
   statusHistory: [],
   createdAt: minutesAgo(10),
   updatedAt: minutesAgo(10),
@@ -85,6 +86,16 @@ test("filters by need, urgency and the part of the map in view", () => {
   expect(matches(r, none, null)).toBe(true);
   expect(matches(r, { ...none, category: "food" }, null)).toBe(false);
   expect(matches(r, { ...none, urgency: "high" }, null)).toBe(true);
-  expect(matches(r, none, [[16, 107], [17, 108]])).toBe(true);
-  expect(matches(r, none, [[10, 105], [11, 106]])).toBe(false);
+  expect(
+    matches(r, none, [
+      [16, 107],
+      [17, 108],
+    ]),
+  ).toBe(true);
+  expect(
+    matches(r, none, [
+      [10, 105],
+      [11, 106],
+    ]),
+  ).toBe(false);
 });
