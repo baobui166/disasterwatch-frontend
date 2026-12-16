@@ -127,5 +127,8 @@
     "incorrect": "The information was not correct",
     "out_of_area": "Outside the area the relief teams cover",
     "helped_elsewhere": "Already helped by someone else"
+  },
+  "outbox": {
+    "sentToast": "Sent the request you made at {{time}}"
   }
 }

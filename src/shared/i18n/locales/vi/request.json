@@ -127,5 +127,8 @@
     "incorrect": "Thông tin không chính xác",
     "out_of_area": "Ngoài khu vực đội cứu trợ hoạt động",
     "helped_elsewhere": "Đã được hỗ trợ từ nguồn khác"
+  },
+  "outbox": {
+    "sentToast": "Đã gửi yêu cầu bấm lúc {{time}}"
   }
 }

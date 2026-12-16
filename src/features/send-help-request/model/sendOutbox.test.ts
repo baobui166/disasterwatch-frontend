@@ -1,0 +1,255 @@
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import {
+  addToOutbox,
+  cancelHelpRequest,
+  createHelpRequest,
+  getMyRequests,
+  type HelpRequest,
+  type NewHelpRequest,
+  readOutbox,
+  removeFromOutbox,
+  updateOutboxItem,
+} from "@/entities/help-request";
+import { ApiError } from "@/shared/api";
+import { readDraft } from "./draft";
+import { flushOutbox, sendOutboxItem, subscribeSendResults } from "./sendOutbox";
+
+vi.mock("@/entities/help-request", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/entities/help-request")>()),
+  createHelpRequest: vi.fn(),
+  getMyRequests: vi.fn(),
+  cancelHelpRequest: vi.fn(),
+}));
+
+const create = vi.mocked(createHelpRequest);
+const mine = vi.mocked(getMyRequests);
+const cancel = vi.mocked(cancelHelpRequest);
+
+const BODY: NewHelpRequest = {
+  category: "medical",
+  urgency: "high",
+  description: "Bà ngoại bị ngã",
+  contactName: "Trần Thị Mai",
+  contactPhone: "0912345678",
+  location: { lat: 16.4637, lng: 107.5909 },
+};
+
+const stored = (over: Partial<HelpRequest> = {}): HelpRequest => ({
+  id: "r1",
+  ...BODY,
+  status: "pending",
+  rejectReason: null,
+  clientRequestId: null,
+  team: null,
+  statusHistory: [],
+  createdAt: "2026-12-16T03:00:00Z",
+  updatedAt: "2026-12-16T03:00:00Z",
+  ...over,
+});
+
+const fail = (status: number, code?: string, details?: Record<string, unknown>) =>
+  new ApiError({ status, message: "x", code, details });
+
+const online = (value: boolean) => vi.spyOn(navigator, "onLine", "get").mockReturnValue(value);
+
+beforeEach(() => {
+  online(true);
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  create.mockReset();
+  mine.mockReset();
+  cancel.mockReset();
+  for (const user of ["u1", "u2"])
+    for (const item of readOutbox(user)) removeFromOutbox(user, item.clientRequestId);
+  window.localStorage.clear();
+});
+
+test.each([
+  ["201", () => create.mockResolvedValue({ request: stored() }), { kind: "sent" }, false],
+  ["network failure", () => create.mockRejectedValue(fail(0)), { kind: "retry" }, true],
+  ["503", () => create.mockRejectedValue(fail(503)), { kind: "retry" }, true],
+  [
+    "409 open limit",
+    () => create.mockRejectedValue(fail(409, "OPEN_REQUESTS_LIMIT", { limit: 5 })),
+    { kind: "limit", limit: 5 },
+    false,
+  ],
+  ["400", () => create.mockRejectedValue(fail(400)), { kind: "invalid" }, false],
+  ["403", () => create.mockRejectedValue(fail(403)), { kind: "blocked" }, false],
+  ["401", () => create.mockRejectedValue(fail(401)), { kind: "session-ended" }, true],
+])("%s", async (_name, answer, expected, kept) => {
+  answer();
+  const item = addToOutbox("u1", BODY);
+
+  const result = await sendOutboxItem("u1", item);
+
+  expect(result).toMatchObject(expected);
+  expect(readOutbox("u1").length).toBe(kept ? 1 : 0);
+  if (kept) expect(readOutbox("u1")[0].attempts).toBe(1);
+});
+
+test("a retry keeps the error for the item", async () => {
+  create.mockRejectedValue(fail(0));
+  const item = addToOutbox("u1", BODY);
+  await sendOutboxItem("u1", item);
+  expect(readOutbox("u1")[0].lastError).toBe("x");
+});
+
+test("a 400 puts the body back into the draft", async () => {
+  create.mockRejectedValue(fail(400));
+  const item = addToOutbox("u1", BODY);
+  await sendOutboxItem("u1", item);
+  const { location, ...values } = BODY;
+  expect(readDraft("u1")).toMatchObject({ values, location });
+});
+
+test("attempts is saved before the API is called", async () => {
+  let seen = -1;
+  create.mockImplementation(async () => {
+    seen = readOutbox("u1")[0].attempts;
+    return { request: stored() };
+  });
+  await sendOutboxItem("u1", addToOutbox("u1", BODY));
+  expect(seen).toBe(1);
+});
+
+test("the body sent carries clientRequestId and queuedAt", async () => {
+  create.mockResolvedValue({ request: stored() });
+  const item = addToOutbox("u1", BODY, new Date("2026-12-16T03:00:00Z"));
+  await sendOutboxItem("u1", item);
+  expect(create).toHaveBeenCalledWith({
+    ...BODY,
+    clientRequestId: item.clientRequestId,
+    queuedAt: "2026-12-16T03:00:00.000Z",
+  });
+});
+
+test("flush stops at the first retry and keeps the rest in order", async () => {
+  const a = addToOutbox("u1", BODY);
+  const b = addToOutbox("u1", { ...BODY, description: "second" });
+  create.mockRejectedValue(fail(0));
+  const results: string[] = [];
+
+  await flushOutbox("u1", (item, result) => results.push(`${item.clientRequestId}:${result.kind}`));
+
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(results).toEqual([`${a.clientRequestId}:retry`]);
+  expect(readOutbox("u1").map((i) => i.clientRequestId)).toEqual([
+    a.clientRequestId,
+    b.clientRequestId,
+  ]);
+});
+
+test("flush sends every item when all go through, and tells the subscribers", async () => {
+  addToOutbox("u1", BODY);
+  addToOutbox("u1", BODY);
+  create.mockResolvedValue({ request: stored() });
+  const heard = vi.fn();
+  const stop = subscribeSendResults(heard);
+
+  await flushOutbox("u1");
+  stop();
+
+  expect(create).toHaveBeenCalledTimes(2);
+  expect(readOutbox("u1")).toEqual([]);
+  expect(heard).toHaveBeenCalledTimes(2);
+  expect(heard.mock.calls[0][0]).toBe("u1");
+  expect(heard.mock.calls[0][2]).toMatchObject({ kind: "sent" });
+});
+
+test("does nothing while offline", async () => {
+  online(false);
+  addToOutbox("u1", BODY);
+  await flushOutbox("u1");
+  expect(create).not.toHaveBeenCalled();
+  expect(readOutbox("u1")).toHaveLength(1);
+});
+
+test("a cancel before any try just drops the item, no API call", async () => {
+  const item = addToOutbox("u1", BODY);
+  updateOutboxItem("u1", item.clientRequestId, { cancelRequested: true });
+
+  await flushOutbox("u1");
+
+  expect(readOutbox("u1")).toEqual([]);
+  expect(create).not.toHaveBeenCalled();
+  expect(mine).not.toHaveBeenCalled();
+});
+
+test("a cancel after a try cancels the request on the server when it arrived", async () => {
+  const item = addToOutbox("u1", BODY);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockResolvedValue({
+    requests: [stored({ id: "r9", clientRequestId: item.clientRequestId })],
+    openLimit: 5,
+  });
+  cancel.mockResolvedValue({ request: stored({ id: "r9", status: "cancelled" }) });
+
+  await flushOutbox("u1");
+
+  expect(cancel).toHaveBeenCalledWith("r9");
+  expect(readOutbox("u1")).toEqual([]);
+  expect(create).not.toHaveBeenCalled();
+});
+
+test("a cancel after a try drops the item when it never arrived", async () => {
+  const item = addToOutbox("u1", BODY);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockResolvedValue({
+    requests: [stored({ id: "r9", clientRequestId: "other" })],
+    openLimit: 5,
+  });
+
+  await flushOutbox("u1");
+
+  expect(cancel).not.toHaveBeenCalled();
+  expect(readOutbox("u1")).toEqual([]);
+});
+
+test("a cancel that cannot reach the server keeps the item", async () => {
+  const item = addToOutbox("u1", BODY);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockRejectedValue(fail(0));
+
+  await flushOutbox("u1");
+
+  expect(readOutbox("u1")).toHaveLength(1);
+});
+
+test("two flushes at once send each item once", async () => {
+  // Web Locks as the browser gives them: one holder at a time, in order.
+  let queue = Promise.resolve<unknown>(undefined);
+  Object.defineProperty(navigator, "locks", {
+    configurable: true,
+    value: {
+      request: (_name: string, work: () => Promise<unknown>) => {
+        const run = queue.then(work);
+        queue = run.catch(() => undefined);
+        return run;
+      },
+    },
+  });
+  addToOutbox("u1", BODY);
+  create.mockImplementation(
+    () => new Promise((resolve) => setTimeout(() => resolve({ request: stored() }), 20)),
+  );
+
+  await Promise.all([flushOutbox("u1"), flushOutbox("u1")]);
+
+  expect(create).toHaveBeenCalledTimes(1);
+  delete (navigator as { locks?: unknown }).locks;
+});
+
+test("only the signed-in user's outbox is flushed", async () => {
+  addToOutbox("u1", BODY);
+  const mineItem = addToOutbox("u2", BODY);
+  create.mockResolvedValue({ request: stored() });
+
+  await flushOutbox("u2");
+
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(create.mock.calls[0][0].clientRequestId).toBe(mineItem.clientRequestId);
+  expect(readOutbox("u1")).toHaveLength(1);
+});
