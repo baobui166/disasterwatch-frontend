@@ -11,6 +11,7 @@ import {
   readOutbox,
   removeFromOutbox,
 } from "@/entities/help-request";
+import { ApiError } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import { clearUserId, setUserId } from "@/shared/session";
 import { flushOutbox, type SendResult } from "./sendOutbox";
@@ -26,7 +27,7 @@ vi.mock("./sendOutbox", () => ({
     return () => listeners.delete(listener);
   },
 }));
-vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn() }) }));
+vi.mock("sonner", () => ({ toast: Object.assign(vi.fn(), { success: vi.fn(), error: vi.fn() }) }));
 
 const flush = vi.mocked(flushOutbox);
 
@@ -52,6 +53,7 @@ afterEach(() => {
   vi.useRealTimers();
   flush.mockClear();
   vi.mocked(toast.success).mockClear();
+  vi.mocked(toast.error).mockClear();
   for (const item of readOutbox("u1")) removeFromOutbox("u1", item.clientRequestId);
   clearUserId();
   window.history.pushState({}, "", "/");
@@ -164,4 +166,51 @@ test("no toast on the send page, which shows the outcome itself", () => {
   start();
   emitSent();
   expect(toast.success).not.toHaveBeenCalled();
+});
+
+function emit(result: (item: OutboxItem) => SendResult) {
+  const item = addToOutbox("u1", BODY, new Date(2026, 11, 16, 9, 5));
+  act(() => listeners.forEach((listener) => listener("u1", item, result(item))));
+}
+
+// A request the person believes is on its way must not vanish without a word.
+test("refused for the open limit away from the send page: a toast that stays", () => {
+  window.history.pushState({}, "", "/requests");
+  const { invalidate } = start();
+  emit(() => ({ kind: "limit", limit: 5 }));
+  expect(toast.error).toHaveBeenCalledWith(
+    "Yêu cầu bấm lúc 09:05 không gửi được: bạn đã có 5 yêu cầu đang mở.",
+    expect.objectContaining({ duration: Infinity }),
+  );
+  expect(invalidate).toHaveBeenCalledWith({ queryKey: ["help-requests", "mine"] });
+});
+
+test("refused as invalid: back in the draft, with a way to fix it", () => {
+  window.history.pushState({}, "", "/requests");
+  start();
+  emit(() => ({ kind: "invalid", error: new ApiError({ status: 400, message: "bad" }) }));
+  expect(toast.error).toHaveBeenCalledWith(
+    "Yêu cầu bấm lúc 09:05 không gửi được. Nội dung đã về bản nháp để bạn sửa rồi gửi lại.",
+    expect.objectContaining({
+      duration: Infinity,
+      action: expect.objectContaining({ label: "Sửa" }),
+    }),
+  );
+});
+
+test("refused because the account is blocked: says why", () => {
+  window.history.pushState({}, "", "/");
+  start();
+  emit(() => ({ kind: "blocked", error: new ApiError({ status: 403, message: "blocked" }) }));
+  expect(toast.error).toHaveBeenCalledWith(
+    expect.stringMatching(/^Yêu cầu bấm lúc 09:05 không gửi được: .+/),
+    expect.objectContaining({ duration: Infinity }),
+  );
+});
+
+test("no refusal toast on the send page, which shows the outcome itself", () => {
+  window.history.pushState({}, "", "/requests/new");
+  start();
+  emit(() => ({ kind: "limit", limit: 5 }));
+  expect(toast.error).not.toHaveBeenCalled();
 });

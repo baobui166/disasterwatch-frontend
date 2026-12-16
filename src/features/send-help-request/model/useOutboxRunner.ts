@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { helpRequestKeys, useOutbox } from "@/entities/help-request";
 import { userKeys } from "@/entities/user";
 import { ROUTES } from "@/shared/config";
+import { errorMessage } from "@/shared/i18n";
 import { useUserId } from "@/shared/session";
 import { flushOutbox, subscribeSendResults } from "./sendOutbox";
 
@@ -67,17 +68,43 @@ export function useOutboxRunner(): void {
   useEffect(
     () =>
       subscribeSendResults((_userId, item, result) => {
-        if (result.kind !== "sent") return;
+        // Still waiting: nothing to say yet.
+        if (result.kind === "retry" || result.kind === "session-ended") return;
         void queryClient.invalidateQueries({ queryKey: helpRequestKeys.mine });
         // The account keeps the phone number of its first request.
-        void queryClient.invalidateQueries({ queryKey: userKeys.me });
+        if (result.kind === "sent") void queryClient.invalidateQueries({ queryKey: userKeys.me });
         // The send page shows the outcome itself.
         if (window.location.pathname === ROUTES.newRequest) return;
         const time = new Date(item.queuedAt).toLocaleTimeString(i18n.language, {
           hour: "2-digit",
           minute: "2-digit",
         });
-        toast.success(t("outbox.sentToast", { time }));
+        if (result.kind === "sent") {
+          toast.success(t("outbox.sentToast", { time }));
+          return;
+        }
+        // Refused: the item is gone from the outbox, and the person still
+        // thinks it is on its way. The toast stays until they close it.
+        const stays = { id: `refused-${item.clientRequestId}`, duration: Infinity };
+        if (result.kind === "invalid") {
+          toast.error(t("outbox.refused.invalid", { time }), {
+            ...stays,
+            action: {
+              label: t("outbox.refused.fix"),
+              onClick: () => window.location.assign(ROUTES.newRequest),
+            },
+          });
+        } else if (result.kind === "limit") {
+          const text = Number.isFinite(result.limit)
+            ? t("outbox.refused.limit", { time, limit: result.limit })
+            : t("outbox.refused.limitUnknown", { time });
+          toast.error(text, { ...stays, closeButton: true });
+        } else {
+          toast.error(t("outbox.refused.blocked", { time, reason: errorMessage(result.error) }), {
+            ...stays,
+            closeButton: true,
+          });
+        }
       }),
     [queryClient, t, i18n],
   );

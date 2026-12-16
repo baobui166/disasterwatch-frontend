@@ -131,7 +131,14 @@
     "helped_elsewhere": "Đã được hỗ trợ từ nguồn khác"
   },
   "outbox": {
-    "sentToast": "Đã gửi yêu cầu bấm lúc {{time}}"
+    "sentToast": "Đã gửi yêu cầu bấm lúc {{time}}",
+    "refused": {
+      "limit": "Yêu cầu bấm lúc {{time}} không gửi được: bạn đã có {{limit}} yêu cầu đang mở.",
+      "limitUnknown": "Yêu cầu bấm lúc {{time}} không gửi được: bạn đã đủ số yêu cầu đang mở.",
+      "invalid": "Yêu cầu bấm lúc {{time}} không gửi được. Nội dung đã về bản nháp để bạn sửa rồi gửi lại.",
+      "blocked": "Yêu cầu bấm lúc {{time}} không gửi được: {{reason}}",
+      "fix": "Sửa"
+    }
   },
   "queued": {
     "title": "Đã lưu yêu cầu, chưa gửi được",

@@ -131,7 +131,14 @@
     "helped_elsewhere": "Already helped by someone else"
   },
   "outbox": {
-    "sentToast": "Sent the request you made at {{time}}"
+    "sentToast": "Sent the request you made at {{time}}",
+    "refused": {
+      "limit": "The request sent at {{time}} did not go through: you already have {{limit}} open requests.",
+      "limitUnknown": "The request sent at {{time}} did not go through: you already have the most open requests allowed.",
+      "invalid": "The request sent at {{time}} did not go through. It is back in your draft to fix and send again.",
+      "blocked": "The request sent at {{time}} did not go through: {{reason}}",
+      "fix": "Fix"
+    }
   },
   "queued": {
     "title": "Request saved, not sent yet",
