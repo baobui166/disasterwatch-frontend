@@ -8,11 +8,14 @@ import {
   isOpen,
   useLiveMyRequests,
   useMyRequests,
+  useOutbox,
 } from "@/entities/help-request";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
+import { useUserId } from "@/shared/session";
 import { buttonVariants } from "@/shared/ui";
+import { QueuedCard } from "./QueuedCard";
 import { RequestCard } from "./RequestCard";
 import { RequestDetail } from "./RequestDetail";
 
@@ -41,6 +44,8 @@ export function MyRequestsPage() {
   const location = useLocation();
   const navigate = useNavigate();
   const mine = useMyRequests();
+  const userId = useUserId();
+  const queued = useOutbox(userId);
 
   const [flashId, setFlashId] = useState<string | null>(null);
   useEffect(() => {
@@ -91,14 +96,29 @@ export function MyRequestsPage() {
     { key: "closed", items: closed },
   ] as const;
 
+  // Requests still on this device, above everything the server has: they
+  // show even when the server cannot be reached.
+  const waitingHere = userId && queued.length > 0 && (
+    <section aria-labelledby="requests-queued" className="grid gap-2">
+      <h2 id="requests-queued" className="text-[13px] text-muted-foreground">
+        {t("mine.waiting")}
+      </h2>
+      {queued.map((item) => (
+        <QueuedCard key={item.clientRequestId} item={item} userId={userId} />
+      ))}
+    </section>
+  );
+
   let list: React.ReactNode;
-  if (waiting) {
+  if (waiting && !waitingHere) {
     list = <div className={cn(COLUMN, "px-4 py-6 xl:px-5")}>{waiting}</div>;
-  } else if (requests.length === 0) {
+  } else if (requests.length === 0 && !waitingHere) {
     list = <Empty />;
   } else {
     list = (
       <div className={cn(COLUMN, "grid gap-2 px-4 pt-4 pb-24 md:pt-6 xl:px-5 xl:pt-5")}>
+        {waitingHere}
+        {waiting && <div className="pt-4">{waiting}</div>}
         {groups.map(
           ({ key, items }) =>
             items.length > 0 && (
@@ -158,7 +178,7 @@ export function MyRequestsPage() {
   // the app, it goes to the list on a phone showing one request, else home.
   const canGoBack = location.key !== "default";
   const backTo = !wide && requestId ? ROUTES.myRequests : ROUTES.home;
-  const hasList = requests.length > 0;
+  const hasList = requests.length > 0 || queued.length > 0;
 
   return (
     <div className="flex h-dvh flex-col bg-card">
@@ -179,7 +199,7 @@ export function MyRequestsPage() {
             <ChevronLeft aria-hidden className="size-5" />
           </Link>
           <h1 className="flex-1 truncate text-[17px] font-semibold">{t("mine.title")}</h1>
-          {hasList && (
+          {requests.length > 0 && (
             <span className="flex items-center gap-1.5 text-[13px] text-muted-foreground">
               <span aria-hidden className="size-2 rounded-full bg-primary" />
               {t("mine.live")}

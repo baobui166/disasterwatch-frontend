@@ -8,6 +8,7 @@ import {
   type HelpRequest,
   readOutbox,
   removeFromOutbox,
+  updateOutboxItem,
 } from "@/entities/help-request";
 import { flushOutbox } from "@/features/send-help-request";
 import { api, ApiError } from "@/shared/api";
@@ -87,7 +88,7 @@ const request = (over: Partial<HelpRequest> = {}): HelpRequest => ({
   ...over,
 });
 
-function open({ me = true, open: openCount = 0 } = {}) {
+function open({ me = true, open: openCount = 0, path = "/requests/new" } = {}) {
   const client = new QueryClient({
     defaultOptions: { queries: { staleTime: Infinity, retry: false } },
   });
@@ -104,7 +105,7 @@ function open({ me = true, open: openCount = 0 } = {}) {
   });
   render(
     <QueryClientProvider client={client}>
-      <MemoryRouter initialEntries={["/requests/new"]}>
+      <MemoryRouter initialEntries={[path]}>
         <NewRequestPage />
       </MemoryRouter>
     </QueryClientProvider>,
@@ -219,4 +220,30 @@ test("cancelling on the queued screen drops an item never tried", async () => {
 
   expect(readOutbox("u1")).toEqual([]);
   expect(await screen.findByText("Đã huỷ yêu cầu chưa gửi")).toBeInTheDocument();
+});
+
+const QUEUED = {
+  category: "food",
+  urgency: "low",
+  description: "Hết gạo",
+  contactName: "Nguyễn Văn An",
+  contactPhone: "0905123456",
+  location: PLACE,
+} as const;
+
+test("?edit= opens the form on that waiting request, even at the open limit", async () => {
+  const item = addToOutbox("u1", QUEUED);
+  open({ open: 4, path: `/requests/new?edit=${item.clientRequestId}` });
+
+  expect(await screen.findByLabelText("Mô tả")).toHaveValue("Hết gạo");
+  expect(screen.queryByText(/yêu cầu chưa xong/)).not.toBeInTheDocument();
+});
+
+test("?edit= with a request that was already tried opens an empty form", async () => {
+  const item = addToOutbox("u1", QUEUED);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1 });
+  open({ path: `/requests/new?edit=${item.clientRequestId}` });
+
+  await toForm();
+  expect(screen.getByLabelText("Mô tả")).toHaveValue("");
 });

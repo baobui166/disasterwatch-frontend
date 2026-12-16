@@ -109,7 +109,9 @@
     "teamWillCall": "{{team}} sẽ liên hệ",
     "teamFrom": "Giữ máy, đội gọi từ số {{phone}}",
     "callTeam": "Gọi {{team}}",
-    "back": "Quay lại"
+    "back": "Quay lại",
+    "queued": "Đang chờ gửi",
+    "waiting": "Chưa gửi được"
   },
   "cancel": {
     "action": "Huỷ yêu cầu",

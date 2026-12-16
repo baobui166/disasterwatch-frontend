@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, LocateFixed, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { isOpen, type OutboxItem, useMyRequests, useOutbox } from "@/entities/help-request";
 import { useMe } from "@/entities/user";
 import { useUserLocation } from "@/features/locate-user";
@@ -32,7 +32,15 @@ type Outcome =
 // asks whether the pin is on the right place, then rises to hold the form
 // while the map, still showing the pin, shrinks above it. On a wide screen the
 // sheet is a card on the left and the map with its pin takes the rest.
+// `?edit=<id>` opens the form on a request still waiting on the device; a new
+// id starts the page afresh.
 export function NewRequestPage() {
+  const [params] = useSearchParams();
+  const editId = params.get("edit");
+  return <NewRequest key={editId ?? ""} editId={editId} />;
+}
+
+function NewRequest({ editId }: { editId: string | null }) {
   const { t } = useTranslation("request");
   useDocumentTitle(t("title"));
   const wide = useMediaQuery(WIDE);
@@ -43,7 +51,12 @@ export function NewRequestPage() {
   const queued = useOutbox(userId);
   const location = useUserLocation({ precise: true });
 
-  const [step, setStep] = useState<"pin" | "form">("pin");
+  // Only a request never tried can still be changed: one that was tried may
+  // already be with the coordinators.
+  const [editing] = useState(() =>
+    queued.find((i) => i.clientRequestId === editId && i.attempts === 0 && !i.cancelRequested),
+  );
+  const [step, setStep] = useState<"pin" | "form">(editing ? "form" : "pin");
   const [pin, setPin] = useState<{ place: LatLng; zoom: number } | null>(null);
   const [outcome, setOutcome] = useState<Outcome>(null);
 
@@ -63,8 +76,11 @@ export function NewRequestPage() {
     goToMine.current = false;
   }, [location.position]);
 
-  // A draft opens the map where its pin was, rather than waiting for the GPS.
-  const [draftPlace] = useState(() => (userId ? (readDraft(userId)?.location ?? null) : null));
+  // A draft, or the request being changed, opens the map where its pin was,
+  // rather than waiting for the GPS.
+  const [draftPlace] = useState(() =>
+    editing ? editing.body.location : userId ? (readDraft(userId)?.location ?? null) : null,
+  );
   useEffect(() => {
     if (!draftPlace) return;
     dragged.current = true;
@@ -89,8 +105,11 @@ export function NewRequestPage() {
   const zoomIn = () => pin && mapRef.current?.goTo(pin.place, PIN_ZOOM);
 
   // --- What the panel shows ------------------------------------------------
-  // Requests waiting on the device count too: the server will see them.
-  const openCount = (mine.data?.requests.filter(isOpen).length ?? 0) + queued.length;
+  // Requests waiting on the device count too: the server will see them. The
+  // one being changed is already among them.
+  const openCount =
+    (mine.data?.requests.filter(isOpen).length ?? 0) +
+    queued.filter((i) => i.clientRequestId !== editing?.clientRequestId).length;
   const limit =
     outcome?.kind === "limit"
       ? outcome.limit
@@ -141,6 +160,7 @@ export function NewRequestPage() {
         // Offline with no saved account the fields start empty.
         defaults={{ contactName: user?.name ?? "", contactPhone: user?.phone ?? "" }}
         accountHasPhone={Boolean(user?.phone)}
+        editing={editing}
         header={
           <>
             <PlaceRow

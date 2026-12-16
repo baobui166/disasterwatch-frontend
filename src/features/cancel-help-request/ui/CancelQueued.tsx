@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cancelOutboxItem, mayHaveArrived, type OutboxItem } from "@/entities/help-request";
+import { cn } from "@/shared/lib";
 import {
   Button,
   Dialog,
@@ -18,10 +19,12 @@ export function CancelQueued({
   item,
   userId,
   onCancelled,
+  className,
 }: {
   item: OutboxItem;
   userId: string;
   onCancelled?: () => void;
+  className?: string;
 }) {
   const { t } = useTranslation("request");
   const [open, setOpen] = useState(false);
@@ -37,7 +40,10 @@ export function CancelQueued({
       <DialogTrigger asChild>
         <Button
           variant="outline"
-          className="h-12 w-full rounded-xl bg-card text-[15px] font-medium text-destructive hover:text-destructive"
+          className={cn(
+            "h-12 w-full rounded-xl bg-card text-[15px] font-medium text-destructive hover:text-destructive",
+            className,
+          )}
         >
           {t("queued.cancel")}
         </Button>

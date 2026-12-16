@@ -3,7 +3,13 @@ import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
-import type { HelpRequest } from "@/entities/help-request";
+import {
+  addToOutbox,
+  type HelpRequest,
+  readOutbox,
+  removeFromOutbox,
+  updateOutboxItem,
+} from "@/entities/help-request";
 import { api } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import { setUserId } from "@/shared/session";
@@ -21,6 +27,7 @@ beforeAll(async () => {
 
 afterEach(() => {
   vi.restoreAllMocks();
+  for (const item of readOutbox("u1")) removeFromOutbox("u1", item.clientRequestId);
 });
 
 const request = (over: Partial<HelpRequest>): HelpRequest => ({
@@ -152,4 +159,88 @@ test("back returns to the page before, such as the account page", async () => {
 test("opened straight from a link, back goes to the map", async () => {
   renderAt("/requests");
   expect(await screen.findByRole("link", { name: "Về bản đồ" })).toHaveAttribute("href", "/");
+});
+
+const QUEUED_BODY = {
+  category: "evacuation",
+  urgency: "high",
+  description: "Nước lên tới mái",
+  contactName: "Nguyễn Văn Bình",
+  contactPhone: "0912345678",
+  location: { lat: 16.4637, lng: 107.5909 },
+} as const;
+
+test("requests waiting on the device come first, marked as waiting to be sent", async () => {
+  addToOutbox("u1", QUEUED_BODY);
+  renderAt("/requests");
+
+  const waiting = await screen.findByRole("region", { name: "Chưa gửi được" });
+  expect(within(waiting).getByText("Đang chờ gửi")).toBeInTheDocument();
+  expect(within(waiting).getByText(/Sơ tán · Cao/)).toBeInTheDocument();
+  const regions = screen.getAllByRole("region").map((r) => r.getAttribute("aria-labelledby"));
+  expect(regions[0]).toBe("requests-queued");
+});
+
+test("a waiting request alone is a list, not the empty page", async () => {
+  addToOutbox("u1", QUEUED_BODY);
+  renderAt("/requests", []);
+
+  expect(await screen.findByText("Đang chờ gửi")).toBeInTheDocument();
+  expect(screen.queryByText("Bạn chưa gửi yêu cầu nào")).not.toBeInTheDocument();
+});
+
+test("a waiting request still shows when the server cannot be reached", async () => {
+  addToOutbox("u1", QUEUED_BODY);
+  vi.spyOn(api, "get").mockRejectedValue(new Error("offline"));
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const router = createMemoryRouter(
+    [{ path: "/requests/:requestId?", element: <MyRequestsPage /> }],
+    {
+      initialEntries: ["/requests"],
+    },
+  );
+  render(
+    <QueryClientProvider client={client}>
+      <RouterProvider router={router} />
+    </QueryClientProvider>,
+  );
+
+  expect(await screen.findByRole("alert")).toBeInTheDocument();
+  expect(screen.getByText("Đang chờ gửi")).toBeInTheDocument();
+});
+
+test("a waiting request never tried can be edited, and cancelled at once after asking", async () => {
+  const item = addToOutbox("u1", QUEUED_BODY);
+  renderAt("/requests");
+  const user = userEvent.setup();
+
+  const waiting = await screen.findByRole("region", { name: "Chưa gửi được" });
+  expect(within(waiting).getByRole("link", { name: "Sửa" })).toHaveAttribute(
+    "href",
+    `/requests/new?edit=${item.clientRequestId}`,
+  );
+  await user.click(within(waiting).getByRole("button", { name: "Huỷ yêu cầu" }));
+  await user.click(await screen.findByRole("button", { name: "Huỷ yêu cầu chưa gửi" }));
+
+  expect(readOutbox("u1")).toEqual([]);
+  expect(screen.queryByText("Đang chờ gửi")).not.toBeInTheDocument();
+});
+
+test("a waiting request that may have arrived cannot be edited; cancel marks it for later", async () => {
+  const item = addToOutbox("u1", QUEUED_BODY);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1 });
+  renderAt("/requests");
+  const user = userEvent.setup();
+
+  const waiting = await screen.findByRole("region", { name: "Chưa gửi được" });
+  expect(within(waiting).queryByRole("link", { name: "Sửa" })).not.toBeInTheDocument();
+  expect(
+    within(waiting).getByText("Yêu cầu có thể đã tới. App sẽ kiểm tra khi có mạng."),
+  ).toBeInTheDocument();
+  await user.click(within(waiting).getByRole("button", { name: "Huỷ yêu cầu" }));
+  await user.click(await screen.findByRole("button", { name: "Huỷ yêu cầu chưa gửi" }));
+
+  expect(readOutbox("u1")[0].cancelRequested).toBe(true);
+  expect(await within(waiting).findByText("Sẽ huỷ khi có mạng")).toBeInTheDocument();
+  expect(within(waiting).queryByRole("button", { name: "Huỷ yêu cầu" })).not.toBeInTheDocument();
 });

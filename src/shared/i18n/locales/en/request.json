@@ -109,7 +109,9 @@
     "teamWillCall": "{{team}} will call",
     "teamFrom": "Keep your phone on: the team calls from {{phone}}",
     "callTeam": "Call {{team}}",
-    "back": "Back"
+    "back": "Back",
+    "queued": "Waiting to be sent",
+    "waiting": "Not sent yet"
   },
   "cancel": {
     "action": "Cancel request",
