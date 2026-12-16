@@ -12,6 +12,7 @@ import { useDocumentTitle } from "@/shared/lib";
 import { AccountMenu } from "@/widgets/header";
 import { AccountSidebar, AccountTabs } from "./AccountNav";
 import { DispatchPreview } from "./DispatchPreview";
+import { InstallHint } from "./InstallHint";
 import { RecentRequests } from "./RecentRequests";
 
 // The account page (docs/design/me-page-v5.html): the name and phone number
@@ -78,6 +79,7 @@ export function MePage() {
               </p>
             )}
 
+            <InstallHint className="xl:col-span-2" />
             <LogoutButton className="h-11 px-1 font-medium text-foreground/75 md:hidden" />
           </div>
         </main>

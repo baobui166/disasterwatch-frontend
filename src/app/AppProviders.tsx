@@ -2,6 +2,7 @@ import { IsRestoringProvider, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { ReactNode } from "react";
 import "@/shared/i18n"; // sets up the languages before anything renders
+import { LogoutConfirm } from "@/features/logout";
 import { useUserId } from "@/shared/session";
 import { Toaster } from "@/shared/ui";
 import { queryClient } from "./queryClient";
@@ -16,6 +17,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <IsRestoringProvider value={isRestoring}>{children}</IsRestoringProvider>
       <Toaster />
       <UpdatePrompt />
+      <LogoutConfirm />
       {import.meta.env.DEV && <ReactQueryDevtools buttonPosition="bottom-left" />}
     </QueryClientProvider>
   );

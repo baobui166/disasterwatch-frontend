@@ -75,6 +75,14 @@
   "or": "hoặc",
   "update": {
     "available": "Có bản mới của DisasterWatch",
-    "reload": "T\u1ea3i l\u1ea1i"
+    "reload": "Tải lại"
+  },
+  "offline": {
+    "banner": "Đang mất mạng · dữ liệu lúc {{time}}",
+    "bannerNoData": "Đang mất mạng · chưa có dữ liệu trên máy",
+    "pending": "{{count}} yêu cầu đang chờ gửi"
+  },
+  "install": {
+    "hint": "Thêm DisasterWatch vào màn hình chính để dùng được khi mất mạng."
   }
 }
