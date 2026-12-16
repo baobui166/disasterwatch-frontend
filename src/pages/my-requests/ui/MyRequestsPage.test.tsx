@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
@@ -10,7 +10,7 @@ import {
   removeFromOutbox,
   updateOutboxItem,
 } from "@/entities/help-request";
-import { api } from "@/shared/api";
+import { api, ApiError } from "@/shared/api";
 import { i18n } from "@/shared/i18n";
 import { setUserId } from "@/shared/session";
 import { MyRequestsPage } from "./MyRequestsPage";
@@ -75,9 +75,20 @@ const REQUESTS = [
 ];
 
 // `before`: pages opened earlier in the app, in order.
-const renderAt = (path: string, requests = REQUESTS, before: string[] = []) => {
-  vi.spyOn(api, "get").mockResolvedValue({ requests, openLimit: 5 });
+const renderAt = (
+  path: string,
+  requests = REQUESTS,
+  before: string[] = [],
+  // Offline with the list saved on the device: the refresh fails.
+  saved = false,
+) => {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  if (saved) {
+    client.setQueryData(["help-requests", "mine"], { requests, openLimit: 5 }, { updatedAt: 1 });
+    vi.spyOn(api, "get").mockRejectedValue(new ApiError({ status: 0, message: "offline" }));
+  } else {
+    vi.spyOn(api, "get").mockResolvedValue({ requests, openLimit: 5 });
+  }
   const router = createMemoryRouter(
     [
       { path: "/requests/:requestId?", element: <MyRequestsPage /> },
@@ -249,4 +260,21 @@ test("offline, the page says so under its bar", async () => {
   vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
   renderAt("/requests");
   expect(await screen.findByText(/^Đang mất mạng ·/)).toBeInTheDocument();
+});
+
+test("offline, the requests saved on the device still show, said to be old", async () => {
+  renderAt("/requests", REQUESTS, [], true);
+  expect(await screen.findByRole("alert")).toHaveTextContent(/mạng/);
+  const open = screen.getByRole("region", { name: "Đang mở" });
+  expect(within(open).getByRole("link", { name: /Y tế/ })).toBeInTheDocument();
+});
+
+test("offline, a saved request still opens in full", async () => {
+  const id = REQUESTS.find((r) => r.category === "medical")!.id;
+  renderAt(`/requests/${id}`, REQUESTS, [], true);
+  await screen.findByRole("article", { name: "Y tế" });
+  // Still there once the refresh has failed.
+  await waitFor(() => expect(api.get).toHaveBeenCalled());
+  await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+  expect(screen.getByRole("article", { name: "Y tế" })).toBeInTheDocument();
 });

@@ -87,9 +87,17 @@ export function MyRequestsPage() {
   const showDetail = wide || requestId !== undefined;
   const showList = wide || requestId === undefined;
 
-  const waiting = (mine.isPending || mine.isError) && (
-    <p role={mine.isError ? "alert" : "status"} className="text-sm text-muted-foreground">
-      {mine.isError ? errorMessage(mine.error) : t("loading")}
+  // Nothing to show yet: loading, or it failed with no copy on the device.
+  const failed = mine.isError && !mine.data;
+  const waiting = (mine.isPending || failed) && (
+    <p role={failed ? "alert" : "status"} className="text-sm text-muted-foreground">
+      {failed ? errorMessage(mine.error) : t("loading")}
+    </p>
+  );
+  // A copy saved earlier, the refresh failed (offline): shown, said to be old.
+  const stale = mine.isError && mine.data && (
+    <p role="alert" className="text-sm text-muted-foreground">
+      {errorMessage(mine.error)}
     </p>
   );
   const groups = [
@@ -118,6 +126,7 @@ export function MyRequestsPage() {
   } else {
     list = (
       <div className={cn(COLUMN, "grid gap-2 px-4 pt-4 pb-24 md:pt-6 xl:px-5 xl:pt-5")}>
+        {stale}
         {waitingHere}
         {waiting && <div className="pt-4">{waiting}</div>}
         {groups.map(
