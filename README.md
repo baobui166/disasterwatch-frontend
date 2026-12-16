@@ -54,7 +54,7 @@ npm run dev            # http://localhost:5173
 | `npm run build` | Kiểm tra kiểu rồi build ra `dist/`. |
 | `npm run format` | Prettier. |
 
-**Bản Docker** (`Dockerfile`, `nginx.conf`): build với `VITE_API_URL=/api/v1`, rồi nginx phục vụ trang và chuyển `/api`, `/socket.io` sang service `backend`. File trong `/assets` được cache 1 năm, `index.html` luôn tải lại bản mới.
+**Bản Docker** (`Dockerfile`, `nginx.conf`): build với `VITE_API_URL=/api/v1`, rồi nginx phục vụ trang và chuyển `/api`, `/socket.io`, `/health` sang service `backend`. File trong `/assets` được cache 1 năm, `index.html` luôn tải lại bản mới. Build arg `VITE_BASEMAP_URL` và `VITE_BASEMAP_LABELS_URL` đổi bản đồ nền khi deploy (`docker-compose.prod.yml` của repo backend). Không truyền, hoặc để trống, thì dùng bản đồ Esri công khai.
 
 ## Cấu trúc: Feature-Sliced Design
 

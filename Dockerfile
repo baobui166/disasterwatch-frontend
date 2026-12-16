@@ -9,7 +9,14 @@ RUN npm ci
 COPY . .
 # A path: the API is on this same server, behind nginx (nginx.conf).
 ENV VITE_API_URL=/api/v1
-RUN npm run build
+# The keyed basemap for a deploy (the backend repo's docker-compose.prod.yml).
+# Not given or empty: Esri's public tiles, as in development. An empty labels
+# URL would otherwise mean "no labels layer" (src/shared/config/env.ts), so it
+# is dropped before the build.
+ARG VITE_BASEMAP_URL
+ARG VITE_BASEMAP_LABELS_URL
+RUN if [ -z "$VITE_BASEMAP_LABELS_URL" ]; then unset VITE_BASEMAP_LABELS_URL; fi; \
+    npm run build
 
 FROM nginx:1.27-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
