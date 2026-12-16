@@ -96,6 +96,16 @@ export function removeFromOutbox(userId: string, id: string): void {
   );
 }
 
+// The person cancels a waiting request. Never tried: it cannot be on the
+// server, so it goes at once. Tried: it may have arrived, so it is only
+// marked, and the runner cancels it on the server when it can.
+export function cancelOutboxItem(userId: string, id: string): void {
+  const item = readOutbox(userId).find((i) => i.clientRequestId === id);
+  if (!item) return;
+  if (mayHaveArrived(item)) updateOutboxItem(userId, id, { cancelRequested: true });
+  else removeFromOutbox(userId, id);
+}
+
 // Another tab changed an outbox (or cleared storage): tell this tab's readers.
 if (typeof window !== "undefined") {
   window.addEventListener("storage", (event) => {

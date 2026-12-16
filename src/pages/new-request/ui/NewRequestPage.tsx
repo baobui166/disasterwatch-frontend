@@ -2,16 +2,16 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { ChevronLeft, LocateFixed, MapPin } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { isOpen, useMyRequests } from "@/entities/help-request";
+import { isOpen, type OutboxItem, useMyRequests, useOutbox } from "@/entities/help-request";
 import { useMe } from "@/entities/user";
 import { useUserLocation } from "@/features/locate-user";
-import { HelpRequestForm } from "@/features/send-help-request";
+import { type FormOutcome, HelpRequestForm, readDraft } from "@/features/send-help-request";
 import { ROUTES } from "@/shared/config";
-import { errorMessage } from "@/shared/i18n";
-import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
+import { cn, useDocumentTitle, useMediaQuery, useOnline } from "@/shared/lib";
+import { useUserId } from "@/shared/session";
 import { Button, Disclaimer } from "@/shared/ui";
 import { formatCoords, type Inset, type LatLng, NO_INSET, sameInset } from "../lib/pin";
-import { LimitReached, Sent } from "./Outcome";
+import { CallNow, LimitReached, Queued, Sent } from "./Outcome";
 import { PIN_ZOOM, PinMap, type PinMapHandle } from "./PinMap";
 
 // The app's one layout switch, as on the home page.
@@ -21,7 +21,11 @@ const MIN_PIN_ZOOM = 15;
 // Room between a panel and the pin's area.
 const GAP = 8;
 
-type Outcome = { kind: "sent"; phone: string } | { kind: "limit"; limit: number } | null;
+type Outcome =
+  | { kind: "sent"; phone: string }
+  | { kind: "limit"; limit: number }
+  | { kind: "queued"; item: OutboxItem }
+  | null;
 
 // Sending a help request (docs/design/sos-form.html, option C): the map
 // fills the screen with a pin in the middle. On a phone a bottom sheet first
@@ -32,8 +36,11 @@ export function NewRequestPage() {
   const { t } = useTranslation("request");
   useDocumentTitle(t("title"));
   const wide = useMediaQuery(WIDE);
+  const userId = useUserId();
+  const online = useOnline();
   const me = useMe();
   const mine = useMyRequests();
+  const queued = useOutbox(userId);
   const location = useUserLocation({ precise: true });
 
   const [step, setStep] = useState<"pin" | "form">("pin");
@@ -56,6 +63,14 @@ export function NewRequestPage() {
     goToMine.current = false;
   }, [location.position]);
 
+  // A draft opens the map where its pin was, rather than waiting for the GPS.
+  const [draftPlace] = useState(() => (userId ? (readDraft(userId)?.location ?? null) : null));
+  useEffect(() => {
+    if (!draftPlace) return;
+    dragged.current = true;
+    mapRef.current?.goTo(draftPlace, PIN_ZOOM);
+  }, [draftPlace]);
+
   const showMyLocation = () => {
     if (location.position) mapRef.current?.goTo(location.position);
     goToMine.current = true;
@@ -67,10 +82,15 @@ export function NewRequestPage() {
   }, []);
 
   const precise = pin !== null && pin.zoom >= MIN_PIN_ZOOM;
+  // Offline, a pin on a map that may never have loaded there could be anywhere:
+  // only a GPS fix makes it trustworthy.
+  const located = location.status === "located" && location.position !== null;
+  const canSend = precise && (online || located);
   const zoomIn = () => pin && mapRef.current?.goTo(pin.place, PIN_ZOOM);
 
   // --- What the panel shows ------------------------------------------------
-  const openCount = mine.data?.requests.filter(isOpen).length ?? 0;
+  // Requests waiting on the device count too: the server will see them.
+  const openCount = (mine.data?.requests.filter(isOpen).length ?? 0) + queued.length;
   const limit =
     outcome?.kind === "limit"
       ? outcome.limit
@@ -80,8 +100,20 @@ export function NewRequestPage() {
 
   let panel: React.ReactNode;
   let tall = false;
+  const onOutcome = (next: FormOutcome) => {
+    if (next.kind === "sent") setOutcome({ kind: "sent", phone: next.request.contactPhone });
+    else if (next.kind === "queued") setOutcome(next);
+    else {
+      void mine.refetch();
+      const fallback = mine.data?.openLimit ?? 5;
+      setOutcome({ kind: "limit", limit: Number.isFinite(next.limit) ? next.limit : fallback });
+    }
+  };
+
   if (outcome?.kind === "sent") {
     panel = <Sent phone={outcome.phone} />;
+  } else if (outcome?.kind === "queued" && userId) {
+    panel = <Queued item={outcome.item} userId={userId} />;
   } else if (limit !== null) {
     panel = <LimitReached limit={limit} />;
   } else if (step === "pin" && !wide) {
@@ -96,37 +128,33 @@ export function NewRequestPage() {
         onConfirm={() => setStep("form")}
       />
     );
-  } else if (me.data) {
+  } else if (userId) {
     tall = true;
-    const { user } = me.data;
+    const user = me.data?.user;
     panel = (
       <HelpRequestForm
         className="min-h-0 flex-1"
+        userId={userId}
         location={pin?.place ?? { lat: 0, lng: 0 }}
-        canSend={precise}
-        defaults={{ contactName: user.name, contactPhone: user.phone }}
-        accountHasPhone={Boolean(user.phone)}
+        canSend={canSend}
+        cantSendReason={!online && !located ? t("offline.needGps") : undefined}
+        // Offline with no saved account the fields start empty.
+        defaults={{ contactName: user?.name ?? "", contactPhone: user?.phone ?? "" }}
+        accountHasPhone={Boolean(user?.phone)}
         header={
-          <PlaceRow
-            pin={pin}
-            precise={precise}
-            wide={wide}
-            onChange={() => setStep("pin")}
-            onZoomIn={zoomIn}
-          />
+          <>
+            <PlaceRow
+              pin={pin}
+              precise={precise}
+              wide={wide}
+              onChange={() => setStep("pin")}
+              onZoomIn={zoomIn}
+            />
+            {!online && <OfflinePlace located={located} accuracyM={location.accuracyM} />}
+          </>
         }
-        onSent={(request) => setOutcome({ kind: "sent", phone: request.contactPhone })}
-        onLimit={() => {
-          void mine.refetch();
-          setOutcome({ kind: "limit", limit: mine.data?.openLimit ?? 5 });
-        }}
+        onOutcome={onOutcome}
       />
-    );
-  } else {
-    panel = (
-      <p role={me.isError ? "alert" : "status"} className="px-4 pb-5 text-sm text-muted-foreground">
-        {me.isError ? errorMessage(me.error) : t("loading")}
-      </p>
     );
   }
 
@@ -170,7 +198,10 @@ export function NewRequestPage() {
         )}
       >
         {!wide && (
-          <span aria-hidden className="mx-auto mt-2 mb-3 h-1 w-9 shrink-0 rounded-full bg-[#d3d6d0]" />
+          <span
+            aria-hidden
+            className="mx-auto mt-2 mb-3 h-1 w-9 shrink-0 rounded-full bg-[#d3d6d0]"
+          />
         )}
         {panel}
       </section>
@@ -226,6 +257,25 @@ function PinPrompt({
         </Button>
       </div>
       <Disclaimer compact />
+    </div>
+  );
+}
+
+// Offline: where the pin's trust comes from, the GPS and how close it is, or
+// why Send stays off, with the emergency numbers.
+function OfflinePlace({ located, accuracyM }: { located: boolean; accuracyM: number | null }) {
+  const { t } = useTranslation("request");
+  if (located) {
+    return accuracyM === null ? null : (
+      <p className="text-sm text-muted-foreground">
+        {t("offline.gps", { meters: Math.round(accuracyM) })}
+      </p>
+    );
+  }
+  return (
+    <div className="grid gap-2">
+      <p className="text-sm font-medium text-warning-foreground">{t("offline.needGps")}</p>
+      <CallNow text={t("sent.urgent")} />
     </div>
   );
 }

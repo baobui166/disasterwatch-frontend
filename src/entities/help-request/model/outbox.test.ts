@@ -4,6 +4,7 @@ import { STORAGE_KEYS } from "@/shared/config";
 import type { NewHelpRequest } from "./types";
 import {
   addToOutbox,
+  cancelOutboxItem,
   mayHaveArrived,
   readOutbox,
   removeFromOutbox,
@@ -103,4 +104,17 @@ test("mayHaveArrived is true once a send was tried", () => {
   const item = addToOutbox("u1", BODY);
   expect(mayHaveArrived(item)).toBe(false);
   expect(mayHaveArrived({ ...item, attempts: 1 })).toBe(true);
+});
+
+test("cancelling an item never tried drops it at once", () => {
+  const item = addToOutbox("u1", BODY);
+  cancelOutboxItem("u1", item.clientRequestId);
+  expect(readOutbox("u1")).toEqual([]);
+});
+
+test("cancelling an item that may have arrived only marks it, for the runner", () => {
+  const item = addToOutbox("u1", BODY);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1 });
+  cancelOutboxItem("u1", item.clientRequestId);
+  expect(readOutbox("u1")).toEqual([{ ...item, attempts: 1, cancelRequested: true }]);
 });

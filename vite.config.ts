@@ -55,11 +55,11 @@ export default defineConfig(({ mode }) => {
     server: { port: 5173, strictPort: true },
     test: {
       environment: "jsdom",
-      setupFiles: ["src/shared/lib/test-setup.ts"],
+      setupFiles: ["src/shared/lib/testing/setup.ts"],
       include: ["src/**/*.test.{ts,tsx}"],
       alias: {
         "virtual:pwa-register/react": fileURLToPath(
-          new URL("./src/shared/lib/pwa-register.test-stub.ts", import.meta.url),
+          new URL("./src/shared/lib/testing/pwa-register-stub.ts", import.meta.url),
         ),
       },
     },

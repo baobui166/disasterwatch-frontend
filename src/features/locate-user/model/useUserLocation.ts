@@ -6,6 +6,8 @@ export type LocationStatus = "idle" | "locating" | "located" | "denied" | "unava
 interface LocationState {
   status: LocationStatus;
   position: LatLng | null;
+  // How far off the position may be, in metres (the browser's estimate).
+  accuracyM: number | null;
 }
 
 // Coarse is enough for "disasters near me", and much faster on a phone.
@@ -32,7 +34,11 @@ const WATCHDOG_MS = 15_000;
 export function useUserLocation({ precise = false }: { precise?: boolean } = {}): LocationState & {
   locate: () => void;
 } {
-  const [state, setState] = useState<LocationState>({ status: "idle", position: null });
+  const [state, setState] = useState<LocationState>({
+    status: "idle",
+    position: null,
+    accuracyM: null,
+  });
   const watchdog = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const settle = useCallback((next: LocationState) => {
@@ -42,21 +48,28 @@ export function useUserLocation({ precise = false }: { precise?: boolean } = {})
 
   const locate = useCallback(() => {
     if (!navigator.geolocation) {
-      settle({ status: "unavailable", position: null });
+      settle({ status: "unavailable", position: null, accuracyM: null });
       return;
     }
     setState((s) => ({ ...s, status: "locating" }));
     clearTimeout(watchdog.current);
     watchdog.current = setTimeout(() => {
-      setState((s) => (s.status === "locating" ? { status: "unavailable", position: null } : s));
+      setState((s) =>
+        s.status === "locating" ? { status: "unavailable", position: null, accuracyM: null } : s,
+      );
     }, WATCHDOG_MS);
     navigator.geolocation.getCurrentPosition(
       ({ coords }) =>
-        settle({ status: "located", position: { lat: coords.latitude, lng: coords.longitude } }),
+        settle({
+          status: "located",
+          position: { lat: coords.latitude, lng: coords.longitude },
+          accuracyM: coords.accuracy,
+        }),
       (error) =>
         settle({
           status: error.code === PERMISSION_DENIED ? "denied" : "unavailable",
           position: null,
+          accuracyM: null,
         }),
       precise ? PRECISE : COARSE,
     );
@@ -66,7 +79,7 @@ export function useUserLocation({ precise = false }: { precise?: boolean } = {})
     let cancelled = false;
     const start = async () => {
       if (!navigator.geolocation) {
-        setState({ status: "unavailable", position: null });
+        setState({ status: "unavailable", position: null, accuracyM: null });
         return;
       }
       const permission = await navigator.permissions
@@ -74,7 +87,7 @@ export function useUserLocation({ precise = false }: { precise?: boolean } = {})
         .then((result) => result.state)
         .catch(() => null);
       if (cancelled) return;
-      if (permission === "denied") setState({ status: "denied", position: null });
+      if (permission === "denied") setState({ status: "denied", position: null, accuracyM: null });
       else locate();
     };
     void start();

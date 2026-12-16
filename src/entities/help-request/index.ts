@@ -26,6 +26,7 @@ export { helpRequestKeys, putMyRequest, useMyRequests } from "./model/queries";
 export type { OutboxItem } from "./model/outbox";
 export {
   addToOutbox,
+  cancelOutboxItem,
   mayHaveArrived,
   readOutbox,
   removeFromOutbox,
