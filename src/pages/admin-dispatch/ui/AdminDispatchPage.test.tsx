@@ -51,6 +51,8 @@ const OPEN = [
     urgency: "high",
     contactName: "Lê Thị Hoa",
     createdAt: minutesAgo(40),
+    // Send was pressed with no network; the request arrived later.
+    queuedAt: minutesAgo(70),
   }),
   request({ id: "rice" }),
   request({ id: "checked", status: "verified", category: "medical" }),
@@ -177,4 +179,29 @@ test("Esc in the refusal leaves the refusal only, after a reason was picked", as
   expect(within(panel).queryByRole("button", { name: "Từ chối yêu cầu" })).not.toBeInTheDocument();
   expect(screen.getByRole("region", { name: "Yêu cầu đang xử lý" })).toBeInTheDocument();
   expect(within(panel).getByText("Khẩn cấp cao")).toBeInTheDocument();
+});
+
+test("a request sent while offline is marked in the queue and says when Send was pressed", async () => {
+  renderAt("/admin/requests");
+  const user = userEvent.setup();
+  const queue = await screen.findByRole("region", { name: "Hàng chờ" });
+  const high = await within(queue).findByRole("region", { name: "Khẩn cấp cao" });
+  expect(within(high).getByRole("img", { name: "Gửi lúc mất mạng" })).toBeInTheDocument();
+
+  await user.click(within(high).getByRole("button", { name: /Sơ tán/ }));
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+  expect(await within(panel).findByText(/^Bấm gửi lúc .+, khi đang mất mạng$/)).toBeInTheDocument();
+});
+
+test("a request sent online has no offline mark", async () => {
+  renderAt("/admin/requests");
+  const user = userEvent.setup();
+  const queue = await screen.findByRole("region", { name: "Hàng chờ" });
+  const medium = await within(queue).findByRole("region", { name: "Trung bình" });
+  expect(within(medium).queryByRole("img", { name: "Gửi lúc mất mạng" })).not.toBeInTheDocument();
+
+  await user.click(within(medium).getByRole("button", { name: /Lương thực/ }));
+  const panel = await screen.findByRole("region", { name: "Yêu cầu đang xử lý" });
+  await within(panel).findByText("3 yêu cầu · 1 bị từ chối");
+  expect(within(panel).queryByText(/khi đang mất mạng/)).not.toBeInTheDocument();
 });

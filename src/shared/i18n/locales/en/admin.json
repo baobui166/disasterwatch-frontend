@@ -48,7 +48,8 @@
     },
     "more": "Load more",
     "truncated": "Showing the 2000 newest open requests: older ones are left out, and the counts cover only these",
-    "hours": "{{count}} h"
+    "hours": "{{count}} h",
+    "queuedOffline": "Sent while offline"
   },
   "map": {
     "label": "Map of requests and relief teams",
@@ -106,7 +107,8 @@
       "medium": "Medium urgency",
       "low": "Low urgency"
     },
-    "team": "Team"
+    "team": "Team",
+    "queuedOffline": "Send pressed at {{time}}, while offline"
   },
   "team": {
     "title": "Team",

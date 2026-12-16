@@ -47,7 +47,8 @@
     },
     "more": "Tải thêm",
     "truncated": "Đang hiện 2000 yêu cầu mở mới nhất: các yêu cầu cũ hơn không hiện, và các con số chỉ tính trên chúng",
-    "hours": "{{count}} giờ"
+    "hours": "{{count}} giờ",
+    "queuedOffline": "Gửi lúc mất mạng"
   },
   "map": {
     "label": "Bản đồ yêu cầu và đội cứu trợ",
@@ -104,7 +105,8 @@
       "medium": "Khẩn cấp trung bình",
       "low": "Khẩn cấp thấp"
     },
-    "team": "Đội xử lý"
+    "team": "Đội xử lý",
+    "queuedOffline": "Bấm gửi lúc {{time}}, khi đang mất mạng"
   },
   "team": {
     "title": "Đội xử lý",
