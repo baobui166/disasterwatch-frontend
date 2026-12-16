@@ -247,3 +247,9 @@ test("?edit= with a request that was already tried opens an empty form", async (
   await toForm();
   expect(screen.getByLabelText("Mô tả")).toHaveValue("");
 });
+
+test("offline, the page says so under its bar", async () => {
+  onLine = false;
+  open();
+  expect(await screen.findByText(/^Đang mất mạng ·/)).toBeInTheDocument();
+});

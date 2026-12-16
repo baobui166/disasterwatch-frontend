@@ -10,6 +10,7 @@ import { ROUTES } from "@/shared/config";
 import { cn, useDocumentTitle, useMediaQuery, useOnline } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { Button, Disclaimer } from "@/shared/ui";
+import { OfflineBanner } from "@/widgets/offline-banner";
 import { formatCoords, type Inset, type LatLng, NO_INSET, sameInset } from "../lib/pin";
 import { CallNow, LimitReached, Queued, Sent } from "./Outcome";
 import { PIN_ZOOM, PinMap, type PinMapHandle } from "./PinMap";
@@ -201,6 +202,9 @@ function NewRequest({ editId }: { editId: string | null }) {
         </Link>
         <h1 className="truncate text-[17px] font-semibold">{t("title")}</h1>
       </header>
+
+      {/* Under the bar on a phone; on a wide screen beside it, clear of the card. */}
+      <OfflineBanner className="absolute top-[76px] left-3 z-[1000] xl:top-[26px] xl:right-5 xl:left-auto" />
 
       <section
         ref={panelRef}

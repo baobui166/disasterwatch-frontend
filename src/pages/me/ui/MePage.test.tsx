@@ -113,3 +113,9 @@ test("without a request yet, the card says what will go there and the list offer
     "/requests/new",
   );
 });
+
+test("offline, the page says so under its bar", async () => {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  renderPage([]);
+  expect(await screen.findByText(/^Đang mất mạng ·/)).toBeInTheDocument();
+});

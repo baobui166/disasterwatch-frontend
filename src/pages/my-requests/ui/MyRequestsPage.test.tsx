@@ -244,3 +244,9 @@ test("a waiting request that may have arrived cannot be edited; cancel marks it 
   expect(await within(waiting).findByText("Sẽ huỷ khi có mạng")).toBeInTheDocument();
   expect(within(waiting).queryByRole("button", { name: "Huỷ yêu cầu" })).not.toBeInTheDocument();
 });
+
+test("offline, the page says so under its bar", async () => {
+  vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+  renderAt("/requests");
+  expect(await screen.findByText(/^Đang mất mạng ·/)).toBeInTheDocument();
+});

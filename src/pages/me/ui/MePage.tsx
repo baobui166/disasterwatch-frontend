@@ -10,6 +10,7 @@ import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { useDocumentTitle } from "@/shared/lib";
 import { AccountMenu } from "@/widgets/header";
+import { OfflineBanner } from "@/widgets/offline-banner";
 import { AccountSidebar, AccountTabs } from "./AccountNav";
 import { DispatchPreview } from "./DispatchPreview";
 import { InstallHint } from "./InstallHint";
@@ -50,6 +51,7 @@ export function MePage() {
         <AccountMenu buttonClassName="size-9 md:hidden" />
       </header>
       <AccountTabs openCount={openCount} />
+      <OfflineBanner className="mx-auto mt-3" />
 
       <div className="flex flex-1">
         <AccountSidebar user={user} openCount={openCount} />

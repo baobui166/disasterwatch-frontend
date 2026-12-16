@@ -15,6 +15,7 @@ import { errorMessage } from "@/shared/i18n";
 import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { buttonVariants } from "@/shared/ui";
+import { OfflineBanner } from "@/widgets/offline-banner";
 import { QueuedCard } from "./QueuedCard";
 import { RequestCard } from "./RequestCard";
 import { RequestDetail } from "./RequestDetail";
@@ -207,6 +208,7 @@ export function MyRequestsPage() {
           )}
         </div>
       </header>
+      <OfflineBanner className="mx-auto my-2 shrink-0" />
 
       <main
         className={cn(
