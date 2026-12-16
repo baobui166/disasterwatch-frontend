@@ -6,7 +6,12 @@ import {
 } from "@tanstack/react-query-persist-client";
 import { useEffect, useRef, useState } from "react";
 import { STORAGE_KEYS } from "@/shared/config";
-import { isAccountQuery, PERSIST_MAX_AGE, persistBuster, shouldPersistQuery } from "./persistQueries";
+import {
+  isAccountQuery,
+  PERSIST_MAX_AGE,
+  persistBuster,
+  shouldPersistQuery,
+} from "./persistQueries";
 
 function deviceStorage(): Storage | undefined {
   try {
@@ -16,7 +21,10 @@ function deviceStorage(): Storage | undefined {
   }
 }
 
-const persister = createSyncStoragePersister({ storage: deviceStorage(), key: STORAGE_KEYS.queries });
+const persister = createSyncStoragePersister({
+  storage: deviceStorage(),
+  key: STORAGE_KEYS.queries,
+});
 
 // Keeps the last data of the queries in shouldPersistQuery on the device, and
 // restores it on the next load, for the same build and account only (see
@@ -41,8 +49,10 @@ export function usePersistQueries(client: QueryClient, userId: string | null): b
       maxAge: PERSIST_MAX_AGE,
       buster: persistBuster(userId),
       dehydrateOptions: {
-        shouldDehydrateQuery: (query: { state: { status: string }; queryKey: readonly unknown[] }) =>
-          query.state.status === "success" && shouldPersistQuery(query.queryKey),
+        shouldDehydrateQuery: (query: {
+          state: { status: string };
+          queryKey: readonly unknown[];
+        }) => query.state.status === "success" && shouldPersistQuery(query.queryKey),
       },
     };
     let stopped = false;

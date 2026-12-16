@@ -33,6 +33,7 @@ const request = (over: Partial<HelpRequest>): HelpRequest => ({
   location: { lat: 16.4637, lng: 107.5909 },
   status: "pending",
   rejectReason: null,
+  clientRequestId: null,
   team: null,
   statusHistory: [{ status: "pending", reason: null, at: "2026-12-08T00:12:00Z" }],
   createdAt: "2026-12-08T00:12:00Z",

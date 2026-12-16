@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createHelpRequest, helpRequestKeys } from "@/entities/help-request";
+import { createHelpRequest, helpRequestKeys, type NewHelpRequest } from "@/entities/help-request";
 import { userKeys } from "@/entities/user";
 import { ApiError } from "@/shared/api";
 
@@ -8,7 +8,12 @@ import { ApiError } from "@/shared/api";
 export function useSendHelpRequest() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: createHelpRequest,
+    mutationFn: (body: NewHelpRequest) =>
+      createHelpRequest({
+        ...body,
+        clientRequestId: crypto.randomUUID(),
+        queuedAt: new Date().toISOString(),
+      }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: helpRequestKeys.mine });
       void queryClient.invalidateQueries({ queryKey: userKeys.me });

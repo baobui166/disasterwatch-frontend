@@ -62,7 +62,9 @@ test("a phone that is not Vietnamese is refused", async () => {
 
   await fillAndSend();
 
-  expect(await screen.findByText("Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84")).toBeInTheDocument();
+  expect(
+    await screen.findByText("Số điện thoại gồm 10 số, bắt đầu bằng 0 hoặc +84"),
+  ).toBeInTheDocument();
   expect(post).not.toHaveBeenCalled();
 });
 
@@ -81,6 +83,8 @@ test("sends the pin and the fields, with the phone normalized", async () => {
     contactName: "Nguyễn Văn An",
     contactPhone: "0905123456",
     location,
+    clientRequestId: expect.any(String),
+    queuedAt: expect.any(String),
   });
 });
 

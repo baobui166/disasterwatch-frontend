@@ -25,6 +25,7 @@ const request: HelpRequest = {
   location: { lat: 16, lng: 108 },
   status: "pending",
   rejectReason: null,
+  clientRequestId: null,
   team: null,
   statusHistory: [],
   createdAt: "2026-12-08T00:00:00Z",

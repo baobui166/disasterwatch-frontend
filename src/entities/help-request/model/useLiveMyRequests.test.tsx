@@ -25,6 +25,7 @@ const request = (over: Partial<HelpRequest>): HelpRequest => ({
   location: { lat: 16, lng: 108 },
   status: "pending",
   rejectReason: null,
+  clientRequestId: null,
   team: null,
   statusHistory: [],
   createdAt: "2026-12-08T00:00:00Z",
@@ -45,8 +46,7 @@ beforeEach(() => {
   });
 });
 
-const list = () =>
-  client.getQueryData<{ requests: HelpRequest[] }>(helpRequestKeys.mine)?.requests;
+const list = () => client.getQueryData<{ requests: HelpRequest[] }>(helpRequestKeys.mine)?.requests;
 
 test("a changed request replaces its old self in the list and is reported", () => {
   const onChange = vi.fn();
