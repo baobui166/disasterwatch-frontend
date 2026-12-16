@@ -79,3 +79,23 @@ test("after switching account in the same tab, the next load is not given the fi
   await loadAs("B");
   expect(queryClient.getQueryData(["user", "me"])).toBeUndefined();
 });
+
+test("a refetch that fails offline keeps the last data on the device for the next load", async () => {
+  await saveMeAs("A");
+  const view = await loadAs("A");
+  // Offline, the restored query tries again and fails; its data stays.
+  await queryClient
+    .fetchQuery({
+      queryKey: ["user", "me"],
+      queryFn: () => Promise.reject(new Error("offline")),
+      staleTime: 0,
+      retry: false,
+    })
+    .catch(() => {});
+  expect(queryClient.getQueryState(["user", "me"])?.status).toBe("error");
+  await new Promise((resolve) => setTimeout(resolve, 1500)); // past the persister's throttle
+  view.unmount();
+
+  await loadAs("A");
+  expect(queryClient.getQueryData(["user", "me"])).toEqual(ME);
+});

@@ -49,10 +49,11 @@ export function usePersistQueries(client: QueryClient, userId: string | null): b
       maxAge: PERSIST_MAX_AGE,
       buster: persistBuster(userId),
       dehydrateOptions: {
-        shouldDehydrateQuery: (query: {
-          state: { status: string };
-          queryKey: readonly unknown[];
-        }) => query.state.status === "success" && shouldPersistQuery(query.queryKey),
+        // Whatever data a query holds, even after a refetch failed: offline,
+        // every refetch fails, and the last good data is what the next load
+        // needs (the account's name and phone for the SOS form).
+        shouldDehydrateQuery: (query: { state: { data: unknown }; queryKey: readonly unknown[] }) =>
+          query.state.data !== undefined && shouldPersistQuery(query.queryKey),
       },
     };
     let stopped = false;
