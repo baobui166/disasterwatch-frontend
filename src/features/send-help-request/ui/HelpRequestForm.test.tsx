@@ -10,6 +10,7 @@ import {
 import { api, ApiError } from "@/shared/api";
 import { STORAGE_KEYS } from "@/shared/config";
 import { i18n } from "@/shared/i18n";
+import { setUserId } from "@/shared/session";
 import { readDraft, saveDraft } from "../model/draft";
 import { type FormOutcome, HelpRequestForm } from "./HelpRequestForm";
 
@@ -19,6 +20,7 @@ beforeAll(async () => {
 
 let onLine = true;
 beforeEach(() => {
+  setUserId("u1"); // the form is only shown to the account signed in
   onLine = true;
   vi.spyOn(navigator, "onLine", "get").mockImplementation(() => onLine);
 });

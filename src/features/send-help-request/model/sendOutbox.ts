@@ -10,7 +10,14 @@ import {
   updateOutboxItem,
 } from "@/entities/help-request";
 import { type ApiError, toApiError } from "@/shared/api";
+import { getUserId } from "@/shared/session";
 import { saveDraft } from "./draft";
+
+// Every call goes with the cookies of whoever is signed in now. If that is no
+// longer the account the outbox belongs to (its session ended and someone else
+// signed in on this device), its requests would be stored under the other
+// account: they wait until their own account is back.
+const signedInAs = (userId: string) => getUserId() === userId;
 
 export type SendResult =
   | { kind: "sent"; request: HelpRequest }
@@ -89,10 +96,12 @@ async function runCancels(userId: string): Promise<boolean> {
   }
   const tried = cancelled.filter((i) => i.attempts > 0);
   if (tried.length === 0) return true;
+  if (!signedInAs(userId)) return false;
 
   try {
     const { requests } = await getMyRequests();
     for (const item of tried) {
+      if (!signedInAs(userId)) return false;
       const arrived = requests.find((r) => r.clientRequestId === item.clientRequestId);
       if (arrived && isOpen(arrived)) await cancelHelpRequest(arrived.id);
       removeFromOutbox(userId, item.clientRequestId);
@@ -122,10 +131,11 @@ async function flushNow(
   userId: string,
   onResult?: (item: OutboxItem, result: SendResult) => void,
 ): Promise<void> {
-  if (navigator.onLine === false) return;
+  if (navigator.onLine === false || !signedInAs(userId)) return;
   if (!(await runCancels(userId))) return;
 
   for (const { clientRequestId } of readOutbox(userId)) {
+    if (!signedInAs(userId)) return;
     // Read again: another tab may have changed or sent it meanwhile.
     const item = findItem(userId, clientRequestId);
     if (!item || item.cancelRequested) continue;
