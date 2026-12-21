@@ -26,3 +26,4 @@ export { Switch } from "./switch";
 export { Popover, PopoverContent, PopoverTrigger } from "./popover";
 export { Panel } from "./panel";
 export { Select } from "./select";
+export { SegmentedControl } from "./segmented-control";
