@@ -4,6 +4,10 @@
   "version": "1.0.0",
   "license": "UNLICENSED",
   "type": "module",
+  "sideEffects": [
+    "**/*.css",
+    "./src/shared/i18n/index.ts"
+  ],
   "scripts": {
     "dev": "node scripts/run.mjs vite",
     "build": "tsc -b && node scripts/run.mjs vite build",
