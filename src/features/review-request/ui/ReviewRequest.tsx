@@ -74,7 +74,10 @@ export function ReviewRequest({
     reportTeam.current = onTeamChange;
   });
   // No team on the map while refusing.
-  useEffect(() => reportTeam.current?.(open && !rejecting ? teamId : null), [open, rejecting, teamId]);
+  useEffect(
+    () => reportTeam.current?.(open && !rejecting ? teamId : null),
+    [open, rejecting, teamId],
+  );
   // Mid-sentence in the toasts: "Đã xác minh yêu cầu sơ tán của …".
   const category = t(`request:category.${request.category}`).toLowerCase();
 
@@ -85,7 +88,10 @@ export function ReviewRequest({
     sending.current = true;
     const trimmed = note.trim();
     change.mutate(
-      { id: request.id, body: { from: request.status, ...body, ...(trimmed && { note: trimmed }) } },
+      {
+        id: request.id,
+        body: { from: request.status, ...body, ...(trimmed && { note: trimmed }) },
+      },
       {
         onSuccess: ({ request: next }) => {
           toast(t(`toast.${next.status}`, { category, name: request.contactName }));
@@ -195,10 +201,19 @@ export function ReviewRequest({
         <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-border bg-card px-4 py-3 md:px-6 md:py-4">
           {rejecting ? (
             <>
-              <Button variant="destructive" className={action} disabled={!reason || busy} onClick={reject}>
+              <Button
+                variant="destructive"
+                className={action}
+                disabled={!reason || busy}
+                onClick={reject}
+              >
                 {busy ? t("actions.saving") : t("actions.confirmReject")}
               </Button>
-              <Button variant="outline" className={cn(action, "px-4")} onClick={() => setRejecting(false)}>
+              <Button
+                variant="outline"
+                className={cn(action, "px-4")}
+                onClick={() => setRejecting(false)}
+              >
                 {t("actions.back")}
               </Button>
             </>
@@ -256,7 +271,9 @@ function RejectForm({
     <RejectReasonPicker value={reason} onChange={onReason} name="reject-reason">
       {reason === "duplicate" && (
         <fieldset className="grid gap-1.5">
-          <legend className="mb-2 text-[13px] text-muted-foreground">{t("reject.duplicateOf")}</legend>
+          <legend className="mb-2 text-[13px] text-muted-foreground">
+            {t("reject.duplicateOf")}
+          </legend>
           {detail.nearby.length === 0 && (
             <p className="text-sm text-muted-foreground">{t("reject.noNearby")}</p>
           )}
@@ -265,7 +282,11 @@ function RejectForm({
             return (
               <label
                 key={other.id}
-                className={cn(reasonOption, "grid-cols-[18px_18px_1fr]", duplicateOf === other.id && "border-primary bg-[#f1f7f3]")}
+                className={cn(
+                  reasonOption,
+                  "grid-cols-[18px_18px_1fr]",
+                  duplicateOf === other.id && "border-primary bg-[#f1f7f3]",
+                )}
               >
                 <input
                   type="radio"

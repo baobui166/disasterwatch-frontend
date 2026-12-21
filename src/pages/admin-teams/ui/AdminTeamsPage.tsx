@@ -139,7 +139,10 @@ export function AdminTeamsPage() {
                         <span className="inline-flex items-center gap-2 text-[13px]">
                           <span
                             aria-hidden
-                            className={cn("size-2 rounded-full", busy ? "bg-alert-orange" : "bg-primary")}
+                            className={cn(
+                              "size-2 rounded-full",
+                              busy ? "bg-alert-orange" : "bg-primary",
+                            )}
                           />
                           <span className={cn(busy && "font-medium")}>
                             {t(busy ? "teams.busy" : "teams.free")}

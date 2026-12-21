@@ -25,13 +25,15 @@ export function putMyRequest(client: QueryClient, request: HelpRequest): HelpReq
   const before = client
     .getQueryData<MyRequests>(helpRequestKeys.mine)
     ?.requests.find((r) => r.id === request.id);
-  client.setQueryData<MyRequests>(helpRequestKeys.mine, (data) =>
-    data && {
-      ...data,
-      requests: data.requests.some((r) => r.id === request.id)
-        ? data.requests.map((r) => (r.id === request.id ? request : r))
-        : [request, ...data.requests],
-    },
+  client.setQueryData<MyRequests>(
+    helpRequestKeys.mine,
+    (data) =>
+      data && {
+        ...data,
+        requests: data.requests.some((r) => r.id === request.id)
+          ? data.requests.map((r) => (r.id === request.id ? request : r))
+          : [request, ...data.requests],
+      },
   );
   return before;
 }

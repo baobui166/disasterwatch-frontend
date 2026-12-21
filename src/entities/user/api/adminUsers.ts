@@ -32,8 +32,7 @@ export interface UserList {
 }
 
 // Most refused requests first, 50 a page.
-export const getUsers = (params: UserListParams) =>
-  api.get<UserList>("/admin/users", { params });
+export const getUsers = (params: UserListParams) => api.get<UserList>("/admin/users", { params });
 
 export interface BanBody {
   banned: boolean;

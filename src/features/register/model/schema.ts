@@ -22,7 +22,10 @@ export const registerSchema = z
       .max(100, "validation.passwordTooLong"),
     confirmPassword: z.string().min(1, "validation.confirmRequired"),
     // Required (decided 2026-12-14): the teams call it back.
-    phone: vnPhoneField({ required: "validation.phoneRequired", invalid: "validation.phoneInvalid" }),
+    phone: vnPhoneField({
+      required: "validation.phoneRequired",
+      invalid: "validation.phoneInvalid",
+    }),
   })
   .superRefine(({ password, confirmPassword, email }, ctx) => {
     const issue = password.length >= 8 ? passwordIssue(password, email) : null;

@@ -18,7 +18,8 @@ function useRefreshOnConflict() {
     if (!(error instanceof ApiError) || ![404, 409].includes(error.status)) return;
     void client.invalidateQueries({ queryKey: adminRequestKeys.detail(id) });
     void client.invalidateQueries({ queryKey: adminRequestKeys.open });
-    if (error.code === "TEAM_UNAVAILABLE") void client.invalidateQueries({ queryKey: teamKeys.all });
+    if (error.code === "TEAM_UNAVAILABLE")
+      void client.invalidateQueries({ queryKey: teamKeys.all });
   };
 }
 
@@ -27,7 +28,8 @@ export function useChangeStatus() {
   const client = useQueryClient();
   const refresh = useRefreshOnConflict();
   return useMutation({
-    mutationFn: ({ id, body }: { id: string; body: StatusChangeBody }) => changeRequestStatus(id, body),
+    mutationFn: ({ id, body }: { id: string; body: StatusChangeBody }) =>
+      changeRequestStatus(id, body),
     onSuccess: ({ request }) => {
       putAdminRequest(client, request);
     },
@@ -40,7 +42,8 @@ export function useAssignTeam() {
   const client = useQueryClient();
   const refresh = useRefreshOnConflict();
   return useMutation({
-    mutationFn: ({ id, teamId }: { id: string; teamId: string | null }) => assignRequestTeam(id, teamId),
+    mutationFn: ({ id, teamId }: { id: string; teamId: string | null }) =>
+      assignRequestTeam(id, teamId),
     onSuccess: ({ request }) => {
       putAdminRequest(client, request);
     },

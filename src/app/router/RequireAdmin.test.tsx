@@ -22,7 +22,9 @@ const renderAs = (role: "user" | "admin") => {
     user: { id: "u1", name: "Trang", email: "t@example.com", phone: "", role },
   });
   render(
-    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+    <QueryClientProvider
+      client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}
+    >
       <MemoryRouter initialEntries={["/admin"]}>
         <Routes>
           <Route element={<RequireAdmin />}>

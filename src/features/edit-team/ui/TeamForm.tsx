@@ -30,7 +30,11 @@ interface Props {
   // Where a new team's base starts.
   defaultBase: LatLng;
   // The map for the base and its circle, drawn by the page.
-  renderPlace: (place: { base: LatLng; radiusKm: number; onBase: (base: LatLng) => void }) => ReactNode;
+  renderPlace: (place: {
+    base: LatLng;
+    radiusKm: number;
+    onBase: (base: LatLng) => void;
+  }) => ReactNode;
   onSaved: (team: Team) => void;
   onCancel: () => void;
   className?: string;
@@ -78,7 +82,11 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
   // changed elsewhere meanwhile (the switch in the table, another admin).
   const submit = handleSubmit((values) => {
     const body = team
-      ? Object.fromEntries(Object.entries(values).filter(([key]) => isDirty(dirtyFields[key as keyof TeamFormValues])))
+      ? Object.fromEntries(
+          Object.entries(values).filter(([key]) =>
+            isDirty(dirtyFields[key as keyof TeamFormValues]),
+          ),
+        )
       : values;
     if (team && Object.keys(body).length === 0) return onSaved(team);
     save.mutate(
@@ -96,7 +104,9 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
   return (
     <form noValidate onSubmit={submit} className={cn("flex min-h-0 flex-col", className)}>
       <div className="relative grid min-h-0 flex-1 content-start gap-5 overflow-y-auto px-4 py-4 md:px-6 md:py-5">
-        <h2 className="text-xl font-semibold tracking-tight">{team ? team.name : t("teams.form.newTitle")}</h2>
+        <h2 className="text-xl font-semibold tracking-tight">
+          {team ? team.name : t("teams.form.newTitle")}
+        </h2>
 
         <FormField
           id="team-name"
@@ -127,7 +137,13 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
                 control={control}
                 name="base"
                 render={({ field: base }) => (
-                  <>{renderPlace({ base: base.value, radiusKm: radius.value, onBase: base.onChange })}</>
+                  <>
+                    {renderPlace({
+                      base: base.value,
+                      radiusKm: radius.value,
+                      onBase: base.onChange,
+                    })}
+                  </>
                 )}
               />
               <p className="text-[13px] text-muted-foreground">{t("teams.form.placeHint")}</p>
@@ -152,7 +168,10 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
           control={control}
           name="categories"
           render={({ field }) => (
-            <fieldset className="grid gap-2" aria-describedby={errors.categories ? "team-needs-error" : undefined}>
+            <fieldset
+              className="grid gap-2"
+              aria-describedby={errors.categories ? "team-needs-error" : undefined}
+            >
               <legend className="mb-2 text-sm font-medium">{t("teams.form.needs")}</legend>
               <div className="flex flex-wrap gap-2">
                 {HELP_CATEGORIES.map((category) => {
@@ -167,7 +186,9 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
                         field.onChange(
                           on
                             ? field.value.filter((c) => c !== category)
-                            : HELP_CATEGORIES.filter((c) => c === category || field.value.includes(c)),
+                            : HELP_CATEGORIES.filter(
+                                (c) => c === category || field.value.includes(c),
+                              ),
                         )
                       }
                       className={cn(
@@ -207,10 +228,19 @@ export function TeamForm({ team, defaultBase, renderPlace, onSaved, onCancel, cl
       </div>
 
       <div className="grid shrink-0 grid-cols-[minmax(0,1fr)_auto] gap-2 border-t border-border bg-card px-4 py-3 md:px-6 md:py-4">
-        <Button type="submit" className="h-11 rounded-xl text-sm font-semibold" disabled={save.isPending}>
+        <Button
+          type="submit"
+          className="h-11 rounded-xl text-sm font-semibold"
+          disabled={save.isPending}
+        >
           {save.isPending ? t("teams.form.saving") : t("teams.form.save")}
         </Button>
-        <Button type="button" variant="outline" className="h-11 rounded-xl px-4 text-sm" onClick={onCancel}>
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11 rounded-xl px-4 text-sm"
+          onClick={onCancel}
+        >
           {t("teams.form.cancel")}
         </Button>
       </div>

@@ -5,11 +5,7 @@ import {
   useInfiniteQuery,
   useQuery,
 } from "@tanstack/react-query";
-import {
-  getAdminRequest,
-  getClosedRequests,
-  getOpenRequests,
-} from "../api/adminRequests";
+import { getAdminRequest, getClosedRequests, getOpenRequests } from "../api/adminRequests";
 import { getStats, type StatsRange } from "../api/adminStats";
 import {
   type AdminHelpRequest,
@@ -90,7 +86,9 @@ export function putAdminRequest(
   request: AdminHelpRequest,
 ): AdminHelpRequest | undefined {
   const before =
-    client.getQueryData<OpenRequests>(adminRequestKeys.open)?.requests.find((r) => r.id === request.id) ??
+    client
+      .getQueryData<OpenRequests>(adminRequestKeys.open)
+      ?.requests.find((r) => r.id === request.id) ??
     client.getQueryData<Detail>(adminRequestKeys.detail(request.id))?.request;
 
   client.setQueryData<OpenRequests>(adminRequestKeys.open, (data) => {
@@ -100,10 +98,16 @@ export function putAdminRequest(
     const at = data.requests.findIndex((r) => r.id === request.id);
     return {
       ...data,
-      requests: at === -1 ? [...others, request] : data.requests.map((r) => (r.id === request.id ? request : r)),
+      requests:
+        at === -1
+          ? [...others, request]
+          : data.requests.map((r) => (r.id === request.id ? request : r)),
     };
   });
-  client.setQueryData<Detail>(adminRequestKeys.detail(request.id), (data) => data && { ...data, request });
+  client.setQueryData<Detail>(
+    adminRequestKeys.detail(request.id),
+    (data) => data && { ...data, request },
+  );
   void client.invalidateQueries({ queryKey: ["admin-requests", "detail"], refetchType: "active" });
   if (!isOpen(request)) {
     void client.invalidateQueries({ queryKey: ["admin-requests", "closed"] });

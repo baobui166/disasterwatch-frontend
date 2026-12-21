@@ -134,19 +134,17 @@ test("on a phone: short tiles, sent and refused first, then bars by status and n
     "Xác minh → xong3 g 40 ph",
   ]);
   const statuses = screen.getByRole("region", { name: "Theo trạng thái" });
-  expect(within(statuses).getAllByRole("listitem").map((row) => row.textContent)).toEqual([
-    "Chờ xác minh20",
-    "Đã xác minh13",
-    "Hoàn thành65",
-    "Bị từ chối10",
-    "Đã huỷ5",
-  ]);
+  expect(
+    within(statuses)
+      .getAllByRole("listitem")
+      .map((row) => row.textContent),
+  ).toEqual(["Chờ xác minh20", "Đã xác minh13", "Hoàn thành65", "Bị từ chối10", "Đã huỷ5"]);
   const needs = screen.getByRole("region", { name: "Theo loại nhu cầu" });
-  expect(within(needs).getAllByRole("listitem").map((row) => row.textContent)).toEqual([
-    "Sơ tán61",
-    "Lương thực40",
-    "Y tế12",
-  ]);
+  expect(
+    within(needs)
+      .getAllByRole("listitem")
+      .map((row) => row.textContent),
+  ).toEqual(["Sơ tán61", "Lương thực40", "Y tế12"]);
   expect(screen.queryByTestId("status-columns")).not.toBeInTheDocument();
 });
 

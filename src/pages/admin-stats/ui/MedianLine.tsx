@@ -14,7 +14,6 @@ import { bucketLabel, formatDuration, roundTicks, shortBucketLabel } from "../li
 
 type Row = { label: string; tick: string; minutes: number | null; ms: number | null };
 
-
 // The parts of Recharts' tooltip props the readout uses.
 type ReadoutProps = {
   active?: boolean;

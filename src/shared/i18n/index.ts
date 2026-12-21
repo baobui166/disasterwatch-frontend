@@ -26,8 +26,22 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      vi: { common: viCommon, auth: viAuth, errors: viErrors, map: viMap, request: viRequest, admin: viAdmin },
-      en: { common: enCommon, auth: enAuth, errors: enErrors, map: enMap, request: enRequest, admin: enAdmin },
+      vi: {
+        common: viCommon,
+        auth: viAuth,
+        errors: viErrors,
+        map: viMap,
+        request: viRequest,
+        admin: viAdmin,
+      },
+      en: {
+        common: enCommon,
+        auth: enAuth,
+        errors: enErrors,
+        map: enMap,
+        request: enRequest,
+        admin: enAdmin,
+      },
     },
     supportedLngs: LANGUAGES,
     nonExplicitSupportedLngs: true,

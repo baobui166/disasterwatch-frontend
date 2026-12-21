@@ -16,12 +16,14 @@ export function useTeams() {
 
 // Puts a team as it now stands into the cached list.
 export function putTeam(client: QueryClient, team: Team): void {
-  client.setQueryData<Teams>(teamKeys.all, (data) =>
-    data && {
-      teams: data.teams.some((t) => t.id === team.id)
-        ? data.teams.map((t) => (t.id === team.id ? team : t))
-        : [...data.teams, team].sort((a, b) => a.name.localeCompare(b.name)),
-    },
+  client.setQueryData<Teams>(
+    teamKeys.all,
+    (data) =>
+      data && {
+        teams: data.teams.some((t) => t.id === team.id)
+          ? data.teams.map((t) => (t.id === team.id ? team : t))
+          : [...data.teams, team].sort((a, b) => a.name.localeCompare(b.name)),
+      },
   );
 }
 

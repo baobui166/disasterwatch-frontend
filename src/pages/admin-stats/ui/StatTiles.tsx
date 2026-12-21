@@ -7,10 +7,7 @@ import { splitDuration, topReasons } from "../lib/format";
 // inside, at the unit's size, so the gap is as narrow as the design's.
 function Unit({ children }: { children: ReactNode }) {
   return (
-    <span className="text-base font-medium tracking-normal text-muted-foreground">
-      {" "}
-      {children}
-    </span>
+    <span className="text-base font-medium tracking-normal text-muted-foreground"> {children}</span>
   );
 }
 
@@ -114,7 +111,10 @@ export function StatTiles({ stats, wide }: { stats: AdminStats; wide: boolean })
   );
 
   return (
-    <ul aria-label={t("stats.tiles.label")} className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+    <ul
+      aria-label={t("stats.tiles.label")}
+      className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3"
+    >
       {wide ? [sent, toVerified, toCompleted, refused] : [sent, refused, toVerified, toCompleted]}
     </ul>
   );
