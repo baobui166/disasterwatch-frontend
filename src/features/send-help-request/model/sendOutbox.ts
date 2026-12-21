@@ -98,22 +98,35 @@ async function runCancels(userId: string): Promise<boolean> {
   if (tried.length === 0) return true;
   if (!signedInAs(userId)) return false;
 
-  try {
-    const { requests } = await getMyRequests();
-    for (const item of tried) {
-      if (!signedInAs(userId)) return false;
-      const arrived = requests.find((r) => r.clientRequestId === item.clientRequestId);
-      if (arrived && isOpen(arrived)) await cancelHelpRequest(arrived.id);
-      removeFromOutbox(userId, item.clientRequestId);
-    }
-    return true;
-  } catch (error) {
+  // Not reached, the session ended, or another account signed in meanwhile
+  // (its cookies would get a refusal that says nothing about this one).
+  const stopsHere = (error: unknown) => {
     const failure = toApiError(error);
-    if (isPassing(failure) || failure.status === 401) return false;
-    // Refused (it was closed meanwhile): nothing left to cancel.
+    return !signedInAs(userId) || isPassing(failure) || failure.status === 401;
+  };
+
+  let requests: HelpRequest[];
+  try {
+    ({ requests } = await getMyRequests());
+  } catch (error) {
+    if (stopsHere(error)) return false;
+    // Refused: there is nothing this account can cancel.
     for (const item of tried) removeFromOutbox(userId, item.clientRequestId);
     return true;
   }
+
+  for (const item of tried) {
+    if (!signedInAs(userId)) return false;
+    const arrived = requests.find((r) => r.clientRequestId === item.clientRequestId);
+    try {
+      if (arrived && isOpen(arrived)) await cancelHelpRequest(arrived.id);
+    } catch (error) {
+      if (stopsHere(error)) return false;
+      // Refused (it was closed meanwhile): nothing left to cancel for this one.
+    }
+    removeFromOutbox(userId, item.clientRequestId);
+  }
+  return true;
 }
 
 type ResultListener = (userId: string, item: OutboxItem, result: SendResult) => void;

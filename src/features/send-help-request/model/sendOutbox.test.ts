@@ -220,6 +220,50 @@ test("a cancel that cannot reach the server keeps the item", async () => {
   expect(readOutbox("u1")).toHaveLength(1);
 });
 
+test("a cancel refused for one item still cancels the next", async () => {
+  const first = addToOutbox("u1", BODY);
+  const second = addToOutbox("u1", { ...BODY, description: "second" });
+  for (const { clientRequestId } of [first, second])
+    updateOutboxItem("u1", clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockResolvedValue({
+    requests: [
+      stored({ id: "r1", clientRequestId: first.clientRequestId }),
+      stored({ id: "r2", clientRequestId: second.clientRequestId }),
+    ],
+    openLimit: 5,
+  });
+  cancel.mockRejectedValueOnce(fail(409)); // closed meanwhile
+  cancel.mockResolvedValueOnce({ request: stored({ id: "r2", status: "cancelled" }) });
+
+  await flushOutbox("u1");
+
+  expect(cancel.mock.calls).toEqual([["r1"], ["r2"]]);
+  expect(readOutbox("u1")).toEqual([]);
+});
+
+test("a cancel refused because another account signed in keeps the items", async () => {
+  const first = addToOutbox("u1", BODY);
+  const second = addToOutbox("u1", { ...BODY, description: "second" });
+  for (const { clientRequestId } of [first, second])
+    updateOutboxItem("u1", clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockResolvedValue({
+    requests: [
+      stored({ id: "r1", clientRequestId: first.clientRequestId }),
+      stored({ id: "r2", clientRequestId: second.clientRequestId }),
+    ],
+    openLimit: 5,
+  });
+  cancel.mockImplementation(async () => {
+    setUserId("u2");
+    throw fail(403);
+  });
+
+  await flushOutbox("u1");
+
+  expect(cancel).toHaveBeenCalledTimes(1);
+  expect(readOutbox("u1")).toHaveLength(2);
+});
+
 test("two flushes at once send each item once", async () => {
   // Web Locks as the browser gives them: one holder at a time, in order.
   let queue = Promise.resolve<unknown>(undefined);
