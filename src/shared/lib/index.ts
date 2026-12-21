@@ -8,3 +8,4 @@ export { isTyping } from "./isTyping";
 export { useDebouncedValue } from "./hooks/useDebouncedValue";
 export { useDocumentTitle } from "./hooks/useDocumentTitle";
 export { useOnline } from "./hooks/useOnline";
+export { useFaviconDot } from "./hooks/useFaviconDot";

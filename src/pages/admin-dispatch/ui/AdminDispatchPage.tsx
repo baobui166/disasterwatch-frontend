@@ -19,7 +19,7 @@ import { ReviewRequest } from "@/features/review-request";
 import { ApiError } from "@/shared/api";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
-import { cn, isTyping, useDocumentTitle, useMediaQuery } from "@/shared/lib";
+import { cn, isTyping, useDocumentTitle, useFaviconDot, useMediaQuery } from "@/shared/lib";
 import { useUserId } from "@/shared/session";
 import { AdminBar } from "@/widgets/header";
 import { useNow } from "../lib/now";
@@ -144,6 +144,7 @@ export function AdminDispatchPage() {
 
   // The pending count leads, so it shows on a tab in the background.
   useDocumentTitle(counts.pending ? `(${counts.pending}) ${t("nav.requests")}` : t("nav.requests"));
+  useFaviconDot(counts.pending > 0);
 
   // Esc closes the request, unless the map, a menu or a dialog has the keys.
   useEffect(() => {
