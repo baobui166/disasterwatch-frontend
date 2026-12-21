@@ -10,7 +10,7 @@ import {
   useDocumentTitle,
   useMediaQuery,
 } from "@/shared/lib";
-import { Button } from "@/shared/ui";
+import { Button, SegmentedControl } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { lastLogin } from "./lastLogin";
 
@@ -116,13 +116,6 @@ export function AdminUsersPage() {
     ].join(" · ");
   const lastSeen = (person: AdminUser) =>
     lastLogin(person.lastLoginAt, dataUpdatedAt, t, i18n.language);
-  const segment = (on: boolean) =>
-    cn(
-      "flex cursor-pointer items-center justify-center rounded-lg px-1 py-2 text-sm has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 md:px-3.5 md:py-[7px] md:text-[13px]",
-      on
-        ? "bg-card font-semibold text-foreground shadow-[0_1px_2px_rgba(15,16,21,0.08)]"
-        : "text-muted-foreground hover:text-foreground",
-    );
 
   return (
     <div className="flex h-dvh flex-col bg-card">
@@ -151,22 +144,12 @@ export function AdminUsersPage() {
                 className="h-10 w-full rounded-xl border border-input bg-card pr-3 pl-9 text-sm outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
               />
             </label>
-            <fieldset className="grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
-              <legend className="sr-only">{t("users.filter")}</legend>
-              {FILTERS.map((value) => (
-                <label key={value} className={segment(filter === value)}>
-                  <input
-                    type="radio"
-                    name="users-filter"
-                    value={value}
-                    checked={filter === value}
-                    onChange={() => setFilter(value)}
-                    className="sr-only"
-                  />
-                  {t(`users.${value}`)}
-                </label>
-              ))}
-            </fieldset>
+            <SegmentedControl
+              label={t("users.filter")}
+              value={filter}
+              options={FILTERS.map((value) => [value, t(`users.${value}`)])}
+              onChange={setFilter}
+            />
             <p className="ml-auto text-[13px] text-muted-foreground max-md:hidden">
               {t("users.sortNote")}
             </p>

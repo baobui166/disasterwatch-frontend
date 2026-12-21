@@ -7,7 +7,7 @@ import {
   useAdminStats,
 } from "@/entities/help-request";
 import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
-import { Button } from "@/shared/ui";
+import { Button, SegmentedControl } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { FOREST, STATUS_BAR_COLOR, STATUS_KEYS, STATUS_ORDER } from "../lib/colors";
 import { bucketLabel } from "../lib/format";
@@ -63,14 +63,6 @@ export function AdminStatsPage() {
 
   useDocumentTitle(t("stats.title"));
 
-  const segment = (on: boolean) =>
-    cn(
-      "flex cursor-pointer items-center justify-center rounded-lg px-1 py-2 text-sm has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring/50 md:px-3.5 md:py-[7px] md:text-[13px]",
-      on
-        ? "bg-card font-semibold text-foreground shadow-[0_1px_2px_rgba(15,16,21,0.08)]"
-        : "text-muted-foreground hover:text-foreground",
-    );
-
   return (
     <div className="flex h-dvh flex-col bg-card">
       <AdminBar />
@@ -82,22 +74,13 @@ export function AdminStatsPage() {
             <p className="flex-1 text-[13px] text-muted-foreground max-md:hidden">
               {t("stats.subtitle")}
             </p>
-            <fieldset className="grid w-full grid-cols-3 gap-1 rounded-xl bg-muted p-1 md:w-auto md:grid-cols-[repeat(3,auto)]">
-              <legend className="sr-only">{t("stats.range")}</legend>
-              {RANGES.map((value) => (
-                <label key={value} className={segment(range === value)}>
-                  <input
-                    type="radio"
-                    name="stats-range"
-                    value={value}
-                    checked={range === value}
-                    onChange={() => setRange(value)}
-                    className="sr-only"
-                  />
-                  {t(`stats.ranges.${value}`)}
-                </label>
-              ))}
-            </fieldset>
+            <SegmentedControl
+              label={t("stats.range")}
+              value={range}
+              options={RANGES.map((value) => [value, t(`stats.ranges.${value}`)])}
+              onChange={setRange}
+              className="w-full md:w-auto md:auto-cols-auto"
+            />
           </div>
 
           {isError && (
