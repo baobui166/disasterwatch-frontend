@@ -1,6 +1,6 @@
 export { cn } from "./cn";
 export { passwordIssue } from "./password";
-export { formatVnPhone, normalizeVnPhone, vnPhoneField } from "./phone";
+export { formatVnPhone, vnPhoneField } from "./phone";
 export { safeReturnTo } from "./returnTo";
 export { useMediaQuery } from "./hooks/useMediaQuery";
 export { formatDistance } from "./distance";

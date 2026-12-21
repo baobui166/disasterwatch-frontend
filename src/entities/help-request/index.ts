@@ -5,14 +5,11 @@ export type {
   NewHelpRequest,
   RejectReason,
   RequestStatus,
-  SendHelpRequestBody,
   Urgency,
 } from "./model/types";
 export {
-  countOpenByTeam,
   HELP_CATEGORIES,
   isOpen,
-  OPEN_STATUSES,
   REJECT_REASONS,
   STAGES,
   stagesReached,
@@ -30,7 +27,6 @@ export {
   mayHaveArrived,
   readOutbox,
   removeFromOutbox,
-  subscribeOutbox,
   updateOutboxItem,
   useOutbox,
 } from "./model/outbox";

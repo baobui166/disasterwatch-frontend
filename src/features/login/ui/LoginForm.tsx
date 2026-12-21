@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { ApiError } from "@/shared/api";
 import { errorMessage } from "@/shared/i18n";
-import { Button, FormField } from "@/shared/ui";
+import { Button, ErrorNote, FormField } from "@/shared/ui";
 import { loginSchema } from "../model/schema";
 import { useLogin } from "../model/useLogin";
 
@@ -56,11 +56,7 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
         <input type="checkbox" className="size-4 accent-foreground" {...register("remember")} />
         {t("login.remember")}
       </label>
-      {failure && (
-        <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
-          {failure}
-        </p>
-      )}
+      {failure && <ErrorNote>{failure}</ErrorNote>}
       <Button
         type="submit"
         className="h-12 w-full rounded-full bg-foreground text-base text-background hover:bg-foreground/90"

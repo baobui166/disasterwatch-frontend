@@ -7,7 +7,7 @@ import {
   useAdminStats,
 } from "@/entities/help-request";
 import { cn, useDocumentTitle, useMediaQuery } from "@/shared/lib";
-import { Button, SegmentedControl } from "@/shared/ui";
+import { EmptyNote, ErrorNote, SegmentedControl } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { FOREST, STATUS_BAR_COLOR, STATUS_KEYS, STATUS_ORDER } from "../lib/colors";
 import { bucketLabel } from "../lib/format";
@@ -83,22 +83,7 @@ export function AdminStatsPage() {
             />
           </div>
 
-          {isError && (
-            <p
-              role="alert"
-              className="flex items-center gap-3 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
-            >
-              {t("stats.error")}
-              <Button
-                variant="outline"
-                size="sm"
-                className="ml-auto"
-                onClick={() => void refetch()}
-              >
-                {t("common:retry")}
-              </Button>
-            </p>
-          )}
+          {isError && <ErrorNote onRetry={() => void refetch()}>{t("stats.error")}</ErrorNote>}
 
           {stats && (
             <div
@@ -109,9 +94,7 @@ export function AdminStatsPage() {
             >
               <StatTiles stats={stats} wide={wide} />
               {stats.total === 0 ? (
-                <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-                  {t("stats.empty")}
-                </p>
+                <EmptyNote>{t("stats.empty")}</EmptyNote>
               ) : wide ? (
                 <div className="grid grid-cols-2 gap-3">
                   <Card

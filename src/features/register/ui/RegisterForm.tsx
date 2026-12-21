@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { errorMessage } from "@/shared/i18n";
-import { Button, FormField } from "@/shared/ui";
+import { Button, ErrorNote, FormField } from "@/shared/ui";
 import { registerSchema } from "../model/schema";
 import { useRegister } from "../model/useRegister";
 
@@ -75,11 +75,7 @@ export function RegisterForm({ onSuccess }: { onSuccess: () => void }) {
         error={message(errors.phone?.message)}
         {...register("phone")}
       />
-      {signUp.error && (
-        <p role="alert" className="rounded-md bg-destructive/10 p-3 text-sm text-destructive">
-          {errorMessage(signUp.error)}
-        </p>
-      )}
+      {signUp.error && <ErrorNote>{errorMessage(signUp.error)}</ErrorNote>}
       <Button
         type="submit"
         className="h-12 w-full rounded-full bg-foreground text-base text-background hover:bg-foreground/90"

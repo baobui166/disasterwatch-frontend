@@ -10,6 +10,7 @@ import {
   DialogDescription,
   DialogTitle,
   DialogTrigger,
+  ErrorNote,
 } from "@/shared/ui";
 import { useCancelHelpRequest } from "../model/useCancelHelpRequest";
 
@@ -58,14 +59,7 @@ export function CancelRequest({
           <DialogDescription className="text-[15px] leading-relaxed">
             {t("cancel.body")}
           </DialogDescription>
-          {cancel.error && (
-            <p
-              role="alert"
-              className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive"
-            >
-              {errorMessage(cancel.error)}
-            </p>
-          )}
+          {cancel.error && <ErrorNote>{errorMessage(cancel.error)}</ErrorNote>}
           <div className="grid gap-2 pt-1">
             <Button
               variant="destructive"
