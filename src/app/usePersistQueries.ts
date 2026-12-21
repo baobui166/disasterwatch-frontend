@@ -1,4 +1,3 @@
-import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
 import type { QueryClient } from "@tanstack/react-query";
 import {
   persistQueryClientRestore,
@@ -6,6 +5,7 @@ import {
 } from "@tanstack/react-query-persist-client";
 import { useEffect, useRef, useState } from "react";
 import { STORAGE_KEYS } from "@/shared/config";
+import { createDevicePersister } from "./devicePersister";
 import {
   isAccountQuery,
   PERSIST_MAX_AGE,
@@ -21,10 +21,7 @@ function deviceStorage(): Storage | undefined {
   }
 }
 
-const persister = createSyncStoragePersister({
-  storage: deviceStorage(),
-  key: STORAGE_KEYS.queries,
-});
+const persister = createDevicePersister(deviceStorage(), STORAGE_KEYS.queries);
 
 // Keeps the last data of the queries in shouldPersistQuery on the device, and
 // restores it on the next load, for the same build and account only (see
