@@ -35,13 +35,7 @@ export function CategoryDonut({
 
   return (
     <div className="grid grid-cols-[150px_1fr] items-center gap-4">
-      <svg
-        aria-hidden
-        viewBox={`0 0 ${SIZE} ${SIZE}`}
-        width={SIZE}
-        height={SIZE}
-        className="block"
-      >
+      <svg aria-hidden viewBox={`0 0 ${SIZE} ${SIZE}`} width={SIZE} height={SIZE} className="block">
         {slices.map(({ category, offset, dash }) => (
           <circle
             key={category}

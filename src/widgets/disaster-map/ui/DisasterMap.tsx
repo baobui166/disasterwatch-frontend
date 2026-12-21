@@ -6,15 +6,7 @@ import L from "leaflet";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import { useTranslation } from "react-i18next";
-import {
-  Circle,
-  CircleMarker,
-  MapContainer,
-  Marker,
-  Pane,
-  Polygon,
-  useMap,
-} from "react-leaflet";
+import { Circle, CircleMarker, MapContainer, Marker, Pane, Polygon, useMap } from "react-leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import {
   type AlertLevel,

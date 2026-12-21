@@ -13,7 +13,10 @@ export function PlacePin({ style, className }: { style?: CSSProperties; classNam
       )}
       style={style}
     >
-      <svg viewBox="0 0 32 42" className="block h-[42px] w-8 drop-shadow-[0_2px_3px_rgb(0_0_0/0.25)]">
+      <svg
+        viewBox="0 0 32 42"
+        className="block h-[42px] w-8 drop-shadow-[0_2px_3px_rgb(0_0_0/0.25)]"
+      >
         <path
           d="M16 1C7.7 1 1 7.6 1 15.8 1 26.9 16 41 16 41s15-14.1 15-25.2C31 7.6 24.3 1 16 1z"
           fill="var(--sos)"

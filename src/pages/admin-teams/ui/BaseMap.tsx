@@ -24,7 +24,11 @@ export function BaseMap({
 }) {
   const [center, setCenter] = useState(base);
   return (
-    <div role="region" aria-label={label} className="relative h-56 overflow-hidden rounded-xl border border-border">
+    <div
+      role="region"
+      aria-label={label}
+      className="relative h-56 overflow-hidden rounded-xl border border-border"
+    >
       <MapContainer
         className="dw-map h-full w-full"
         bounds={radiusBounds(base, radiusKm)}

@@ -19,7 +19,10 @@ export const helpRequestSchema = z.object({
     .min(1, "validation.nameRequired")
     .max(LIMITS.PERSON_NAME, "validation.nameTooLong"),
   // Sent as stored, so the "sent" screen shows the number the way it is kept.
-  contactPhone: vnPhoneField({ required: "validation.phoneRequired", invalid: "validation.phoneInvalid" }),
+  contactPhone: vnPhoneField({
+    required: "validation.phoneRequired",
+    invalid: "validation.phoneInvalid",
+  }),
 });
 
 export type HelpRequestInput = z.input<typeof helpRequestSchema>;

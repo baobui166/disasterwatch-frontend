@@ -3,7 +3,13 @@ import { Ban, Check, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { type AdminUser, type UserListParams, useAdminUsers } from "@/entities/user";
 import { BanUserDialog } from "@/features/ban-user";
-import { cn, formatVnPhone, useDebouncedValue, useDocumentTitle, useMediaQuery } from "@/shared/lib";
+import {
+  cn,
+  formatVnPhone,
+  useDebouncedValue,
+  useDocumentTitle,
+  useMediaQuery,
+} from "@/shared/lib";
 import { Button } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { lastLogin } from "./lastLogin";
@@ -104,7 +110,9 @@ export function AdminUsersPage() {
     accounts &&
     [
       t("users.summary", { count: accounts.total, total: number(accounts.total) }),
-      ...(accounts.banned > 0 ? [t("users.summaryBanned", { total: number(accounts.banned) })] : []),
+      ...(accounts.banned > 0
+        ? [t("users.summaryBanned", { total: number(accounts.banned) })]
+        : []),
     ].join(" · ");
   const lastSeen = (person: AdminUser) =>
     lastLogin(person.lastLoginAt, dataUpdatedAt, t, i18n.language);

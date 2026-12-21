@@ -143,9 +143,7 @@ export function AdminDispatchPage() {
   }, [selected]);
 
   // The pending count leads, so it shows on a tab in the background.
-  useDocumentTitle(
-    counts.pending ? `(${counts.pending}) ${t("nav.requests")}` : t("nav.requests"),
-  );
+  useDocumentTitle(counts.pending ? `(${counts.pending}) ${t("nav.requests")}` : t("nav.requests"));
 
   // Esc closes the request, unless the map, a menu or a dialog has the keys.
   useEffect(() => {

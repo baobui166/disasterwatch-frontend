@@ -104,7 +104,9 @@ test("the heading counts every account and the blocked ones; rows follow design 
   expect(within(khanh).getByText("1 bị từ chối")).not.toHaveClass("text-destructive");
   expect(khanh).not.toHaveClass("bg-warning");
   // Nothing sent yet.
-  expect(within(screen.getByRole("row", { name: /Phạm Minh Đức/ })).getByText("Chưa gửi")).toBeInTheDocument();
+  expect(
+    within(screen.getByRole("row", { name: /Phạm Minh Đức/ })).getByText("Chưa gửi"),
+  ).toBeInTheDocument();
   // The phone's card: the counts and the last sign-in on one line.
   expect(screen.getByText(/^7 yêu cầu · 5 bị từ chối · \d\d:\d\d hôm nay$/)).toBeInTheDocument();
 });
@@ -153,7 +155,9 @@ test("a page left empty (its last person unblocked under the filter) goes back t
     const { page } = config?.params as { page: number };
     if (url !== "/admin/users") return {};
     const accounts = { total, banned: 1 };
-    return page === 1 ? { users: PEOPLE, total, page, accounts } : { users: [], total, page, accounts };
+    return page === 1
+      ? { users: PEOPLE, total, page, accounts }
+      : { users: [], total, page, accounts };
   });
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter([{ path: "/admin/users", element: <AdminUsersPage /> }], {

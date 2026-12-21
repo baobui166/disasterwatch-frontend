@@ -49,15 +49,18 @@ export const router = createBrowserRouter([
           },
           {
             path: "teams/:teamId?",
-            lazy: () => import("@/pages/admin-teams").then((m) => ({ Component: m.AdminTeamsPage })),
+            lazy: () =>
+              import("@/pages/admin-teams").then((m) => ({ Component: m.AdminTeamsPage })),
           },
           {
             path: "stats",
-            lazy: () => import("@/pages/admin-stats").then((m) => ({ Component: m.AdminStatsPage })),
+            lazy: () =>
+              import("@/pages/admin-stats").then((m) => ({ Component: m.AdminStatsPage })),
           },
           {
             path: "users",
-            lazy: () => import("@/pages/admin-users").then((m) => ({ Component: m.AdminUsersPage })),
+            lazy: () =>
+              import("@/pages/admin-users").then((m) => ({ Component: m.AdminUsersPage })),
           },
         ],
       },

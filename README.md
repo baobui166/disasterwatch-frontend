@@ -12,29 +12,29 @@
 
 ## Các trang
 
-| Đường dẫn | Ai dùng | Nội dung |
-| --- | --- | --- |
-| `/` | mọi người | Bản đồ thiên tai, bộ lọc, sự kiện gần bạn, nút SOS |
-| `/requests/new` | đã đăng nhập | Gửi yêu cầu hỗ trợ kèm vị trí |
-| `/requests` | đã đăng nhập | Yêu cầu của tôi, trạng thái cập nhật realtime |
-| `/me` | đã đăng nhập | Tài khoản: tên, số điện thoại, đổi mật khẩu |
-| `/admin/requests` | admin | Bảng điều phối: hàng chờ, bản đồ, xác minh, giao đội |
-| `/admin/teams` | admin | Đội cứu trợ: vùng phủ, loại nhu cầu, đang bận hay rảnh |
-| `/admin/stats` | admin | Thống kê theo 24 giờ, 7 ngày, 30 ngày |
-| `/admin/users` | admin | Người dùng, khoá tài khoản spam |
+| Đường dẫn         | Ai dùng      | Nội dung                                               |
+| ----------------- | ------------ | ------------------------------------------------------ |
+| `/`               | mọi người    | Bản đồ thiên tai, bộ lọc, sự kiện gần bạn, nút SOS     |
+| `/requests/new`   | đã đăng nhập | Gửi yêu cầu hỗ trợ kèm vị trí                          |
+| `/requests`       | đã đăng nhập | Yêu cầu của tôi, trạng thái cập nhật realtime          |
+| `/me`             | đã đăng nhập | Tài khoản: tên, số điện thoại, đổi mật khẩu            |
+| `/admin/requests` | admin        | Bảng điều phối: hàng chờ, bản đồ, xác minh, giao đội   |
+| `/admin/teams`    | admin        | Đội cứu trợ: vùng phủ, loại nhu cầu, đang bận hay rảnh |
+| `/admin/stats`    | admin        | Thống kê theo 24 giờ, 7 ngày, 30 ngày                  |
+| `/admin/users`    | admin        | Người dùng, khoá tài khoản spam                        |
 
 ## Công nghệ
 
-| Mảng | Công cụ |
-| --- | --- |
-| Build | Vite, React 19, TypeScript |
-| Giao diện | Tailwind CSS 4, shadcn/ui (code nằm trong `src/shared/ui`), lucide-react, sonner |
-| Bản đồ | Leaflet |
-| Dữ liệu từ server | axios, TanStack Query, socket.io-client |
-| Định tuyến | react-router |
-| Form | react-hook-form + zod |
-| Đa ngôn ngữ | i18next |
-| Kiểm tra | Vitest + Testing Library, ESLint, Prettier, Steiger (luật FSD) |
+| Mảng              | Công cụ                                                                          |
+| ----------------- | -------------------------------------------------------------------------------- |
+| Build             | Vite, React 19, TypeScript                                                       |
+| Giao diện         | Tailwind CSS 4, shadcn/ui (code nằm trong `src/shared/ui`), lucide-react, sonner |
+| Bản đồ            | Leaflet                                                                          |
+| Dữ liệu từ server | axios, TanStack Query, socket.io-client                                          |
+| Định tuyến        | react-router                                                                     |
+| Form              | react-hook-form + zod                                                            |
+| Đa ngôn ngữ       | i18next                                                                          |
+| Kiểm tra          | Vitest + Testing Library, ESLint, Prettier, Steiger (luật FSD)                   |
 
 ## Cài đặt và chạy
 
@@ -46,13 +46,13 @@ cp .env.example .env   # VITE_API_URL mặc định trỏ tới backend ở cổ
 npm run dev            # http://localhost:5173
 ```
 
-| Lệnh | Việc làm |
-| --- | --- |
-| `npm run dev` | Chạy bản phát triển, tự tải lại khi sửa code. |
-| `npm test` | Chạy test (358 test). |
+| Lệnh                                | Việc làm                                         |
+| ----------------------------------- | ------------------------------------------------ |
+| `npm run dev`                       | Chạy bản phát triển, tự tải lại khi sửa code.    |
+| `npm test`                          | Chạy test (358 test).                            |
 | `npm run lint` / `npm run lint:fsd` | ESLint / Steiger: kiểm tra quy tắc các tầng FSD. |
-| `npm run build` | Kiểm tra kiểu rồi build ra `dist/`. |
-| `npm run format` | Prettier. |
+| `npm run build`                     | Kiểm tra kiểu rồi build ra `dist/`.              |
+| `npm run format`                    | Prettier.                                        |
 
 **Bản Docker** (`Dockerfile`, `nginx.conf`): build với `VITE_API_URL=/api/v1`, rồi nginx phục vụ trang và chuyển `/api`, `/socket.io`, `/health` sang service `backend`. File trong `/assets` được cache 1 năm, `index.html` luôn tải lại bản mới. Build arg `VITE_BASEMAP_URL` và `VITE_BASEMAP_LABELS_URL` đổi bản đồ nền khi deploy (`docker-compose.prod.yml` của repo backend). Không truyền, hoặc để trống, thì dùng bản đồ Esri công khai.
 
@@ -71,6 +71,7 @@ src/
 ```
 
 **Quy tắc import:**
+
 - Mỗi tầng chỉ được import các tầng nằm dưới nó: `app → pages → widgets → features → entities → shared`.
 - Hai slice cùng tầng không import lẫn nhau. Ví dụ: `features/login` không được import `features/register`.
 - Từ bên ngoài, một slice chỉ được dùng qua `index.ts` của nó: `import { LoginForm } from "@/features/login"`, không import thẳng một file bên trong.
@@ -201,5 +202,6 @@ Ví dụ "báo cáo sự cố" (`report`):
   - Vitest nạp chính nó hai lần, và mọi test đều hỏng.
 
   File này viết hoa chữ ổ đĩa trước khi chạy công cụ, nên hãy dùng `npm run ...`, đừng gọi thẳng `npx vite`.
+
 - **Luật `fsd/insignificant-slice` của Steiger đang tắt.** Lúc này mỗi feature mới có một chỗ dùng, nên luật đó sẽ đòi gộp chúng vào page. Bật lại khi các feature bắt đầu được dùng chung (xem `steiger.config.ts`).
 - **Thêm component shadcn:** `npx shadcn@latest add <tên>`. File sinh vào `src/shared/ui`, nhớ export trong `src/shared/ui/index.ts`.

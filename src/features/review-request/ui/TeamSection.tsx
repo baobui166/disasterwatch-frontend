@@ -37,7 +37,9 @@ export function TeamSection({
   const verified = request.status === "verified";
 
   const loadOf = ({ team: x, distanceM }: TeamOption) =>
-    t(isBusy(x) ? "team.busy" : "team.free", { distance: formatDistance(distanceM, i18n.language) });
+    t(isBusy(x) ? "team.busy" : "team.free", {
+      distance: formatDistance(distanceM, i18n.language),
+    });
   // Teams the chooser did not offer (out of range or other needs), still
   // there to pick by hand.
   const others = teams.filter((x) => x.active && !ranked.some((o) => o.team.id === x.id));
@@ -55,7 +57,9 @@ export function TeamSection({
           {picking ? (
             <span className="font-normal text-muted-foreground">{t("team.order")}</span>
           ) : (
-            !verified && value !== null && value === suggestedId && (
+            !verified &&
+            value !== null &&
+            value === suggestedId && (
               <>
                 <Shuffle aria-hidden className="size-3.5" />
                 {t("team.auto")}
@@ -75,9 +79,19 @@ export function TeamSection({
                 disabled={isBusy(x.team) && x.team.id !== value && x.team.id !== request.teamId}
                 aria-pressed={x.team.id === value}
                 onClick={() => pick(x.team.id)}
-                className={cn(row, "hover:border-input disabled:opacity-55", x.team.id === value && chosen)}
+                className={cn(
+                  row,
+                  "hover:border-input disabled:opacity-55",
+                  x.team.id === value && chosen,
+                )}
               >
-                <UsersRound aria-hidden className={cn("size-[18px]", x.team.id === value ? "text-primary" : "text-muted-foreground")} />
+                <UsersRound
+                  aria-hidden
+                  className={cn(
+                    "size-[18px]",
+                    x.team.id === value ? "text-primary" : "text-muted-foreground",
+                  )}
+                />
                 <span className="min-w-0">
                   <span className="block font-medium">{x.team.name}</span>
                   <span className="text-[13px] text-muted-foreground tabular-nums">
@@ -96,7 +110,11 @@ export function TeamSection({
                 disabled={isBusy(x) && x.id !== value}
                 aria-pressed={x.id === value}
                 onClick={() => pick(x.id)}
-                className={cn(row, "hover:border-input disabled:opacity-55", x.id === value && chosen)}
+                className={cn(
+                  row,
+                  "hover:border-input disabled:opacity-55",
+                  x.id === value && chosen,
+                )}
               >
                 <UsersRound aria-hidden className="size-[18px] text-muted-foreground" />
                 <span className="min-w-0">
@@ -113,7 +131,11 @@ export function TeamSection({
               type="button"
               aria-pressed={value === null}
               onClick={() => pick(null)}
-              className={cn(row, "border-transparent bg-muted hover:bg-secondary/80", value === null && chosen)}
+              className={cn(
+                row,
+                "border-transparent bg-muted hover:bg-secondary/80",
+                value === null && chosen,
+              )}
             >
               <X aria-hidden className="size-[18px] text-muted-foreground" />
               <span className="min-w-0">

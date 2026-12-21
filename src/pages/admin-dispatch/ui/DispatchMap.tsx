@@ -2,7 +2,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import { Minus, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { CircleMarker, MapContainer, Marker, Polyline, Tooltip, useMap, useMapEvents } from "react-leaflet";
+import {
+  CircleMarker,
+  MapContainer,
+  Marker,
+  Polyline,
+  Tooltip,
+  useMap,
+  useMapEvents,
+} from "react-leaflet";
 import type { AdminHelpRequest } from "@/entities/help-request";
 import type { Team } from "@/entities/team";
 import { cn, formatDistance } from "@/shared/lib";
@@ -144,7 +152,10 @@ export function DispatchMap({
 
         {line && label && (
           <>
-            <Polyline positions={line} pathOptions={{ color: INK, weight: 2, dashArray: "6 6", opacity: 0.8 }} />
+            <Polyline
+              positions={line}
+              pathOptions={{ color: INK, weight: 2, dashArray: "6 6", opacity: 0.8 }}
+            />
             <Marker
               position={[(line[0][0] + line[1][0]) / 2, (line[0][1] + line[1][1]) / 2]}
               icon={label}
@@ -181,12 +192,23 @@ export function DispatchMap({
   );
 }
 
-function Legend({ color, ring, children }: { color: string; ring?: string; children: React.ReactNode }) {
+function Legend({
+  color,
+  ring,
+  children,
+}: {
+  color: string;
+  ring?: string;
+  children: React.ReactNode;
+}) {
   return (
     <li className="flex items-center gap-2">
       <span
         className="size-3 rounded-full"
-        style={{ background: color, boxShadow: `inset 0 0 0 ${ring ? 2.5 : 1}px ${ring ?? "#fff"}` }}
+        style={{
+          background: color,
+          boxShadow: `inset 0 0 0 ${ring ? 2.5 : 1}px ${ring ?? "#fff"}`,
+        }}
       />
       {children}
     </li>
@@ -201,7 +223,9 @@ function MapWatch({
   requests,
   onBounds,
   rightInset = 0,
-}: Pick<Props, "selected" | "requests" | "onBounds" | "rightInset"> & { team: Team["base"] | undefined }) {
+}: Pick<Props, "selected" | "requests" | "onBounds" | "rightInset"> & {
+  team: Team["base"] | undefined;
+}) {
   const map = useMap();
 
   // Once the queue arrives, frame what is waiting (unless a request is
@@ -268,10 +292,20 @@ function ZoomButtons({ map, right }: { map: L.Map; right: number }) {
     "glass grid size-10 place-items-center rounded-xl text-foreground outline-none hover:bg-[var(--glass-solid)] focus-visible:ring-[3px] focus-visible:ring-ring/50";
   return (
     <div className="absolute top-3 z-[500] grid gap-1.5" style={{ right }}>
-      <button type="button" className={button} aria-label={t("map.zoomIn")} onClick={() => map.zoomIn()}>
+      <button
+        type="button"
+        className={button}
+        aria-label={t("map.zoomIn")}
+        onClick={() => map.zoomIn()}
+      >
         <Plus aria-hidden className="size-4" />
       </button>
-      <button type="button" className={button} aria-label={t("map.zoomOut")} onClick={() => map.zoomOut()}>
+      <button
+        type="button"
+        className={button}
+        aria-label={t("map.zoomOut")}
+        onClick={() => map.zoomOut()}
+      >
         <Minus aria-hidden className="size-4" />
       </button>
     </div>

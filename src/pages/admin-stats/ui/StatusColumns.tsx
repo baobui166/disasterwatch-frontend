@@ -1,13 +1,5 @@
 import { useTranslation } from "react-i18next";
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import type { StatsBucket } from "@/entities/help-request";
 import { AXIS_INK, GRID, STATUS_COLOR, STATUS_KEYS } from "../lib/colors";
 import { bucketLabel, roundTicks } from "../lib/format";
@@ -62,7 +54,10 @@ export function StatusColumns({
     open: s.open,
     closedOther: s.closedOther,
   }));
-  const ticks = roundTicks(Math.max(0, ...rows.map((r) => r.completed + r.closedOther + r.open)), 5);
+  const ticks = roundTicks(
+    Math.max(0, ...rows.map((r) => r.completed + r.closedOther + r.open)),
+    5,
+  );
   return (
     <div className="grid gap-3">
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
