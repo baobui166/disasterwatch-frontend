@@ -8,7 +8,7 @@ import { type SendResult, subscribeSendResults } from "@/features/send-help-requ
 import { EMERGENCY_NUMBERS, ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
-import { buttonVariants } from "@/shared/ui";
+import { ErrorNote, buttonVariants } from "@/shared/ui";
 
 // "If a life is in danger, don't wait: call 113, 114 or 115", the numbers one tap away.
 export function CallNow({ text }: { text: string }) {
@@ -124,12 +124,7 @@ export function Queued({ item, userId }: { item: OutboxItem; userId: string }) {
     return (
       <div className="grid gap-4 px-4 pt-2 pb-5" role="status">
         {(result?.kind === "invalid" || result?.kind === "blocked") && (
-          <p
-            role="alert"
-            className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive"
-          >
-            {errorMessage(result.error)}
-          </p>
+          <ErrorNote>{errorMessage(result.error)}</ErrorNote>
         )}
         <p className="text-[15px] leading-relaxed text-muted-foreground">{t("queued.left")}</p>
         <Actions />

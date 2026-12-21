@@ -9,7 +9,7 @@ import { TeamForm, useSaveTeam } from "@/features/edit-team";
 import { ROUTES } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { cn, formatVnPhone, useDocumentTitle, useMediaQuery } from "@/shared/lib";
-import { Button, Switch } from "@/shared/ui";
+import { Button, EmptyNote, Switch } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { BaseMap } from "./BaseMap";
 
@@ -70,11 +70,7 @@ export function AdminTeamsPage() {
           </Button>
         </div>
 
-        {!isPending && list.length === 0 && (
-          <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-            {t("teams.empty")}
-          </p>
-        )}
+        {!isPending && list.length === 0 && <EmptyNote>{t("teams.empty")}</EmptyNote>}
 
         {list.length > 0 && (
           <table className="w-full text-sm">

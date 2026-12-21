@@ -19,7 +19,7 @@ import type { ApiError } from "@/shared/api";
 import { LIMITS } from "@/shared/config";
 import { errorMessage } from "@/shared/i18n";
 import { cn } from "@/shared/lib";
-import { Button, Disclaimer, FormField, Label, Textarea } from "@/shared/ui";
+import { Button, Disclaimer, ErrorNote, FormField, Label, Textarea } from "@/shared/ui";
 import { clearDraft, isStaleDraft, readDraft, saveDraft } from "../model/draft";
 import { type HelpRequestInput, helpRequestSchema, type HelpRequestValues } from "../model/schema";
 import { flushOutbox, type SendResult, subscribeSendResults } from "../model/sendOutbox";
@@ -363,14 +363,7 @@ export function HelpRequestForm({
       </div>
 
       <div className="grid shrink-0 gap-2 border-t border-border bg-card px-4 pt-3 pb-4">
-        {failure && (
-          <p
-            role="alert"
-            className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive"
-          >
-            {failure}
-          </p>
-        )}
+        {failure && <ErrorNote>{failure}</ErrorNote>}
         <Button
           type="submit"
           disabled={isSubmitting}

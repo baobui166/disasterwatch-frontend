@@ -1,1 +1,1 @@
-export { type BanTarget, BanUserDialog } from "./ui/BanUserDialog";
+export { BanUserDialog } from "./ui/BanUserDialog";

@@ -1,2 +1,2 @@
-export { type LocationStatus, useUserLocation } from "./model/useUserLocation";
+export { useUserLocation } from "./model/useUserLocation";
 export { LocateButton } from "./ui/LocateButton";

@@ -8,7 +8,7 @@ import type { User } from "@/entities/user";
 import { ApiError } from "@/shared/api";
 import { errorMessage } from "@/shared/i18n";
 import { formatVnPhone } from "@/shared/lib";
-import { Button, FormField, Input, Label, Panel } from "@/shared/ui";
+import { Button, ErrorNote, FormField, Input, Label, Panel } from "@/shared/ui";
 import { profileSchema } from "../model/schema";
 import { useUpdateMe } from "../model/useUpdateMe";
 
@@ -153,9 +153,7 @@ export function EditProfileForm({ user }: { user: User }) {
       </Panel>
 
       {update.error && !fieldOf(update.error) && (
-        <p role="alert" className="rounded-[10px] bg-destructive/10 p-3 text-sm text-destructive">
-          {errorMessage(update.error)}
-        </p>
+        <ErrorNote>{errorMessage(update.error)}</ErrorNote>
       )}
       {(canSave || update.isPending) && (
         <div className="flex flex-wrap items-center gap-2">

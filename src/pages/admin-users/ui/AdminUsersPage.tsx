@@ -10,7 +10,7 @@ import {
   useDocumentTitle,
   useMediaQuery,
 } from "@/shared/lib";
-import { Button, SegmentedControl } from "@/shared/ui";
+import { Button, EmptyNote, ErrorNote, SegmentedControl } from "@/shared/ui";
 import { AdminBar } from "@/widgets/header";
 import { lastLogin } from "./lastLogin";
 
@@ -155,27 +155,10 @@ export function AdminUsersPage() {
             </p>
           </div>
 
-          {isError && (
-            <p
-              role="alert"
-              className="flex items-center gap-3 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive"
-            >
-              {t("users.error")}
-              <Button
-                variant="outline"
-                size="sm"
-                className="ml-auto"
-                onClick={() => void refetch()}
-              >
-                {t("common:retry")}
-              </Button>
-            </p>
-          )}
+          {isError && <ErrorNote onRetry={() => void refetch()}>{t("users.error")}</ErrorNote>}
 
           {!isPending && !isError && users.length === 0 && (
-            <p className="rounded-xl border border-dashed border-border px-4 py-8 text-center text-sm text-muted-foreground">
-              {t("users.empty")}
-            </p>
+            <EmptyNote>{t("users.empty")}</EmptyNote>
           )}
 
           {users.length > 0 && (
