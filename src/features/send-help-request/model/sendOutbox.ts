@@ -10,7 +10,14 @@ import {
   updateOutboxItem,
 } from "@/entities/help-request";
 import { type ApiError, toApiError } from "@/shared/api";
+import { getUserId } from "@/shared/session";
 import { saveDraft } from "./draft";
+
+// Every call goes with the cookies of whoever is signed in now. If that is no
+// longer the account the outbox belongs to (its session ended and someone else
+// signed in on this device), its requests would be stored under the other
+// account: they wait until their own account is back.
+const signedInAs = (userId: string) => getUserId() === userId;
 
 export type SendResult =
   | { kind: "sent"; request: HelpRequest }
@@ -89,22 +96,37 @@ async function runCancels(userId: string): Promise<boolean> {
   }
   const tried = cancelled.filter((i) => i.attempts > 0);
   if (tried.length === 0) return true;
+  if (!signedInAs(userId)) return false;
 
-  try {
-    const { requests } = await getMyRequests();
-    for (const item of tried) {
-      const arrived = requests.find((r) => r.clientRequestId === item.clientRequestId);
-      if (arrived && isOpen(arrived)) await cancelHelpRequest(arrived.id);
-      removeFromOutbox(userId, item.clientRequestId);
-    }
-    return true;
-  } catch (error) {
+  // Not reached, the session ended, or another account signed in meanwhile
+  // (its cookies would get a refusal that says nothing about this one).
+  const stopsHere = (error: unknown) => {
     const failure = toApiError(error);
-    if (isPassing(failure) || failure.status === 401) return false;
-    // Refused (it was closed meanwhile): nothing left to cancel.
+    return !signedInAs(userId) || isPassing(failure) || failure.status === 401;
+  };
+
+  let requests: HelpRequest[];
+  try {
+    ({ requests } = await getMyRequests());
+  } catch (error) {
+    if (stopsHere(error)) return false;
+    // Refused: there is nothing this account can cancel.
     for (const item of tried) removeFromOutbox(userId, item.clientRequestId);
     return true;
   }
+
+  for (const item of tried) {
+    if (!signedInAs(userId)) return false;
+    const arrived = requests.find((r) => r.clientRequestId === item.clientRequestId);
+    try {
+      if (arrived && isOpen(arrived)) await cancelHelpRequest(arrived.id);
+    } catch (error) {
+      if (stopsHere(error)) return false;
+      // Refused (it was closed meanwhile): nothing left to cancel for this one.
+    }
+    removeFromOutbox(userId, item.clientRequestId);
+  }
+  return true;
 }
 
 type ResultListener = (userId: string, item: OutboxItem, result: SendResult) => void;
@@ -122,10 +144,11 @@ async function flushNow(
   userId: string,
   onResult?: (item: OutboxItem, result: SendResult) => void,
 ): Promise<void> {
-  if (navigator.onLine === false) return;
+  if (navigator.onLine === false || !signedInAs(userId)) return;
   if (!(await runCancels(userId))) return;
 
   for (const { clientRequestId } of readOutbox(userId)) {
+    if (!signedInAs(userId)) return;
     // Read again: another tab may have changed or sent it meanwhile.
     const item = findItem(userId, clientRequestId);
     if (!item || item.cancelRequested) continue;

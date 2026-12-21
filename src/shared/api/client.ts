@@ -54,12 +54,16 @@ http.interceptors.response.use(undefined, async (error: unknown) => {
     ? (error.config as RetryableConfig | undefined)
     : undefined;
   const status = axios.isAxiosError(error) ? error.response?.status : undefined;
+  // The cookies are shared by every tab: if another account signed in since
+  // this request went out, a replay would go out as that account.
+  const sameAccount = () => getUserId() === (config?.headers.get("x-client-id") ?? null);
 
   if (
     status !== 401 ||
     !config ||
     config._retry ||
     !getUserId() ||
+    !sameAccount() ||
     NO_REFRESH.some((path) => config.url?.endsWith(path))
   ) {
     throw toApiError(error);
@@ -76,6 +80,7 @@ http.interceptors.response.use(undefined, async (error: unknown) => {
     clearUserId("expiry");
     throw toApiError(error);
   }
+  if (!sameAccount()) throw toApiError(error);
   return http(config);
 });
 

@@ -11,6 +11,7 @@ import {
   updateOutboxItem,
 } from "@/entities/help-request";
 import { ApiError } from "@/shared/api";
+import { setUserId } from "@/shared/session";
 import { readDraft } from "./draft";
 import { flushOutbox, sendOutboxItem, subscribeSendResults } from "./sendOutbox";
 
@@ -54,6 +55,7 @@ const online = (value: boolean) => vi.spyOn(navigator, "onLine", "get").mockRetu
 
 beforeEach(() => {
   online(true);
+  setUserId("u1");
 });
 
 afterEach(() => {
@@ -218,6 +220,50 @@ test("a cancel that cannot reach the server keeps the item", async () => {
   expect(readOutbox("u1")).toHaveLength(1);
 });
 
+test("a cancel refused for one item still cancels the next", async () => {
+  const first = addToOutbox("u1", BODY);
+  const second = addToOutbox("u1", { ...BODY, description: "second" });
+  for (const { clientRequestId } of [first, second])
+    updateOutboxItem("u1", clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockResolvedValue({
+    requests: [
+      stored({ id: "r1", clientRequestId: first.clientRequestId }),
+      stored({ id: "r2", clientRequestId: second.clientRequestId }),
+    ],
+    openLimit: 5,
+  });
+  cancel.mockRejectedValueOnce(fail(409)); // closed meanwhile
+  cancel.mockResolvedValueOnce({ request: stored({ id: "r2", status: "cancelled" }) });
+
+  await flushOutbox("u1");
+
+  expect(cancel.mock.calls).toEqual([["r1"], ["r2"]]);
+  expect(readOutbox("u1")).toEqual([]);
+});
+
+test("a cancel refused because another account signed in keeps the items", async () => {
+  const first = addToOutbox("u1", BODY);
+  const second = addToOutbox("u1", { ...BODY, description: "second" });
+  for (const { clientRequestId } of [first, second])
+    updateOutboxItem("u1", clientRequestId, { attempts: 1, cancelRequested: true });
+  mine.mockResolvedValue({
+    requests: [
+      stored({ id: "r1", clientRequestId: first.clientRequestId }),
+      stored({ id: "r2", clientRequestId: second.clientRequestId }),
+    ],
+    openLimit: 5,
+  });
+  cancel.mockImplementation(async () => {
+    setUserId("u2");
+    throw fail(403);
+  });
+
+  await flushOutbox("u1");
+
+  expect(cancel).toHaveBeenCalledTimes(1);
+  expect(readOutbox("u1")).toHaveLength(2);
+});
+
 test("two flushes at once send each item once", async () => {
   // Web Locks as the browser gives them: one holder at a time, in order.
   let queue = Promise.resolve<unknown>(undefined);
@@ -242,10 +288,48 @@ test("two flushes at once send each item once", async () => {
   delete (navigator as { locks?: unknown }).locks;
 });
 
+test("a flush for an account that is no longer signed in sends nothing", async () => {
+  addToOutbox("u1", BODY);
+  setUserId("u2");
+  create.mockResolvedValue({ request: stored() });
+
+  await flushOutbox("u1");
+
+  expect(create).not.toHaveBeenCalled();
+  expect(readOutbox("u1")).toHaveLength(1);
+});
+
+test("a flush stops when another account signs in while it runs", async () => {
+  addToOutbox("u1", BODY);
+  const second = addToOutbox("u1", { ...BODY, description: "second" });
+  create.mockImplementation(async () => {
+    setUserId("u2");
+    return { request: stored() };
+  });
+
+  await flushOutbox("u1");
+
+  expect(create).toHaveBeenCalledTimes(1);
+  expect(readOutbox("u1").map((i) => i.clientRequestId)).toEqual([second.clientRequestId]);
+});
+
+test("a cancel for an account that is no longer signed in is left for later", async () => {
+  const item = addToOutbox("u1", BODY);
+  updateOutboxItem("u1", item.clientRequestId, { attempts: 1, cancelRequested: true });
+  setUserId("u2");
+
+  await flushOutbox("u1");
+
+  expect(mine).not.toHaveBeenCalled();
+  expect(cancel).not.toHaveBeenCalled();
+  expect(readOutbox("u1")).toHaveLength(1);
+});
+
 test("only the signed-in user's outbox is flushed", async () => {
   addToOutbox("u1", BODY);
   const mineItem = addToOutbox("u2", BODY);
   create.mockResolvedValue({ request: stored() });
+  setUserId("u2");
 
   await flushOutbox("u2");
 

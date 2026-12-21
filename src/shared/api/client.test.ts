@@ -97,3 +97,15 @@ test("a 401 from login is a real answer and is not refreshed", async () => {
   expect(bare.history.post).toHaveLength(0);
   expect(getUserId()).toBe("u1");
 });
+
+test("a request is not replayed for another account that signed in during the refresh", async () => {
+  setUserId("u1");
+  bare.onPost(/\/auth\/refresh-token$/).reply(() => {
+    setUserId("u2"); // signed in in another tab meanwhile; the cookies are shared
+    return [200, { message: "OK", status: 200, metadata: {} }];
+  });
+  server.onPost("/help-requests").reply(401, { status: 401, message: "expired" });
+
+  await expect(api.post("/help-requests", {})).rejects.toMatchObject({ status: 401 });
+  expect(server.history.post).toHaveLength(1);
+});
