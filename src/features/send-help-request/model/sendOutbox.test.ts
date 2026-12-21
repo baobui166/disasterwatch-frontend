@@ -12,7 +12,7 @@ import {
 } from "@/entities/help-request";
 import { ApiError } from "@/shared/api";
 import { setUserId } from "@/shared/session";
-import { readDraft } from "./draft";
+import { readDraft, saveDraft } from "./draft";
 import { flushOutbox, sendOutboxItem, subscribeSendResults } from "./sendOutbox";
 
 vi.mock("@/entities/help-request", async (importOriginal) => ({
@@ -78,7 +78,7 @@ test.each([
     { kind: "limit", limit: 5 },
     false,
   ],
-  ["400", () => create.mockRejectedValue(fail(400)), { kind: "invalid" }, false],
+  ["400", () => create.mockRejectedValue(fail(400)), { kind: "invalid", draft: true }, false],
   ["403", () => create.mockRejectedValue(fail(403)), { kind: "blocked" }, false],
   ["401", () => create.mockRejectedValue(fail(401)), { kind: "session-ended" }, true],
 ])("%s", async (_name, answer, expected, kept) => {
@@ -105,6 +105,18 @@ test("a 400 puts the body back into the draft", async () => {
   await sendOutboxItem("u1", item);
   const { location, ...values } = BODY;
   expect(readDraft("u1")).toMatchObject({ values, location });
+});
+
+test("a 400 keeps a draft the person started meanwhile", async () => {
+  create.mockRejectedValue(fail(400));
+  const item = addToOutbox("u1", BODY);
+  saveDraft("u1", { values: { description: "typing another" }, location: null });
+
+  const result = await sendOutboxItem("u1", item);
+
+  expect(result).toMatchObject({ kind: "invalid", draft: false });
+  expect(readDraft("u1")).toMatchObject({ values: { description: "typing another" } });
+  expect(readOutbox("u1")).toEqual([]);
 });
 
 test("attempts is saved before the API is called", async () => {

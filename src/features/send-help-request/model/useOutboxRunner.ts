@@ -86,7 +86,13 @@ export function useOutboxRunner(): void {
         // Refused: the item is gone from the outbox, and the person still
         // thinks it is on its way. The toast stays until they close it.
         const stays = { id: `refused-${item.clientRequestId}`, duration: Infinity };
-        if (result.kind === "invalid") {
+        if (result.kind === "invalid" && !result.draft) {
+          // Another draft was kept: there is nothing of this one to fix.
+          toast.error(
+            t("outbox.refused.invalidNotKept", { time, reason: errorMessage(result.error) }),
+            { ...stays, closeButton: true },
+          );
+        } else if (result.kind === "invalid") {
           toast.error(t("outbox.refused.invalid", { time }), {
             ...stays,
             action: {

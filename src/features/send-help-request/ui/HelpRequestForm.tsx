@@ -215,8 +215,8 @@ export function HelpRequestForm({
     if (result?.kind === "sent") onOutcome({ kind: "sent", request: result.request });
     else if (result?.kind === "limit") onOutcome({ kind: "limit", limit: result.limit });
     else if (result?.kind === "invalid") {
-      setRefusal(result.error); // the text went back into the draft
-      setHasDraft(true);
+      setRefusal(result.error);
+      if (result.draft) setHasDraft(true); // the text went back into the draft
     } else if (result?.kind === "blocked") setRefusal(result.error);
     else {
       const now = readOutbox(userId).find((i) => i.clientRequestId === item.clientRequestId);
