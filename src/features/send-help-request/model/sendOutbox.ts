@@ -11,7 +11,7 @@ import {
 } from "@/entities/help-request";
 import { type ApiError, toApiError } from "@/shared/api";
 import { getUserId } from "@/shared/session";
-import { saveDraft } from "./draft";
+import { readDraft, saveDraft } from "./draft";
 
 // Every call goes with the cookies of whoever is signed in now. If that is no
 // longer the account the outbox belongs to (its session ended and someone else
@@ -23,7 +23,9 @@ export type SendResult =
   | { kind: "sent"; request: HelpRequest }
   | { kind: "retry" } // no network, timeout, 5xx, too many requests: kept
   | { kind: "limit"; limit: number } // 409 OPEN_REQUESTS_LIMIT: dropped
-  | { kind: "invalid"; error: ApiError } // 400 or another refusal: dropped, back to the draft
+  // 400 or another refusal: dropped. Back in the draft (`draft`) unless the
+  // person had started another request there, which is kept.
+  | { kind: "invalid"; error: ApiError; draft: boolean }
   | { kind: "blocked"; error: ApiError } // 403: dropped
   | { kind: "session-ended" }; // 401 after the refresh failed: kept
 
@@ -44,7 +46,7 @@ function classify(error: ApiError): SendResult {
   }
   // A 400, or any other refusal: the same text would get the same answer, so
   // it goes back into the form for the person to fix.
-  return { kind: "invalid", error };
+  return { kind: "invalid", error, draft: false };
 }
 
 const findItem = (userId: string, id: string) =>
@@ -73,8 +75,12 @@ export async function sendOutboxItem(userId: string, item: OutboxItem): Promise<
     if (!findItem(userId, clientRequestId)?.cancelRequested)
       removeFromOutbox(userId, clientRequestId);
   } else if (result.kind === "invalid") {
-    const { location, ...values } = body;
-    saveDraft(userId, { values, location });
+    // Only one draft: what the person is writing now wins over the refused one.
+    if (!readDraft(userId)) {
+      const { location, ...values } = body;
+      saveDraft(userId, { values, location });
+      result.draft = true;
+    }
     removeFromOutbox(userId, clientRequestId);
   } else if (result.kind === "limit" || result.kind === "blocked") {
     removeFromOutbox(userId, clientRequestId);

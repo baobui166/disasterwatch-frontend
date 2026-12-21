@@ -188,7 +188,11 @@ test("refused for the open limit away from the send page: a toast that stays", (
 test("refused as invalid: back in the draft, with a way to fix it", () => {
   window.history.pushState({}, "", "/requests");
   start();
-  emit(() => ({ kind: "invalid", error: new ApiError({ status: 400, message: "bad" }) }));
+  emit(() => ({
+    kind: "invalid",
+    error: new ApiError({ status: 400, message: "bad" }),
+    draft: true,
+  }));
   expect(toast.error).toHaveBeenCalledWith(
     "Yêu cầu bấm lúc 09:05 không gửi được. Nội dung đã về bản nháp để bạn sửa rồi gửi lại.",
     expect.objectContaining({
@@ -196,6 +200,21 @@ test("refused as invalid: back in the draft, with a way to fix it", () => {
       action: expect.objectContaining({ label: "Sửa" }),
     }),
   );
+});
+
+test("refused as invalid while another draft is kept: says it needs entering again", () => {
+  window.history.pushState({}, "", "/requests");
+  start();
+  emit(() => ({
+    kind: "invalid",
+    error: new ApiError({ status: 400, message: "bad" }),
+    draft: false,
+  }));
+  expect(toast.error).toHaveBeenCalledWith(
+    expect.stringMatching(/^Yêu cầu bấm lúc 09:05 không gửi được và cần nhập lại.+Lý do: .+/),
+    expect.objectContaining({ duration: Infinity, closeButton: true }),
+  );
+  expect(vi.mocked(toast.error).mock.calls[0]![1]).not.toHaveProperty("action");
 });
 
 test("refused because the account is blocked: says why", () => {

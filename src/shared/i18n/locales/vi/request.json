@@ -136,6 +136,7 @@
       "limit": "Yêu cầu bấm lúc {{time}} không gửi được: bạn đã có {{limit}} yêu cầu đang mở.",
       "limitUnknown": "Yêu cầu bấm lúc {{time}} không gửi được: bạn đã đủ số yêu cầu đang mở.",
       "invalid": "Yêu cầu bấm lúc {{time}} không gửi được. Nội dung đã về bản nháp để bạn sửa rồi gửi lại.",
+      "invalidNotKept": "Yêu cầu bấm lúc {{time}} không gửi được và cần nhập lại, vì bản nháp bạn đang soạn được giữ nguyên. Lý do: {{reason}}",
       "blocked": "Yêu cầu bấm lúc {{time}} không gửi được: {{reason}}",
       "fix": "Sửa"
     }

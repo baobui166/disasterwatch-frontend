@@ -136,6 +136,7 @@
       "limit": "The request sent at {{time}} did not go through: you already have {{limit}} open requests.",
       "limitUnknown": "The request sent at {{time}} did not go through: you already have the most open requests allowed.",
       "invalid": "The request sent at {{time}} did not go through. It is back in your draft to fix and send again.",
+      "invalidNotKept": "The request sent at {{time}} did not go through and needs entering again, as the draft you were writing is kept. Reason: {{reason}}",
       "blocked": "The request sent at {{time}} did not go through: {{reason}}",
       "fix": "Fix"
     }
